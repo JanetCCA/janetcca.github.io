@@ -1,0 +1,68 @@
+---
+layout: layouts/base.njk
+permalink: /work/
+eleventyComputed:
+  seo_title: "{{ work.seo_title }}"
+  seo_description: "{{ work.seo_description }}"
+cms_entry: "#/collections/pages/entries/work"
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ work.heading }}</h1>
+    <p class="lead">{{ work.intro }}</p>
+  </div>
+</section>
+
+<div class="wrap cols section--tight">
+  <div>
+    <ul class="stack" aria-label="Services">
+      {%- for s in work.services %}{% if s.name %}
+      <li class="row" style="grid-template-columns:1fr"><div><h3>{{ s.name }}</h3><p>{{ s.text }}</p></div></li>
+      {%- endif %}{% endfor %}
+    </ul>
+
+    {%- if work.topics.length %}
+    <h2 class="sec" style="margin-top:46px">{{ work.topics_heading }}</h2>
+    <ul class="pill-list">{% for t in work.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+    {%- endif %}
+
+    {%- set eng = work.engagements | filled("title") %}
+    {%- if eng.length %}
+    <h2 class="sec" style="margin-top:46px">{{ work.engagements_heading }}</h2>
+    <ul class="stack">
+      {%- for e in eng %}
+      <li class="row"><div><h3>{{ e.title }}</h3>{% if e.organisation %}<p>{{ e.organisation }}</p>{% endif %}</div>{% if e.when %}<span class="row__meta">{{ e.when }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+
+  <aside>
+    <div class="panel">
+      <h2>Book or enquire</h2>
+      <ul class="contact-list">
+        {%- if site.contact.booking_link %}<li><a class="btn" href="{{ site.contact.booking_link }}" rel="noopener">{{ site.contact.booking_label }}</a></li>{% endif %}
+        <li><span>Email</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        {%- if site.contact.whatsapp_link %}<li><span>WhatsApp</span><a href="{{ site.contact.whatsapp_link }}" rel="noopener">{{ site.contact.whatsapp_display }}</a></li>{% endif %}
+      </ul>
+    </div>
+    {%- if work.delivery.show %}
+    <div class="panel" style="margin-top:20px">
+      <h2>{{ work.delivery.heading }}</h2>
+      <p>{{ work.delivery.text }}</p>
+      <ul class="pill-list" style="margin:16px 0 20px">{% for i in work.delivery.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      <a class="btn btn--ghost" href="{{ work.delivery.button_url }}">{{ work.delivery.button_label }}</a>
+    </div>
+    {%- endif %}
+  </aside>
+</div>
+
+{%- if work.cta.heading %}
+<section class="band-dark section" aria-labelledby="wcta">
+  <div class="wrap">
+    <h2 id="wcta" class="sec">{{ work.cta.heading }}</h2>
+    <p style="max-width:52ch">{{ work.cta.text }}</p>
+    <div class="btns"><a class="btn btn--light" href="mailto:{{ site.contact.email }}">Email {{ site.contact.email }}</a></div>
+  </div>
+</section>
+{%- endif %}

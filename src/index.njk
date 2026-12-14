@@ -1,0 +1,126 @@
+---
+layout: layouts/base.njk
+eleventyComputed:
+  seo_title: "{{ home.seo_title }}"
+  seo_description: "{{ home.seo_description }}"
+cms_entry: "#/collections/pages/entries/home"
+---
+{%- set h = home.hero -%}
+<section class="hero">
+  <div class="wrap hero__grid{% if not h.image %} hero__grid--solo{% endif %}">
+    <div>
+      {%- if h.signature %}<span class="hero__sig script" aria-hidden="true">{{ h.signature }}</span>{% endif %}
+      <h1>{{ h.heading }}</h1>
+      <p class="hero__text">{{ h.text }}</p>
+      <div class="btns">
+        {%- if h.primary_label %}<a class="btn" href="{{ h.primary_url }}">{{ h.primary_label }}</a>{% endif %}
+        {%- if h.secondary_label %}<a class="btn btn--ghost" href="{{ h.secondary_url }}">{{ h.secondary_label }}</a>{% endif %}
+      </div>
+    </div>
+    {%- if h.image %}
+    <div class="hero__img"><img src="{{ h.image }}" alt="{{ h.image_alt }}" width="800" height="1000" fetchpriority="high"></div>
+    {%- endif %}
+  </div>
+</section>
+
+{%- set homeChans = site.channels | homeChannels %}
+{%- if homeChans.length %}
+<section class="channels" aria-labelledby="chan-h">
+  <div class="wrap">
+    <div class="channels__head">
+      <h2 id="chan-h">{{ home.channels_heading }}</h2>
+      {%- if home.channels_note %}<p class="channels__note">{{ home.channels_note }}</p>{% endif %}
+    </div>
+    <ul class="chans">
+      {%- for c in homeChans %}
+      <li>
+        <a class="chan" href="{{ c.url }}" rel="noopener">
+          <span class="chan__disc" aria-hidden="true">{{ c.mark }}</span>
+          <span class="chan__name">{{ c.name }}</span>
+        </a>
+        {%- if c.latest_title %}
+        <span class="chan__latest">{% if c.latest_url %}<a href="{{ c.latest_url }}" rel="noopener">{{ c.latest_title }}</a>{% else %}{{ c.latest_title }}{% endif %}</span>
+        {%- if c.latest_when %}<span class="chan__when">{{ c.latest_when }}</span>{% endif %}
+        {%- else %}
+        <span class="chan__latest">Follow on {{ c.name }}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if home.show_masterclass and masterclass.show %}
+{%- set mc = masterclass %}
+<section class="band-dark mc" aria-labelledby="mc-h">
+  <div class="wrap mc__grid">
+    <div>
+      {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
+      <h2 id="mc-h">{{ mc.title }}</h2>
+      <p class="mc__sub">{{ mc.subtitle }}</p>
+      <p>{{ mc.summary }}</p>
+    </div>
+    <div class="mc__panel">
+      <ul class="mc__facts" aria-label="Format">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+      <div class="btns" style="margin-top:6px">
+        <a class="btn btn--light" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label }}</a>
+        <a class="btn btn--tan" href="/learn/">Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- set desks = home.desks | liveLinks(collections.posts.length, resources.items.length, "title") %}
+<section class="section" aria-label="Explore">
+  <div class="wrap">
+    <div class="desks">
+      {%- for d in desks %}
+      <a class="desk" href="{{ d.url }}">
+        <h3>{{ d.title }}</h3>
+        <p>{{ d.text }}</p>
+        <span class="desk__go">{{ d.link_label }}</span>
+      </a>
+      {%- endfor %}
+      {%- if home.hub_desk.title %}
+      <a class="desk desk--wide" href="{{ home.hub_desk.url }}">
+        <h3>{{ home.hub_desk.title }}</h3>
+        <p>{{ home.hub_desk.text }}</p>
+        <span class="desk__go">{{ home.hub_desk.link_label }}</span>
+      </a>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+{%- set f = home.founder %}
+{%- if f and f.show and f.name %}
+<section class="founder section" id="founder" aria-labelledby="founder-h">
+  <div class="wrap founder__grid">
+    {%- if f.image %}
+    <div class="founder__img"><img src="{{ f.image }}" alt="{{ f.image_alt }}" width="1000" height="666" loading="lazy"></div>
+    {%- endif %}
+    <div class="founder__text">
+      <p class="founder__label">{{ f.label }}</p>
+      <h2 id="founder-h">{{ f.name }}</h2>
+      <p>{{ f.text }}</p>
+      {%- if f.text_2 %}<p>{{ f.text_2 }}</p>{% endif %}
+      {%- if f.signature %}<span class="founder__sig script" aria-hidden="true">{{ f.signature }}</span>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if home.cta.heading %}
+<section class="band-dark section" aria-labelledby="cta-h">
+  <div class="wrap">
+    <h2 id="cta-h" class="sec" style="max-width:22ch">{{ home.cta.heading }}</h2>
+    <p style="max-width:52ch">{{ home.cta.text }}</p>
+    <div class="btns">
+      <a class="btn btn--light" href="{{ home.cta.button_url }}">{{ home.cta.button_label }}</a>
+      {%- if site.contact.booking_link %}<a class="btn btn--tan" href="{{ site.contact.booking_link }}" rel="noopener">{{ site.contact.booking_label }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}

@@ -1,0 +1,95 @@
+// Confident Creator Academy — small page behaviours. No frameworks, nothing tracked.
+(function () {
+  "use strict";
+
+  // Mobile menu
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { toggle.click(); toggle.focus(); }
+    });
+  }
+
+  // "Edit this page" appears only in a browser that is signed in to the editor.
+  try {
+    if (localStorage.getItem("sveltia-cms.user")) {
+      var fab = document.querySelector("[data-edit-link]");
+      if (fab) fab.hidden = false;
+    }
+  } catch (e) { /* storage unavailable: no edit button */ }
+
+  // Resource filters
+  var filters = document.querySelector("[data-filters]");
+  var list = document.querySelector("[data-filter-list]");
+  if (filters && list) {
+    filters.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-kind]");
+      if (!b) return;
+      var kind = b.getAttribute("data-kind");
+      filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      list.querySelectorAll("li[data-kind]").forEach(function (li) {
+        li.hidden = !!kind && li.getAttribute("data-kind") !== kind;
+      });
+    });
+  }
+
+  // Sessions that have finished since the site was last built drop off the list.
+  var sessions = document.querySelector("[data-sessions]");
+  if (sessions) {
+    var now = Date.now(), left = 0;
+    sessions.querySelectorAll("[data-starts]").forEach(function (row) {
+      var t = Date.parse(row.getAttribute("data-starts"));
+      var over = !isNaN(t) && t + 3 * 3600e3 < now;
+      row.hidden = over;
+      if (!over) left++;
+    });
+    if (!left) {
+      sessions.hidden = true;
+      var empty = document.querySelector("[data-sessions-empty]");
+      if (empty) empty.hidden = false;
+    }
+  }
+})();
+
+// Light / dark toggle. The page starts in the visitor's system setting; a choice made here is remembered.
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var btn = document.querySelector("[data-theme-toggle]");
+  function label() {
+    if (!btn) return;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    btn.setAttribute("aria-label", "Switch to " + next + " mode");
+    btn.setAttribute("title", "Switch to " + next + " mode");
+  }
+  label();
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("cca-theme", next); } catch (e) { /* not remembered */ }
+      label();
+    });
+  }
+
+  // Back to top: appears once the visitor has scrolled down.
+  var top = document.querySelector("[data-to-top]");
+  if (top) {
+    var onScroll = function () { top.classList.toggle("is-visible", window.scrollY > 600); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    top.addEventListener("click", function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      var main = document.getElementById("main");
+      if (main) { main.setAttribute("tabindex", "-1"); main.focus({ preventScroll: true }); }
+    });
+  }
+})();

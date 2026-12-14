@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+permalink: /resources/
+eleventyComputed:
+  seo_title: "{{ resources.seo_title }}"
+  seo_description: "{{ resources.seo_description }}"
+cms_entry: "#/collections/pages/entries/resources"
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ resources.heading }}</h1>
+    <p class="lead">{{ resources.intro }}</p>
+  </div>
+</section>
+<div class="wrap section--tight" style="padding-bottom:64px">
+  {%- set items = resources.items | filled("title") %}
+  {%- if items.length %}
+  {%- set kinds = items | uniqueKinds %}
+  {%- if kinds.length > 1 %}
+  <div class="filters" role="group" aria-label="Filter resources" data-filters>
+    <button class="pill" type="button" aria-pressed="true" data-kind="">All</button>
+    {%- for k in kinds %}<button class="pill" type="button" aria-pressed="false" data-kind="{{ k }}">{{ k }}</button>{% endfor %}
+  </div>
+  {%- endif %}
+  <ul class="stack" data-filter-list>
+    {%- for r in items %}
+    <li data-kind="{{ r.kind }}">
+      <a class="row" href="{{ r.file or r.url }}" {% if (r.file or r.url) | isExternal %}rel="noopener"{% endif %}{% if r.file %} download{% endif %}>
+        <div><h3>{{ r.title }}</h3>{% if r.text %}<p>{{ r.text }}</p>{% endif %}</div>
+        <span class="row__meta">{{ r.kind }}{% if r.free %}{% if r.kind %}, free{% else %}Free{% endif %}{% endif %}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="empty">{{ resources.empty_text }}</p>
+  {%- endif %}
+</div>

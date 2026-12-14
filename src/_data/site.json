@@ -1,0 +1,87 @@
+{
+  "name": "Confident Creator Academy",
+  "short_name": "CCA",
+  "url": "https://confidentcreatoracademy.com",
+  "founder": "Janet Gathuru",
+  "location": "Nairobi, Kenya",
+  "default_description": "Confident Creator Academy helps professionals, consultants and founders turn their expertise into visible authority online, through training, speaking, consulting and coaching in social media and content marketing.",
+  "default_share_image": "",
+  "contact": {
+    "email": "hello@confidentcreatoracademy.com",
+    "whatsapp_display": "+254 768 550 050",
+    "whatsapp_link": "https://wa.link/s0uea3",
+    "booking_label": "Book a 1:1 strategy consultation",
+    "booking_link": "https://calendly.com/janet-gathuru-the-digital-marketing-expert/1-1-strategy-consultation-with-janet-cca"
+  },
+  "menu": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Work with us",
+      "url": "/work/"
+    },
+    {
+      "label": "Learn",
+      "url": "/learn/"
+    },
+    {
+      "label": "Resources",
+      "url": "/resources/"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    },
+    {
+      "label": "Student hub",
+      "url": "/hub/"
+    }
+  ],
+  "channels": [
+    {
+      "name": "Instagram",
+      "mark": "IG",
+      "url": "https://www.instagram.com/confident_creator_academy/",
+      "latest_title": "",
+      "latest_url": "",
+      "latest_when": "",
+      "show_on_home": true
+    },
+    {
+      "name": "LinkedIn",
+      "mark": "in",
+      "url": "https://www.linkedin.com/company/confident-creator-academy/",
+      "latest_title": "",
+      "latest_url": "",
+      "latest_when": "",
+      "show_on_home": true
+    },
+    {
+      "name": "Facebook",
+      "mark": "f",
+      "url": "https://www.facebook.com/share/1Guridx5ZU/",
+      "latest_title": "",
+      "latest_url": "",
+      "latest_when": "",
+      "show_on_home": true
+    }
+  ],
+  "footer_text": "Helping professionals, creators and businesses communicate more clearly, position themselves more intentionally, and grow online with confidence.",
+  "brand": {
+    "peach": "#FCCDAC",
+    "tan": "#AE7F62",
+    "brown": "#613D28",
+    "espresso": "#231810",
+    "ink": "#080808",
+    "grey": "#625F5D",
+    "heading_font": "Cormorant Garamond",
+    "body_font": "Cormorant Garamond",
+    "script_font_name": "Beautifully Delicious Script",
+    "script_font_file": ""
+  },
+  "logo_light": "/assets/img/cca-logo-light.png",
+  "logo_dark": "/assets/img/cca-logo-dark.png",
+  "logo_alt": "Confident Creator Academy"
+}

@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.postTags
+  size: 1
+  alias: tag
+permalink: "/blog/tag/{{ tag.slug }}/"
+eleventyComputed:
+  title: "Tagged: {{ tag.name }}"
+  seo_description: "Articles tagged {{ tag.name }} from {{ site.name }}."
+---
+{%- set posts = tag.posts %}
+<section class="page-top"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>Tagged: {{ tag.name }}</h1></div></section>
+<div class="wrap" style="padding-bottom:64px">{%- include "partials/post-list.njk" %}</div>

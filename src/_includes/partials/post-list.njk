@@ -1,0 +1,18 @@
+{%- if posts and posts.length %}
+<ul class="post-list">
+  {%- for p in posts %}
+  <li class="post-card{% if not p.data.featured_image %} post-card--noimg{% endif %}">
+    {%- if p.data.featured_image %}
+    <a class="post-card__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" width="440" height="330"></a>
+    {%- endif %}
+    <div>
+      <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | dateLong }}</time><span>{{ p.content | readingTime }} min read</span>{% if p.data.category %}<span>{{ p.data.category }}</span>{% endif %}</p>
+      <h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
+      <p>{{ p | excerpt }}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">{{ blog.empty_text }}</p>
+{%- endif %}

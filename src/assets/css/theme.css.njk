@@ -1,0 +1,24 @@
+---
+permalink: /assets/css/theme.css
+eleventyExcludeFromCollections: true
+---
+/* Generated from Site settings → Brand. Change colours and fonts there, not here. */
+{% set b = site.brand %}
+{%- if b.script_font_file %}
+@font-face {
+  font-family: "{{ b.script_font_name }}";
+  src: url("{{ b.script_font_file }}");
+  font-display: swap;
+}
+{%- endif %}
+:root {
+  --c-peach: {{ b.peach }};
+  --c-tan: {{ b.tan }};
+  --c-brown: {{ b.brown }};
+  --c-espresso: {{ b.espresso }};
+  --c-ink: {{ b.ink }};
+  --c-grey: {{ b.grey }};
+  --f-heading: "{{ b.heading_font }}", Georgia, "Times New Roman", serif;
+  --f-body: "{{ b.body_font }}", Georgia, "Times New Roman", serif;
+  --f-script: {% if b.script_font_file %}"{{ b.script_font_name }}", {% endif %}"{{ b.heading_font }}", Georgia, serif;
+}

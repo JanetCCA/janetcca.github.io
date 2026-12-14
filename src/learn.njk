@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+permalink: /learn/
+eleventyComputed:
+  seo_title: "{{ learn.seo_title }}"
+  seo_description: "{{ learn.seo_description }}"
+cms_entry: "#/collections/pages/entries/learn"
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ learn.heading }}</h1>
+    <p class="lead">{{ learn.intro }}</p>
+  </div>
+</section>
+
+{%- if masterclass.show %}
+{%- set mc = masterclass %}
+<section class="mc mc--light" aria-labelledby="mc-h">
+  <div class="wrap mc__grid">
+    <div>
+      {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
+      <h2 id="mc-h">{{ mc.title }}</h2>
+      <p class="mc__sub">{{ mc.subtitle }}</p>
+      <p>{{ mc.summary }}</p>
+      <ul class="pill-list" aria-label="Format" style="margin-top:18px">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+    </div>
+    <div class="panel">
+      {%- if mc.schedule.length %}
+      <h3>Schedule</h3>
+      <ul>{% for s in mc.schedule %}<li>{{ s }}</li>{% endfor %}</ul>
+      {%- endif %}
+      {%- if mc.pricing %}
+      <h3 style="margin-top:18px">Price</h3>
+      <p class="mc__price">{{ mc.pricing }}</p>
+      {%- endif %}
+      <div class="btns" style="margin-top:20px">
+        <a class="btn" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<div class="wrap section">
+  {%- set progs = learn.programmes | filled("title") %}
+  {%- if progs.length %}
+  <h2 class="sec">{{ learn.programmes_heading }}</h2>
+  <ul class="stack" style="margin-bottom:46px">
+    {%- for p in progs %}
+    <li>{% if p.url %}<a class="row" href="{{ p.url }}">{% else %}<div class="row">{% endif %}<div><h3>{{ p.title }}</h3>{% if p.text %}<p>{{ p.text }}</p>{% endif %}</div>{% if p.when %}<span class="row__meta">{{ p.when }}</span>{% endif %}{% if p.url %}</a>{% else %}</div>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <div class="panel" style="max-width:720px">
+    <h2>{{ learn.teams_heading }}</h2>
+    <p>{{ learn.teams_text }}</p>
+    <a class="btn btn--ghost" href="{{ learn.teams_url }}">{{ learn.teams_button or "Work with us" }}</a>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.postCategories
+  size: 1
+  alias: cat
+permalink: "/blog/category/{{ cat.slug }}/"
+eleventyComputed:
+  title: "{{ cat.name }}"
+  seo_description: "Articles on {{ cat.name }} from {{ site.name }}."
+---
+{%- set posts = cat.posts %}
+<section class="page-top"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>{{ cat.name }}</h1></div></section>
+<div class="wrap" style="padding-bottom:64px">
+  <nav class="filters" aria-label="Categories">
+    <a class="pill" href="/blog/">All</a>
+    {%- for c in collections.postCategories %}<a class="pill" href="/blog/category/{{ c.slug }}/"{% if c.slug == cat.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+  </nav>
+  {%- include "partials/post-list.njk" %}
+</div>

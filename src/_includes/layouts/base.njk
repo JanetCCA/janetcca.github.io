@@ -1,0 +1,104 @@
+{%- set navItems = site.menu | liveLinks(collections.posts.length, resources.items.length) -%}
+{%- set pageTitle = seo_title or (title ~ " | " ~ site.name if title else site.name) -%}
+{%- set pageDesc = seo_description or site.default_description -%}
+{%- set shareImg = share_image or site.default_share_image -%}
+{%- set canonical = page.url | absUrl(site.url) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ og_title or pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+{%- if shareImg %}
+<meta property="og:image" content="{{ shareImg | absUrl(site.url) }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ shareImg | absUrl(site.url) }}">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+{%- if published_iso %}
+<meta property="article:published_time" content="{{ published_iso }}">
+{%- endif %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FEF2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B130E" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem("cca-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23231810'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FCCDAC' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ site.brand | fontsHref }}">
+<link rel="stylesheet" href="/assets/css/theme.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">
+      {%- if site.logo_light %}
+      <img class="logo logo--for-light" src="{{ site.logo_light }}" alt="{{ site.logo_alt or site.name }}" width="459" height="164">
+      <img class="logo logo--for-dark" src="{{ site.logo_dark or site.logo_light }}" alt="{{ site.logo_alt or site.name }}" width="459" height="164">
+      {%- else %}<span class="brand__name">{{ site.name }}</span>{% endif %}
+    </a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {%- for item in navItems %}
+      {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
+      <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      {%- if site.logo_dark %}<img class="foot-logo" src="{{ site.logo_dark }}" alt="{{ site.logo_alt or site.name }}" width="459" height="164" loading="lazy">{% else %}<h2>{{ site.name }}</h2>{% endif %}
+      <p>{{ site.footer_text }}</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        {%- for item in navItems %}{% if item.url != "/" %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        {%- if site.contact.email %}<li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}
+        {%- if site.contact.whatsapp_link %}<li><a href="{{ site.contact.whatsapp_link }}" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a></li>{% endif %}
+        {%- for c in site.channels | filled("url") %}
+        <li><a href="{{ c.url }}" rel="noopener">{{ c.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <p class="fine">&copy; {{ "" | year }} {{ site.name }}{% if site.location %}, {{ site.location }}{% endif %}</p>
+  </div>
+</footer>
+
+<a class="edit-fab" href="/admin/{{ cms_entry or '' }}" hidden data-edit-link>Edit this page</a>
+<a class="to-top" href="#main" data-to-top aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

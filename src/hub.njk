@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+permalink: /hub/
+eleventyComputed:
+  seo_title: "{{ hub.seo_title }}"
+  seo_description: "{{ hub.seo_description }}"
+cms_entry: "#/collections/pages/entries/hub"
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ hub.heading }}</h1>
+    <p class="lead">{{ hub.intro }}</p>
+  </div>
+</section>
+<div class="wrap cols" style="padding-bottom:64px">
+  <div>
+    <div class="panel">
+      <h2>Your access</h2>
+      {%- if hub.hub_url %}
+      <p>{{ hub.access_text }}</p>
+      <a class="btn" href="{{ hub.hub_url }}" rel="noopener">{{ hub.hub_button_label }}</a>
+      {%- else %}
+      <p>{{ hub.access_text }}</p>
+      {%- endif %}
+    </div>
+
+    <h2 class="sec" style="margin-top:44px">{{ hub.sessions_heading }}</h2>
+    {%- set up = hub.sessions | upcoming %}
+    {%- if up.length %}
+    <ul class="stack" data-sessions>
+      {%- for s in up %}
+      <li class="row" data-starts="{{ s.starts }}"><div><h3>{{ s.title }}</h3></div><span class="row__meta"><time datetime="{{ s.starts }}">{{ s.starts | sessionWhen }}</time></span></li>
+      {%- endfor %}
+    </ul>
+    {%- if hub.sessions_note %}<p class="meta" style="margin-top:12px">{{ hub.sessions_note }}</p>{% endif %}
+    {%- endif %}
+    <p class="empty" data-sessions-empty{% if up.length %} hidden{% endif %}>{{ hub.sessions_empty }}</p>
+  </div>
+  <aside class="panel">
+    <h2>{{ hub.help_heading }}</h2>
+    <ul class="contact-list">
+      <li><span>Email</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+      {%- if site.contact.whatsapp_link %}<li><span>WhatsApp</span><a href="{{ site.contact.whatsapp_link }}" rel="noopener">{{ site.contact.whatsapp_display }}</a></li>{% endif %}
+    </ul>
+  </aside>
+</div>

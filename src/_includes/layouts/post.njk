@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+og_type: article
+---
+{%- set mins = content | readingTime -%}
+<article class="article wrap">
+  <header class="article__head">
+    <p class="meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time>
+      <span>{{ mins }} min read</span>
+      {%- if category %}<a href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
+    </p>
+    <h1>{{ title }}</h1>
+    {%- if excerpt %}<p class="article__dek">{{ excerpt }}</p>{% endif %}
+  </header>
+  {%- if featured_image %}
+  <figure class="article__hero">
+    <img src="{{ featured_image }}" alt="{{ featured_alt or '' }}" width="1600" height="900" fetchpriority="high">
+    {%- if featured_caption %}<figcaption>{{ featured_caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+  <div class="prose">
+{{ content | safe }}
+  </div>
+  <footer class="article__foot">
+    {%- if post_tags and post_tags.length %}
+    <ul class="pill-list" aria-label="Tags">
+      {%- for t in post_tags %}<li><a href="/blog/tag/{{ t | slug }}/">{{ t }}</a></li>{% endfor %}
+    </ul>
+    {%- endif %}
+    <div class="share">
+      <span>Share:</span>
+      {%- set u = page.url | absUrl(site.url) %}
+      <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url={{ u | urlencode }}" rel="noopener">LinkedIn</a>
+      <a class="pill" href="https://wa.me/?text={{ (title ~ ' ' ~ u) | urlencode }}" rel="noopener">WhatsApp</a>
+      <a class="pill" href="https://www.facebook.com/sharer/sharer.php?u={{ u | urlencode }}" rel="noopener">Facebook</a>
+      <a class="pill" href="mailto:?subject={{ title | urlencode }}&amp;body={{ u | urlencode }}">Email</a>
+    </div>
+  </footer>
+</article>
+{%- set me = null -%}
+{%- for p in collections.posts %}{% if p.url == page.url %}{% set me = p %}{% endif %}{% endfor -%}
+{%- set rel = collections.posts | related(me) -%}
+{%- if rel.length %}
+<section class="wrap section--tight related" aria-labelledby="related-h">
+  <div class="read" style="margin:0 auto">
+    <h2 class="sec" id="related-h">Related reading</h2>
+    <ul class="stack">
+      {%- for p in rel %}
+      <li><a class="row" href="{{ p.url }}"><div><h3>{{ p.data.title }}</h3><p>{{ p | excerpt }}</p></div><span class="row__meta">{{ p.date | dateLong }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

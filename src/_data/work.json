@@ -1,0 +1,59 @@
+{
+  "seo_title": "Work with us | Confident Creator Academy",
+  "seo_description": "Speaking, moderating, corporate training, consulting and coaching in social media and content marketing from Confident Creator Academy, led by founder Janet Gathuru.",
+  "heading": "Speaking, training and advisory in social media marketing.",
+  "intro": "CCA helps professionals, teams and organisations communicate their value clearly online, so the right people find them, trust them and choose them. Our training, speaking and advisory work is led by our founder, Janet Gathuru.",
+  "services": [
+    {
+      "name": "Speaking",
+      "text": "Talks that educate and guide audiences on digital growth, visibility, content and positioning."
+    },
+    {
+      "name": "Moderating",
+      "text": "Panels, fireside chats and live conversations on digital marketing, hosted so the discussion stays on track and the audience leaves with something they can use."
+    },
+    {
+      "name": "Training",
+      "text": "Corporate workshops, webinars and group training that help teams improve communication, visibility and their understanding of digital marketing."
+    },
+    {
+      "name": "Consulting",
+      "text": "Strategic consultations and marketing audits that find the gaps in your digital presence, sharpen your message and set clear next steps."
+    },
+    {
+      "name": "Coaching",
+      "text": "1:1 training and momentum coaching built around your goals, so the plan gets done and your visibility stays consistent."
+    }
+  ],
+  "topics_heading": "Speaking topics",
+  "topics": [
+    "Positioning and personal branding",
+    "Turning content into clients",
+    "AI in digital marketing",
+    "Building authority online",
+    "Trust and authenticity in the age of AI"
+  ],
+  "engagements_heading": "Recent engagements",
+  "engagements": [],
+  "delivery": {
+    "show": true,
+    "heading": "Need the work done for you?",
+    "text": "Some projects need hands, not training. Social media management, content production, SEO, email marketing and paid advertising are delivered through a vetted partner network and managed by CCA, with one point of contact throughout.",
+    "items": [
+      "Social media management",
+      "Content production",
+      "On-site content production",
+      "Podcast editing",
+      "Email marketing",
+      "SEO",
+      "Google Ads",
+      "Paid social advertising"
+    ],
+    "button_label": "Ask about delivery",
+    "button_url": "mailto:hello@confidentcreatoracademy.com?subject=Delivery%20enquiry"
+  },
+  "cta": {
+    "heading": "Tell us what the room needs.",
+    "text": "Share the date, the audience and the outcome you are after. If we are not the right fit, we will say so."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "seo_title": "Blog | Confident Creator Academy",
+  "seo_description": "Articles from Confident Creator Academy on positioning, content strategy and turning attention into clients.",
+  "heading": "Blog.",
+  "intro": "Ideas from Confident Creator Academy on positioning, content and turning attention into clients.",
+  "empty_text": "The first articles are on their way.",
+  "posts_per_page": 10,
+  "categories": [
+    {
+      "name": "Positioning and personal branding"
+    },
+    {
+      "name": "Content to clients"
+    },
+    {
+      "name": "Social media marketing"
+    },
+    {
+      "name": "AI in digital marketing"
+    },
+    {
+      "name": "Building authority online"
+    }
+  ]
+}

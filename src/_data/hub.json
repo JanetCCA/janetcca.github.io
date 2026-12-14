@@ -1,0 +1,39 @@
+{
+  "seo_title": "Student hub | Confident Creator Academy",
+  "seo_description": "Access for Confident Creator Academy students: your sessions, materials and support.",
+  "heading": "Student hub.",
+  "intro": "Everything for your programme: sessions, materials and support.",
+  "hub_url": "",
+  "hub_button_label": "Open my student dashboard",
+  "access_text": "After you register, your session links and materials are sent to you directly by email and WhatsApp. Haven't received yours, or need them again? Email or WhatsApp us.",
+  "sessions_heading": "Upcoming live sessions",
+  "sessions_note": "Join links go to registered students directly. They are never posted on this page.",
+  "sessions": [
+    {
+      "title": "From Expertise to Clients, session 1",
+      "starts": "2027-01-12T19:00:00+03:00"
+    },
+    {
+      "title": "From Expertise to Clients, session 2",
+      "starts": "2027-01-13T19:00:00+03:00"
+    },
+    {
+      "title": "From Expertise to Clients, session 3",
+      "starts": "2027-01-14T19:00:00+03:00"
+    },
+    {
+      "title": "From Expertise to Clients, session 4",
+      "starts": "2027-01-15T19:00:00+03:00"
+    },
+    {
+      "title": "From Expertise to Clients, session 5",
+      "starts": "2027-01-20T19:00:00+03:00"
+    },
+    {
+      "title": "From Expertise to Clients, session 6",
+      "starts": "2027-01-21T19:00:00+03:00"
+    }
+  ],
+  "sessions_empty": "No live sessions are scheduled right now.",
+  "help_heading": "Need help?"
+}
