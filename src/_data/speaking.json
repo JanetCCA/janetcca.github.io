@@ -1,0 +1,56 @@
+{
+  "seo_title": "Speaking & Media Kit | Confident Creator Academy",
+  "seo_description": "Book Confident Creator Academy and founder Janet Gathuru to speak, facilitate or train on digital marketing, positioning, personal branding, content and AI.",
+  "heading": "Speaking & Media Kit.",
+  "intro": "For event organisers, institutions, media and teams looking for a clear, practical voice on digital marketing, positioning, personal branding, content and AI.",
+  "book_label": "Book CCA to speak",
+  "topics_heading": "Speaking topics",
+  "topics_intro": "Every session is adapted to the room. Open a topic for the detail.",
+  "formats_heading": "Ways we contribute",
+  "formats": [
+    {
+      "name": "Keynote speaking",
+      "text": "A focused talk that sets the tone for your event and leaves the room with ideas to act on.",
+      "show": true
+    },
+    {
+      "name": "Workshops",
+      "text": "Hands-on sessions where participants work on their own positioning, content or campaigns.",
+      "show": true
+    },
+    {
+      "name": "Masterclasses",
+      "text": "In-depth teaching on one subject, live, with practical frameworks.",
+      "show": true
+    },
+    {
+      "name": "Panel discussions",
+      "text": "As a panellist or moderator, keeping the conversation useful and on track.",
+      "show": true
+    },
+    {
+      "name": "Corporate training",
+      "text": "Training for teams on digital marketing, visibility and communication.",
+      "show": true
+    },
+    {
+      "name": "Institutional training",
+      "text": "Programmes for universities, associations and public institutions.",
+      "show": true
+    },
+    {
+      "name": "Community and professional development sessions",
+      "text": "Sessions for chapters, networks and professional communities.",
+      "show": true
+    },
+    {
+      "name": "Podcast and media appearances",
+      "text": "Interviews and commentary on digital marketing, personal branding and AI.",
+      "show": true
+    }
+  ],
+  "engagements_heading": "Selected Speaking Engagements & Appearances",
+  "engagements_intro": "Organisations, institutions and communities where we have spoken, facilitated and trained.",
+  "booking_heading": "Bring CCA to your event.",
+  "booking_text": "Share the date, the audience and the outcome you want, and we'll take it from there."
+}

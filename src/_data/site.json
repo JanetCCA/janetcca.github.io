@@ -11,7 +11,8 @@
     "whatsapp_display": "+254 768 550 050",
     "whatsapp_link": "https://wa.link/s0uea3",
     "booking_label": "Book a 1:1 strategy consultation",
-    "booking_link": "https://calendly.com/janet-gathuru-the-digital-marketing-expert/1-1-strategy-consultation-with-janet-cca"
+    "booking_link": "https://calendly.com/janet-gathuru-the-digital-marketing-expert/1-1-strategy-consultation-with-janet-cca",
+    "form_id": "0VE9jN"
   },
   "menu": [
     {
@@ -21,6 +22,10 @@
     {
       "label": "Work with us",
       "url": "/work/"
+    },
+    {
+      "label": "Speaking",
+      "url": "/speaking/"
     },
     {
       "label": "Learn",
@@ -37,6 +42,10 @@
     {
       "label": "Student hub",
       "url": "/hub/"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact/"
     }
   ],
   "channels": [
@@ -53,6 +62,15 @@
       "name": "LinkedIn",
       "mark": "in",
       "url": "https://www.linkedin.com/company/confident-creator-academy/",
+      "latest_title": "",
+      "latest_url": "",
+      "latest_when": "",
+      "show_on_home": true
+    },
+    {
+      "name": "TikTok",
+      "mark": "TT",
+      "url": "https://www.tiktok.com/@confidentcreatoracademy",
       "latest_title": "",
       "latest_url": "",
       "latest_when": "",

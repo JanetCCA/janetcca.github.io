@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: /contact/
+eleventyComputed:
+  seo_title: "{{ contact.seo_title }}"
+  seo_description: "{{ contact.seo_description }}"
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ contact.heading }}</h1>
+    <p class="lead">{{ contact.intro }}</p>
+  </div>
+</section>
+<div class="wrap cols" style="padding-bottom:64px">
+  <div class="form-panel">
+    <iframe class="tally-frame" data-tally-src="https://tally.so/embed/{{ site.contact.form_id }}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="1100" title="Enquiry form"></iframe>
+    <noscript><p><a href="https://tally.so/r/{{ site.contact.form_id }}">Open the enquiry form</a></p></noscript>
+  </div>
+  <aside class="panel">
+    <h2>{{ contact.direct_heading }}</h2>
+    <ul class="contact-list">
+      <li><span>Email</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+      {%- if site.contact.whatsapp_link %}<li><span>WhatsApp</span><a href="{{ site.contact.whatsapp_link }}" rel="noopener">{{ site.contact.whatsapp_display }}</a></li>{% endif %}
+      {%- if site.contact.booking_link %}<li><a class="btn btn--ghost" href="{{ site.contact.booking_link }}" rel="noopener">{{ site.contact.booking_label }}</a></li>{% endif %}
+    </ul>
+  </aside>
+</div>
+<script>
+(function () {
+  var f = document.querySelector(".tally-frame");
+  if (!f) return;
+  var q = new URLSearchParams(location.search), src = f.getAttribute("data-tally-src");
+  var t = (q.get("type") || "").replace(/[^a-z-]/gi, "");
+  if (t) src += "&type=" + encodeURIComponent(t);
+  src += "&page=" + encodeURIComponent(document.referrer ? new URL(document.referrer).pathname : "/contact/");
+  f.setAttribute("data-tally-src", src);
+  var done = false, fallback = function () { if (!done) { done = true; f.src = src; } };
+  var s = document.createElement("script");
+  s.src = "https://tally.so/widgets/embed.js";
+  s.onload = function () { if (window.Tally) { done = true; window.Tally.loadEmbeds(); } else fallback(); };
+  s.onerror = fallback;
+  document.body.appendChild(s);
+  setTimeout(fallback, 4000);
+})();
+</script>

@@ -1,0 +1,78 @@
+{
+  "title": "From Expertise to Clients",
+  "subtitle": "LinkedIn-First Content & Meta Ads Masterclass",
+  "kind": "Masterclass",
+  "status": "registration_open",
+  "featured": true,
+  "start_date": "2027-01-12",
+  "kicker": "Starts Tuesday 12 January 2027",
+  "summary": "For established coaches, consultants and educators who already have paying clients, mostly through referrals, and want a predictable way to attract more, using LinkedIn-first content and Meta ads.",
+  "audience": "Established coaches, consultants and educators who already have paying clients, mostly through referrals and word of mouth.",
+  "objectives": [],
+  "facts": [
+    "Google Meet",
+    "7:00–8:30 PM EAT",
+    "25 seats"
+  ],
+  "pricing": "Early bird KES 7,500: first 10 seats or until 21 December. Standard KES 9,500.",
+  "register_label": "Register",
+  "register_url": "https://expertisetoclients.lovable.app",
+  "image": "",
+  "image_alt": "",
+  "sessions": [
+    {
+      "number": 1,
+      "title": "",
+      "description": "",
+      "objectives": [],
+      "starts": "2027-01-12T19:00:00+03:00",
+      "duration_minutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "number": 2,
+      "title": "",
+      "description": "",
+      "objectives": [],
+      "starts": "2027-01-13T19:00:00+03:00",
+      "duration_minutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "number": 3,
+      "title": "",
+      "description": "",
+      "objectives": [],
+      "starts": "2027-01-14T19:00:00+03:00",
+      "duration_minutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "number": 4,
+      "title": "",
+      "description": "",
+      "objectives": [],
+      "starts": "2027-01-15T19:00:00+03:00",
+      "duration_minutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "number": 5,
+      "title": "",
+      "description": "",
+      "objectives": [],
+      "starts": "2027-01-20T19:00:00+03:00",
+      "duration_minutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "number": 6,
+      "title": "",
+      "description": "",
+      "objectives": [],
+      "starts": "2027-01-21T19:00:00+03:00",
+      "duration_minutes": 90,
+      "status": "scheduled"
+    }
+  ]
+}

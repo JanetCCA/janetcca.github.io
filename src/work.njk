@@ -42,6 +42,7 @@ cms_entry: "#/collections/pages/entries/work"
       <h2>Book or enquire</h2>
       <ul class="contact-list">
         {%- if site.contact.booking_link %}<li><a class="btn" href="{{ site.contact.booking_link }}" rel="noopener">{{ site.contact.booking_label }}</a></li>{% endif %}
+        <li><a class="btn btn--ghost" href="/contact/?type=work">Send an enquiry</a></li>
         <li><span>Email</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
         {%- if site.contact.whatsapp_link %}<li><span>WhatsApp</span><a href="{{ site.contact.whatsapp_link }}" rel="noopener">{{ site.contact.whatsapp_display }}</a></li>{% endif %}
       </ul>
@@ -62,7 +63,7 @@ cms_entry: "#/collections/pages/entries/work"
   <div class="wrap">
     <h2 id="wcta" class="sec">{{ work.cta.heading }}</h2>
     <p style="max-width:52ch">{{ work.cta.text }}</p>
-    <div class="btns"><a class="btn btn--light" href="mailto:{{ site.contact.email }}">Email {{ site.contact.email }}</a></div>
+    <div class="btns"><a class="btn btn--light" href="/contact/?type=work">Send an enquiry</a><a class="btn btn--tan" href="mailto:{{ site.contact.email }}">Email {{ site.contact.email }}</a></div>
   </div>
 </section>
 {%- endif %}

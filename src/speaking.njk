@@ -1,0 +1,105 @@
+---
+layout: layouts/base.njk
+permalink: /speaking/
+eleventyComputed:
+  seo_title: "{{ speaking.seo_title }}"
+  seo_description: "{{ speaking.seo_description }}"
+---
+{%- set tps = topics | publishedTopics %}
+{%- set fmts = speaking.formats | visible | filled("name") %}
+{%- set eng = collections.engagements %}
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ speaking.heading }}</h1>
+    <p class="lead">{{ speaking.intro }}</p>
+    <div class="btns">
+      <a class="btn" href="/contact/?type=speaking">{{ speaking.book_label }}</a>
+      {%- if founder.bio_file %}<a class="btn btn--ghost" href="{{ founder.bio_file }}" download>Download speaker bio</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="founder section--tight" aria-labelledby="sp-founder">
+  <div class="wrap founder__grid">
+    {%- if founder.photo %}<div class="founder__img"><img src="{{ founder.photo }}" alt="{{ founder.photo_alt }}" width="1000" height="666" loading="lazy"></div>{% endif %}
+    <div class="founder__text">
+      <p class="founder__label">{{ founder.role }}</p>
+      <h2 id="sp-founder">{{ founder.name }}</h2>
+      <p>{{ founder.bio }}</p>
+      {%- if founder.bio_2 %}<p>{{ founder.bio_2 }}</p>{% endif %}
+      {%- if founder.speaking_experience %}<p>{{ founder.speaking_experience }}</p>{% endif %}
+      {%- if founder.expertise and founder.expertise.length %}<ul class="pill-list" aria-label="Areas of expertise">{% for e in founder.expertise %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+</section>
+
+{%- if tps.length %}
+<section class="wrap section--tight" aria-labelledby="sp-topics">
+  <h2 class="sec" id="sp-topics">{{ speaking.topics_heading }}</h2>
+  {%- if speaking.topics_intro %}<p class="sec-note">{{ speaking.topics_intro }}</p>{% endif %}
+  <ul class="topics">
+  {%- for t in tps %}
+    {%- set more = (t.points and t.points.length) or t.audience or (t.outcomes and t.outcomes.length) or (t.formats and t.formats.length) %}
+    <li>
+    {%- if more %}
+      <details class="topic">
+        <summary><h3>{{ t.title }}</h3>{% if t.summary %}<p>{{ t.summary }}</p>{% endif %}</summary>
+        <div class="topic__body">
+          {%- if t.points and t.points.length %}<div><h4>Key discussion points</h4><ul>{% for x in t.points %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+          {%- if t.audience %}<div><h4>For</h4><p>{{ t.audience }}</p></div>{% endif %}
+          {%- if t.outcomes and t.outcomes.length %}<div><h4>Takeaways</h4><ul>{% for x in t.outcomes %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+          {%- if t.formats and t.formats.length %}<div><h4>Formats</h4><p>{{ t.formats | join(", ") }}</p></div>{% endif %}
+        </div>
+      </details>
+    {%- else %}
+      <div class="topic topic--plain"><h3>{{ t.title }}</h3>{% if t.summary %}<p>{{ t.summary }}</p>{% endif %}</div>
+    {%- endif %}
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if eng.length %}
+<section class="wrap section--tight" aria-labelledby="sp-eng">
+  <h2 class="sec" id="sp-eng">{{ speaking.engagements_heading }}</h2>
+  {%- if speaking.engagements_intro %}<p class="sec-note">{{ speaking.engagements_intro }}</p>{% endif %}
+  <ol class="timeline">
+  {%- for e in eng %}
+    {%- set d = e.data %}{% set showLogo = d.logo and d.logo_permission %}
+    <li class="tl">
+      <p class="tl__year">{{ e.date | yearOf }}</p>
+      <a class="tl__card{% if not showLogo %} tl__card--nologo{% endif %}" href="{{ e.url }}">
+        {%- if showLogo %}<img class="tl__logo" src="{{ d.logo }}" alt="{{ d.organisation }} logo" width="64" height="64" loading="lazy">{% endif %}
+        <div>
+          <h3>{{ d.title }}</h3>
+          <p>{{ d.role }}, {{ d.organisation }}{% if d.chapter %} ({{ d.chapter }}){% endif %}</p>
+          {%- if d.summary %}<p>{{ d.summary }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+  {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if fmts.length %}
+<section class="wrap section--tight" aria-labelledby="sp-formats">
+  <h2 class="sec" id="sp-formats">{{ speaking.formats_heading }}</h2>
+  <div class="formats">
+    {%- for f in fmts %}<div class="format"><h3>{{ f.name }}</h3>{% if f.text %}<p>{{ f.text }}</p>{% endif %}</div>{% endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="band-dark section" aria-labelledby="sp-book">
+  <div class="wrap">
+    <h2 id="sp-book" class="sec">{{ speaking.booking_heading }}</h2>
+    <p style="max-width:52ch">{{ speaking.booking_text }}</p>
+    <div class="btns">
+      <a class="btn btn--light" href="/contact/?type=speaking">Send a speaking enquiry</a>
+      <a class="btn btn--tan" href="mailto:{{ site.contact.email }}?subject=Speaking%20enquiry">Email us</a>
+      {%- if site.contact.whatsapp_link %}<a class="btn btn--tan" href="{{ site.contact.whatsapp_link }}" rel="noopener">WhatsApp</a>{% endif %}
+    </div>
+  </div>
+</section>
