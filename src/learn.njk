@@ -4,7 +4,7 @@ permalink: /learn/
 eleventyComputed:
   seo_title: "{{ learn.seo_title }}"
   seo_description: "{{ learn.seo_description }}"
-cms_entry: "#/collections/pages/entries/learn"
+cms_entry: "#/collections/programmes"
 ---
 <section class="page-top">
   <div class="wrap">
@@ -13,28 +13,34 @@ cms_entry: "#/collections/pages/entries/learn"
   </div>
 </section>
 
-{%- if masterclass.show %}
-{%- set mc = masterclass %}
+{%- set mc = programmes | featuredProgramme %}
+{%- if mc %}
 <section class="mc mc--light" aria-labelledby="mc-h">
   <div class="wrap mc__grid">
     <div>
       {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
       <h2 id="mc-h">{{ mc.title }}</h2>
-      <p class="mc__sub">{{ mc.subtitle }}</p>
+      {%- if mc.subtitle %}<p class="mc__sub">{{ mc.subtitle }}</p>{% endif %}
       <p>{{ mc.summary }}</p>
-      <ul class="pill-list" aria-label="Format" style="margin-top:18px">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+      {%- if mc.facts and mc.facts.length %}<ul class="pill-list" aria-label="Format" style="margin-top:18px">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+      {%- if mc.objectives and mc.objectives.length %}
+      <h3 class="mc__h">What you'll learn</h3>
+      <ul>{% for o in mc.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+      {%- endif %}
     </div>
     <div class="panel">
-      {%- if mc.schedule.length %}
-      <h3>Schedule</h3>
-      <ul>{% for s in mc.schedule %}<li>{{ s }}</li>{% endfor %}</ul>
+      {%- if mc.sessions.length %}
+      <h3>One {{ (mc.kind or "programme") | lower }}, {{ mc.sessions.length }} live sessions</h3>
+      {%- set ss = mc.sessions %}{% set compact = true %}
+      {%- include "partials/sessions.njk" %}
       {%- endif %}
       {%- if mc.pricing %}
-      <h3 style="margin-top:18px">Price</h3>
+      <h3 style="margin-top:20px">Price</h3>
       <p class="mc__price">{{ mc.pricing }}</p>
       {%- endif %}
       <div class="btns" style="margin-top:20px">
-        <a class="btn" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label }}</a>
+        {%- if mc | canRegister %}<a class="btn" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label or "Register" }}</a>{% endif %}
+        <a class="btn btn--ghost" href="/learn/{{ mc.slug }}/">{{ learn.details_label }}</a>
       </div>
     </div>
   </div>
@@ -42,6 +48,16 @@ cms_entry: "#/collections/pages/entries/learn"
 {%- endif %}
 
 <div class="wrap section">
+  {%- set others = programmes | liveProgrammes | without(mc) %}
+  {%- if others.length %}
+  <h2 class="sec">{{ learn.current_heading }}</h2>
+  <ul class="stack" style="margin-bottom:46px">
+    {%- for p in others %}
+    <li><a class="row" href="/learn/{{ p.slug }}/"><div><h3>{{ p.title }}</h3>{% if p.subtitle %}<p>{{ p.subtitle }}</p>{% endif %}</div><span class="row__meta">{{ p.status | statusLabel }}{% if p.start_date %}, {{ p.start_date | dateLong }}{% endif %}</span></a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
   {%- set progs = learn.programmes | filled("title") %}
   {%- if progs.length %}
   <h2 class="sec">{{ learn.programmes_heading }}</h2>
@@ -51,6 +67,17 @@ cms_entry: "#/collections/pages/entries/learn"
     {%- endfor %}
   </ul>
   {%- endif %}
+
+  {%- set past = programmes | pastProgrammes %}
+  {%- if past.length %}
+  <h2 class="sec">{{ learn.past_heading }}</h2>
+  <ul class="stack" style="margin-bottom:46px">
+    {%- for p in past %}
+    <li><a class="row" href="/learn/{{ p.slug }}/"><div><h3>{{ p.title }}</h3>{% if p.subtitle %}<p>{{ p.subtitle }}</p>{% endif %}</div>{% if p.start_date %}<span class="row__meta">{{ p.start_date | dateLong }}</span>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
   <div class="panel" style="max-width:720px">
     <h2>{{ learn.teams_heading }}</h2>
     <p>{{ learn.teams_text }}</p>

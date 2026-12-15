@@ -35,7 +35,7 @@ cms_entry: "#/collections/pages/entries/home"
       {%- for c in homeChans %}
       <li>
         <a class="chan" href="{{ c.url }}" rel="noopener">
-          <span class="chan__disc" aria-hidden="true">{{ c.mark }}</span>
+          <span class="chan__disc" aria-hidden="true">{% set ic = c.name | socialIcon %}{% if ic %}{{ ic | safe }}{% else %}{{ c.mark }}{% endif %}</span>
           <span class="chan__name">{{ c.name }}</span>
         </a>
         {%- if c.latest_title %}
@@ -51,21 +51,26 @@ cms_entry: "#/collections/pages/entries/home"
 </section>
 {%- endif %}
 
-{%- if home.show_masterclass and masterclass.show %}
-{%- set mc = masterclass %}
+{%- set mc = programmes | featuredProgramme %}
+{%- if home.show_masterclass and mc %}
 <section class="band-dark mc" aria-labelledby="mc-h">
   <div class="wrap mc__grid">
     <div>
       {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
       <h2 id="mc-h">{{ mc.title }}</h2>
-      <p class="mc__sub">{{ mc.subtitle }}</p>
+      {%- if mc.subtitle %}<p class="mc__sub">{{ mc.subtitle }}</p>{% endif %}
       <p>{{ mc.summary }}</p>
+      {%- if mc.facts and mc.facts.length %}<ul class="mc__facts" aria-label="Format">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
     </div>
     <div class="mc__panel">
-      <ul class="mc__facts" aria-label="Format">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>
-      <div class="btns" style="margin-top:6px">
-        <a class="btn btn--light" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label }}</a>
-        <a class="btn btn--tan" href="/learn/">Details</a>
+      {%- if mc.sessions.length %}
+      <h3>One {{ (mc.kind or "programme") | lower }}, {{ mc.sessions.length }} live sessions</h3>
+      {%- set ss = mc.sessions %}{% set compact = true %}
+      {%- include "partials/sessions.njk" %}
+      {%- endif %}
+      <div class="btns" style="margin-top:18px">
+        {%- if mc | canRegister %}<a class="btn btn--light" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label or "Register" }}</a>{% endif %}
+        <a class="btn btn--tan" href="/learn/{{ mc.slug }}/">Details</a>
       </div>
     </div>
   </div>
@@ -94,18 +99,19 @@ cms_entry: "#/collections/pages/entries/home"
   </div>
 </section>
 
-{%- set f = home.founder %}
-{%- if f and f.show and f.name %}
+{%- set f = founder %}
+{%- if home.show_founder != false and f.name %}
 <section class="founder section" id="founder" aria-labelledby="founder-h">
   <div class="wrap founder__grid">
-    {%- if f.image %}
-    <div class="founder__img"><img src="{{ f.image }}" alt="{{ f.image_alt }}" width="1000" height="666" loading="lazy"></div>
+    {%- if f.photo %}
+    <div class="founder__img"><img src="{{ f.photo }}" alt="{{ f.photo_alt }}" width="1000" height="666" loading="lazy"></div>
     {%- endif %}
     <div class="founder__text">
-      <p class="founder__label">{{ f.label }}</p>
+      <p class="founder__label">{{ f.role }}</p>
       <h2 id="founder-h">{{ f.name }}</h2>
-      <p>{{ f.text }}</p>
-      {%- if f.text_2 %}<p>{{ f.text_2 }}</p>{% endif %}
+      <p>{{ f.bio }}</p>
+      {%- if f.bio_2 %}<p>{{ f.bio_2 }}</p>{% endif %}
+      <p><a href="/speaking/">Speaking &amp; Media Kit</a></p>
       {%- if f.signature %}<span class="founder__sig script" aria-hidden="true">{{ f.signature }}</span>{% endif %}
     </div>
   </div>

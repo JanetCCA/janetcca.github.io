@@ -25,16 +25,19 @@ cms_entry: "#/collections/pages/entries/hub"
     </div>
 
     <h2 class="sec" style="margin-top:44px">{{ hub.sessions_heading }}</h2>
-    {%- set up = hub.sessions | upcoming %}
-    {%- if up.length %}
-    <ul class="stack" data-sessions>
-      {%- for s in up %}
-      <li class="row" data-starts="{{ s.starts }}"><div><h3>{{ s.title }}</h3></div><span class="row__meta"><time datetime="{{ s.starts }}">{{ s.starts | sessionWhen }}</time></span></li>
-      {%- endfor %}
-    </ul>
-    {%- if hub.sessions_note %}<p class="meta" style="margin-top:12px">{{ hub.sessions_note }}</p>{% endif %}
-    {%- endif %}
-    <p class="empty" data-sessions-empty{% if up.length %} hidden{% endif %}>{{ hub.sessions_empty }}</p>
+    {%- set live = programmes | liveWithSessions %}
+    <div data-sessions>
+    {%- for p in live %}
+      <div class="prog-sessions">
+        <h3><a href="/learn/{{ p.slug }}/">{{ p.title }}</a></h3>
+        {%- if p.subtitle %}<p class="meta">{{ p.subtitle }}</p>{% endif %}
+        {%- set ss = p.sessions %}{% set compact = false %}
+        {%- include "partials/sessions.njk" %}
+      </div>
+    {%- endfor %}
+    </div>
+    {%- if live.length and hub.sessions_note %}<p class="meta" style="margin-top:12px">{{ hub.sessions_note }}</p>{% endif %}
+    <p class="empty" data-sessions-empty{% if live.length %} hidden{% endif %}>{{ hub.sessions_empty }}</p>
   </div>
   <aside class="panel">
     <h2>{{ hub.help_heading }}</h2>

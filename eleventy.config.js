@@ -25,6 +25,33 @@ const slugify = (s) =>
 
 const stripHtml = (s) => String(s || "").replace(/<[^>]*>/g, " ");
 
+const isEngagement = (d) =>
+  !!(d && d.page && d.page.inputPath && d.page.inputPath.includes("/engagements/") && d.page.inputPath.endsWith(".md"));
+
+// Programmes live in src/_data/programmes, one file each, with their sessions inside.
+const LIVE = ["upcoming", "registration_open", "registration_closed", "in_progress"];
+const STATUS = {
+  upcoming: "Coming soon", registration_open: "Registration open", registration_closed: "Registration closed",
+  in_progress: "In progress", completed: "Completed", archived: "Archived",
+};
+const SESSION_STATUS = { rescheduled: "Rescheduled", cancelled: "Cancelled", done: "Done" };
+const sessionEnd = (s) => new Date(s.starts).getTime() + (Number(s.duration_minutes) || 90) * 60e3;
+const progList = (obj) =>
+  Object.entries(obj || {})
+    .map(([slug, p]) => ({
+      slug, ...p,
+      sessions: [...((p && p.sessions) || [])].filter((s) => s && s.starts)
+        .sort((a, b) => new Date(a.starts) - new Date(b.starts)),
+    }))
+    .sort((a, b) => String(a.start_date || "").localeCompare(String(b.start_date || "")));
+const SOCIAL = {
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 9h3.3v11H5zM6.6 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10.4 9h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.2V20h-3.3v-5.4c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20h-3.4z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.2 3c.4 2.6 2 4.2 4.4 4.4v3.2a7.6 7.6 0 0 1-4.3-1.4v6.4c0 3.5-2.8 6.2-6.2 6.2S3.8 19 3.8 15.6c0-3.6 3.1-6.4 6.7-6v3.3c-1.7-.4-3.5.9-3.5 2.7a2.9 2.9 0 0 0 2.9 2.9c1.7 0 2.9-1.3 2.9-3V3h3.4z"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21.5v-7.6h2.6l.4-3.1h-3V8.9c0-.9.3-1.5 1.5-1.5h1.6V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6v7.6z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+};
+
 export default function (eleventyConfig) {
   const BUILD_TIME = new Date();
 
@@ -47,12 +74,14 @@ export default function (eleventyConfig) {
       const slug = slugify(data.url_slug) || data.page.fileSlug;
       return `/blog/${slug}/`;
     }
+    if (isEngagement(data)) return data.published === true ? `/speaking/${slugify(data.page.fileSlug)}/` : false;
     return data.permalink;
   });
   eleventyConfig.addGlobalData("eleventyComputed.eleventyExcludeFromCollections", () => (data) => {
     if (data.page && data.page.inputPath && data.page.inputPath.includes("/blog/") && data.page.inputPath.endsWith(".md")) {
       return !isLive(data, BUILD_TIME);
     }
+    if (isEngagement(data)) return data.published !== true;
     return data.eleventyExcludeFromCollections;
   });
 
@@ -92,6 +121,41 @@ export default function (eleventyConfig) {
       });
     return [...map.values()].map((t) => ({ ...t, posts: t.posts.sort((a, b) => b.date - a.date) }));
   });
+
+  eleventyConfig.addCollection("engagements", (api) =>
+    api.getFilteredByGlob("src/engagements/*.md").filter((p) => p.data.published === true).sort((a, b) => b.date - a.date)
+  );
+  eleventyConfig.addCollection("programmes", (api) => {
+    const all = api.getAll();
+    return progList(all.length ? all[0].data.programmes : {}).filter((p) => p.status !== "archived");
+  });
+
+  // ── programmes and sessions ──
+  const isOver = (p) => p.sessions.length > 0 && p.sessions.every((s) => sessionEnd(s) < BUILD_TIME.getTime());
+  const liveOf = (obj) => progList(obj).filter((p) => LIVE.includes(p.status) && !isOver(p));
+  eleventyConfig.addFilter("liveProgrammes", liveOf);
+  eleventyConfig.addFilter("pastProgrammes", (obj) =>
+    progList(obj).filter((p) => p.status === "completed" || (LIVE.includes(p.status) && isOver(p))).reverse());
+  eleventyConfig.addFilter("featuredProgramme", (obj) => { const l = liveOf(obj); return l.find((p) => p.featured) || l[0] || null; });
+  eleventyConfig.addFilter("liveWithSessions", (obj) =>
+    liveOf(obj).map((p) => ({ ...p, sessions: p.sessions.filter((s) => sessionEnd(s) > BUILD_TIME.getTime()) }))
+      .filter((p) => p.sessions.length));
+  eleventyConfig.addFilter("without", (arr, item) => (arr || []).filter((p) => !item || p.slug !== item.slug));
+  eleventyConfig.addFilter("statusLabel", (s) => STATUS[s] || "");
+  eleventyConfig.addFilter("sessionStatus", (s) => SESSION_STATUS[s] || "");
+  eleventyConfig.addFilter("canRegister", (p) => !!(p && p.register_url && ["upcoming", "registration_open"].includes(p.status)));
+  eleventyConfig.addFilter("sessionDate", (d) =>
+    new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" }));
+  eleventyConfig.addFilter("sessionTime", (s) => {
+    const f = (x) => new Date(x).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Africa/Nairobi" });
+    return `${f(s.starts)} to ${f(sessionEnd(s))} EAT`;
+  });
+  eleventyConfig.addFilter("yearOf", (d) => new Date(d).toLocaleDateString("en-GB", { year: "numeric", timeZone: "Africa/Nairobi" }));
+  eleventyConfig.addFilter("publishedTopics", (obj) =>
+    Object.values(obj || {}).filter((t) => t && t.title && t.published !== false)
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.title).localeCompare(String(b.title))));
+  eleventyConfig.addFilter("socialIcon", (name) => SOCIAL[String(name || "").toLowerCase().replace(/[^a-z]/g, "")] || "");
+  eleventyConfig.addFilter("embed", (url, caption) => renderEmbed(url, caption || ""));
 
   // ── filters ─────────────────────────────────────────
   eleventyConfig.addFilter("slug", slugify);

@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+---
+{%- set showLogo = logo and logo_permission %}
+<article class="article wrap">
+  <header class="article__head">
+    <p class="meta"><a href="/speaking/">Speaking &amp; Media Kit</a><span>{{ page.date | dateLong }}</span>{% if role %}<span>{{ role }}</span>{% endif %}</p>
+    {%- if showLogo %}<img class="tl__logo" src="{{ logo }}" alt="{{ organisation }} logo" width="64" height="64" style="margin:10px 0 6px">{% endif %}
+    <h1>{{ title }}</h1>
+    <p class="article__dek">{{ organisation }}{% if chapter %}, {{ chapter }}{% endif %}{% if topic %}. Topic: {{ topic }}{% endif %}</p>
+  </header>
+  <div class="prose">
+    {%- if summary %}<p>{{ summary }}</p>{% endif %}
+{{ content | safe }}
+    {%- if photos and photos.length %}
+    <div class="photo-grid">{% for ph in photos %}{% if ph.image %}<figure><img src="{{ ph.image }}" alt="{{ ph.alt }}" loading="lazy">{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>{% endif %}{% endfor %}</div>
+    {%- endif %}
+    {%- for v in videos %}{% if v.url %}{{ v.url | embed(v.caption) | safe }}{% endif %}{% endfor %}
+    {%- if documents and documents.length %}
+    <h2>Supporting documents</h2>
+    <ul class="stack">{% for doc in documents %}{% if doc.file %}<li><a class="row" href="{{ doc.file }}"><div><h3>{{ doc.title }}</h3>{% if doc.description %}<p>{{ doc.description }}</p>{% endif %}</div><span class="row__meta">Open</span></a></li>{% endif %}{% endfor %}</ul>
+    {%- endif %}
+  </div>
+  <footer class="article__foot"><a class="btn" href="/contact/?type=speaking">Book CCA to speak</a></footer>
+</article>

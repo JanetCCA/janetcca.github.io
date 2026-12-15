@@ -50,6 +50,7 @@ singletons:
           - { name: whatsapp_link, label: WhatsApp link, widget: string, required: false }
           - { name: booking_label, label: Booking button text, widget: string, required: false }
           - { name: booking_link, label: Booking link (Calendly), widget: string, required: false }
+          - { name: form_id, label: Tally enquiry form ID, widget: string, required: false }
       - name: menu
         label: Menu
         widget: list
@@ -89,22 +90,49 @@ singletons:
           - { name: script_font_name, label: Script font name, widget: string }
           - { name: script_font_file, label: Script font file, widget: file, required: false, hint: "Upload your licensed Beautifully Delicious Script .woff2 or .otf. Until then, signature touches use Cormorant Garamond italic." }
 
-  - name: masterclass
-    label: Featured masterclass
-    icon: school
-    file: src/_data/masterclass.json
+  - name: founder
+    label: Founder profile
+    icon: person
+    file: src/_data/founder.json
     format: json
     fields:
-      - { name: show, label: Show on the site, widget: boolean, default: true }
-      - { name: kicker, label: Small line above the title, widget: string, required: false }
-      - { name: title, label: Title, widget: string }
-      - { name: subtitle, label: Subtitle, widget: string, required: false }
-      - { name: summary, label: Who it is for, widget: text }
-      - { name: facts, label: Key facts, widget: list, hint: "Short items shown as tags, e.g. 6 live sessions." }
-      - { name: schedule, label: Schedule lines, widget: list, required: false }
-      - { name: pricing, label: "Prices and early-bird deadline", widget: text, hint: "Everything about price in one place. Keep it matching your checkout." }
-      - { name: register_label, label: Button text, widget: string }
-      - { name: register_url, label: Registration link, widget: string }
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Title, widget: string }
+      - { name: photo, label: Photo, widget: image, required: false }
+      - { name: photo_alt, label: Photo description, widget: string, required: false }
+      - { name: bio, label: Biography, widget: text, hint: "Used on the homepage and the Speaking & Media Kit, so there is one version to keep up to date." }
+      - { name: bio_2, label: Second paragraph, widget: text, required: false }
+      - { name: signature, label: Signature (script font), widget: string, required: false }
+      - { name: expertise, label: Areas of expertise, widget: list, required: false }
+      - { name: speaking_experience, label: Speaking and facilitation experience, widget: text, required: false, hint: "Only real experience. Shown on the Speaking & Media Kit." }
+      - { name: bio_file, label: Downloadable speaker bio (PDF), widget: file, required: false }
+
+  - name: speaking
+    label: Speaking & Media Kit page
+    icon: campaign
+    file: src/_data/speaking.json
+    format: json
+    fields:
+      - { name: heading, label: Headline, widget: string }
+      - { name: intro, label: Intro, widget: text }
+      - { name: book_label, label: Booking button text, widget: string }
+      - { name: topics_heading, label: Topics heading, widget: string }
+      - { name: topics_intro, label: Topics note, widget: string, required: false }
+      - { name: engagements_heading, label: Engagements heading, widget: string }
+      - { name: engagements_intro, label: Engagements note, widget: string, required: false }
+      - { name: formats_heading, label: Formats heading, widget: string }
+      - name: formats
+        label: Speaking formats
+        widget: list
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Format, widget: string }
+          - { name: text, label: Description, widget: text, required: false }
+          - { name: show, label: Show, widget: boolean, default: true }
+      - { name: booking_heading, label: Booking heading, widget: string }
+      - { name: booking_text, label: Booking text, widget: text }
+      - { name: seo_title, label: Search title, widget: string }
+      - { name: seo_description, label: Search description, widget: text }
 
 collections:
   - name: blog
@@ -168,6 +196,142 @@ collections:
           - { name: seo_description, label: Search description, widget: text, required: false, hint: "Optional. About 150 characters. The short summary is used if empty." }
           - { name: share_image, label: Social share image, widget: image, required: false, hint: "Optional. 1200 × 630 works best. The featured image is used if empty." }
 
+  - name: programmes
+    label: Programmes and masterclasses
+    label_singular: programme
+    icon: school
+    folder: src/_data/programmes
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{title}} · {{status}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: subtitle, label: Subtitle, widget: string, required: false }
+      - { name: kind, label: Type, widget: select, default: Masterclass, options: [Masterclass, Course, Workshop, Webinar, Training programme, Cohort, Short series] }
+      - name: status
+        label: Status
+        widget: select
+        default: upcoming
+        options:
+          - { label: "Coming soon", value: upcoming }
+          - { label: "Registration open", value: registration_open }
+          - { label: "Registration closed", value: registration_closed }
+          - { label: "In progress", value: in_progress }
+          - { label: "Completed", value: completed }
+          - { label: "Archived (hidden)", value: archived }
+        hint: "Once every session has ended, the programme moves to Past programmes on its own."
+      - { name: featured, label: Feature on the homepage, widget: boolean, default: false, hint: "The first live programme with this on is shown on the homepage and the Learn page." }
+      - { name: start_date, label: Start date, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: kicker, label: Small line above the title, widget: string, required: false }
+      - { name: summary, label: Description, widget: text }
+      - { name: audience, label: Who it is for, widget: text, required: false }
+      - { name: objectives, label: Learning objectives, widget: list, required: false }
+      - { name: facts, label: Key facts, widget: list, required: false, hint: "Short tags, e.g. Google Meet." }
+      - { name: pricing, label: Prices and deadlines, widget: text, required: false, hint: "Keep it matching your checkout." }
+      - { name: register_label, label: Button text, widget: string, default: Register }
+      - { name: register_url, label: Registration link, widget: string, required: false }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: image_alt, label: Image description, widget: string, required: false }
+      - name: sessions
+        label: Sessions
+        widget: list
+        required: false
+        summary: "Session {{number}}: {{title}}"
+        hint: "Add as many as the programme has. They're shown in date order."
+        fields:
+          - { name: number, label: Session number, widget: number, value_type: int }
+          - { name: title, label: Session title, widget: string, required: false }
+          - { name: description, label: Description, widget: text, required: false }
+          - { name: objectives, label: Learning objectives, widget: list, required: false }
+          - { name: starts, label: Starts, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+          - { name: duration_minutes, label: Length in minutes, widget: number, value_type: int, default: 90 }
+          - name: status
+            label: Status
+            widget: select
+            default: scheduled
+            options:
+              - { label: Scheduled, value: scheduled }
+              - { label: Rescheduled, value: rescheduled }
+              - { label: Cancelled, value: cancelled }
+              - { label: Done, value: done }
+
+  - name: topics
+    label: Speaking topics
+    label_singular: topic
+    icon: record_voice_over
+    folder: src/_data/topics
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}} · {{title}}"
+    fields:
+      - { name: title, label: Topic, widget: string }
+      - { name: summary, label: Short description, widget: text }
+      - { name: points, label: Key discussion points, widget: list, required: false }
+      - { name: audience, label: Intended audience, widget: string, required: false }
+      - { name: outcomes, label: Outcomes and takeaways, widget: list, required: false }
+      - { name: formats, label: Suitable formats, widget: list, required: false, hint: "e.g. Keynote, Workshop" }
+      - { name: order, label: Order, widget: number, value_type: int, default: 10, hint: "Lower numbers show first." }
+      - { name: published, label: Published, widget: boolean, default: true }
+
+  - name: engagements
+    label: Speaking engagements
+    label_singular: engagement
+    icon: event
+    folder: src/engagements
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{organisation}}-{{title}}"
+    summary: "{{organisation}} · {{title}}"
+    sortable_fields: [date, organisation]
+    fields:
+      - { name: organisation, label: Organisation or event, widget: string }
+      - { name: chapter, label: "Chapter, department or audience", widget: string, required: false }
+      - { name: title, label: Event title, widget: string }
+      - { name: topic, label: Topic delivered, widget: string, required: false }
+      - { name: role, label: My role, widget: select, default: Speaker, options: [Speaker, Keynote speaker, Facilitator, Trainer, Panellist, Moderator, Guest, Host] }
+      - { name: date, label: Date, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: summary, label: Short description, widget: text }
+      - { name: logo, label: Organisation logo, widget: image, required: false }
+      - { name: logo_permission, label: I have permission to show this logo, widget: boolean, default: false }
+      - name: photos
+        label: Photos
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: alt, label: Photo description, widget: string }
+          - { name: caption, label: Caption, widget: string, required: false }
+      - name: videos
+        label: Videos
+        widget: list
+        required: false
+        fields:
+          - { name: url, label: Video link (YouTube, Vimeo, Instagram, TikTok, LinkedIn), widget: string }
+          - { name: caption, label: Caption, widget: string, required: false }
+      - name: documents
+        label: Supporting documents
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: file, label: File, widget: file }
+          - { name: description, label: What it is, widget: text, required: false }
+      - { name: body, label: More detail, widget: richtext, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: published, label: Published, widget: boolean, default: false, hint: "Publish once the organisation is happy for it to appear." }
+
   - name: pages
     label: Pages
     icon: description
@@ -210,19 +374,7 @@ collections:
               - { name: text, label: Text, widget: text }
               - { name: link_label, label: Link text, widget: string }
               - { name: url, label: Link, widget: string }
-          - name: founder
-            label: Founder & CEO section
-            widget: object
-            collapsed: true
-            fields:
-              - { name: show, label: Show this section, widget: boolean, default: true }
-              - { name: label, label: Small title, widget: string }
-              - { name: name, label: Name, widget: string }
-              - { name: text, label: Bio, widget: text }
-              - { name: text_2, label: Second paragraph, widget: text, required: false }
-              - { name: signature, label: Signature (script font), widget: string, required: false }
-              - { name: image, label: Photo, widget: image, required: false }
-              - { name: image_alt, label: Photo description, widget: string, required: false }
+          - { name: show_founder, label: Show the Founder & CEO section, widget: boolean, default: true, hint: "Edit the text under Founder profile." }
           - name: cta
             label: Bottom invitation
             widget: object
@@ -292,7 +444,7 @@ collections:
             widget: list
             required: false
             summary: "{{title}}"
-            hint: "The featured masterclass has its own section in the sidebar. This list stays hidden until you add something."
+            hint: "Links to programmes hosted elsewhere. Your own programmes are under Programmes and masterclasses."
             fields:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Description, widget: text, required: false }
@@ -302,6 +454,9 @@ collections:
           - { name: teams_text, label: Team training text, widget: text }
           - { name: teams_url, label: Team training link, widget: string }
           - { name: teams_button, label: Team training button text, widget: string, required: false }
+          - { name: current_heading, label: Other open programmes heading, widget: string }
+          - { name: details_label, label: Details button text, widget: string }
+          - { name: past_heading, label: Past programmes heading, widget: string }
           - { name: seo_title, label: Search title, widget: string }
           - { name: seo_description, label: Search description, widget: text }
 
@@ -343,6 +498,16 @@ collections:
           - { name: seo_title, label: Search title, widget: string }
           - { name: seo_description, label: Search description, widget: text }
 
+      - name: contact
+        label: Contact
+        file: src/_data/contact.json
+        fields:
+          - { name: heading, label: Headline, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: direct_heading, label: Direct contact heading, widget: string }
+          - { name: seo_title, label: Search title, widget: string }
+          - { name: seo_description, label: Search description, widget: text }
+
       - name: hub
         label: Student hub
         file: src/_data/hub.json
@@ -354,15 +519,6 @@ collections:
           - { name: access_text, label: Access text, widget: text }
           - { name: sessions_heading, label: Sessions heading, widget: string }
           - { name: sessions_note, label: Note under sessions, widget: text, required: false }
-          - name: sessions
-            label: Upcoming live sessions
-            widget: list
-            required: false
-            summary: "{{title}}"
-            hint: "Dates only. Never put join links here: this page is public."
-            fields:
-              - { name: title, label: Session, widget: string }
-              - { name: starts, label: Starts, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
           - { name: sessions_empty, label: Text when no sessions are coming up, widget: string }
           - { name: help_heading, label: Help heading, widget: string }
           - { name: seo_title, label: Search title, widget: string }

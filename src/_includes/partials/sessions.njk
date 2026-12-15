@@ -1,0 +1,21 @@
+<ol class="sessions{% if compact %} sessions--compact{% endif %}">
+{%- for s in ss %}
+  {%- set n = s.number or loop.index %}
+  <li class="session" data-starts="{{ s.starts }}">
+    {%- if compact %}
+    <div class="session__body">
+      <h4>Session {{ n }}{% if s.title %}: {{ s.title }}{% endif %}</h4>
+      <p class="session__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time>, {{ s | sessionTime }}{% if s.status | sessionStatus %} <span class="badge">{{ s.status | sessionStatus }}</span>{% endif %}</p>
+    </div>
+    {%- else %}
+    <span class="session__no">Session {{ n }}</span>
+    <div class="session__body">
+      {%- if s.title %}<h4>{{ s.title }}</h4>{% endif %}
+      <p class="session__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time>, {{ s | sessionTime }}{% if s.status | sessionStatus %} <span class="badge">{{ s.status | sessionStatus }}</span>{% endif %}</p>
+      {%- if s.description %}<p>{{ s.description }}</p>{% endif %}
+      {%- if s.objectives and s.objectives.length %}<ul>{% for o in s.objectives %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {%- endif %}
+  </li>
+{%- endfor %}
+</ol>

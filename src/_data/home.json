@@ -29,6 +29,12 @@
       "url": "/work/"
     },
     {
+      "title": "Speaking & Media Kit",
+      "text": "Topics, formats and how to book CCA for your event, panel or podcast.",
+      "link_label": "See the media kit",
+      "url": "/speaking/"
+    },
+    {
       "title": "Resources",
       "text": "Templates, guides and checklists you can use straight away.",
       "link_label": "Open the library",
@@ -50,17 +56,8 @@
   "cta": {
     "heading": "Looking for a speaker, moderator or trainer?",
     "text": "Tell us about your event or team, the audience, and what they should walk away able to do.",
-    "button_label": "Email hello@confidentcreatoracademy.com",
-    "button_url": "mailto:hello@confidentcreatoracademy.com"
+    "button_label": "Send an enquiry",
+    "button_url": "/contact/?type=speaking"
   },
-  "founder": {
-    "show": true,
-    "label": "Founder & CEO",
-    "name": "Janet Gathuru",
-    "text": "Janet Gathuru is a digital marketing strategist, speaker and the Founder & CEO of Confident Creator Academy. She helps professionals, consultants, founders and business owners turn their expertise into visibility, authority and opportunities online, and is known for turning complex marketing ideas into practical action steps.",
-    "text_2": "CCA is founder-led: Janet designs every programme and leads our training, speaking and advisory work.",
-    "signature": "Janet Gathuru",
-    "image": "/assets/img/founder.jpg",
-    "image_alt": "Janet Gathuru speaking at an event, holding a microphone"
-  }
+  "show_founder": true
 }
