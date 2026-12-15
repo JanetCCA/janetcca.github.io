@@ -106,6 +106,7 @@ singletons:
       - { name: expertise, label: Areas of expertise, widget: list, required: false }
       - { name: speaking_experience, label: Speaking and facilitation experience, widget: text, required: false, hint: "Only real experience. Shown on the Speaking & Media Kit." }
       - { name: bio_file, label: Downloadable speaker bio (PDF), widget: file, required: false }
+      - { name: media_kit_file, label: Downloadable media kit (PDF), widget: file, required: false, hint: "Upload your media kit here and a Download media kit button appears on the home page and the Speaking page. Leave empty to hide it." }
 
   - name: speaking
     label: Speaking & Media Kit page
@@ -182,7 +183,7 @@ singletons:
         fields:
           - { name: id, label: Short ID (no spaces), widget: string, hint: "Used by the waitlist. Do not change it once people have joined." }
           - { name: name, label: Name, widget: string }
-          - { name: stage, label: Ladder step, widget: select, options: ["Start free", "Learn with us", "Work with us", "Stay with us"] }
+          - { name: stage, label: Ladder step, widget: select, options: ["Start free", "Learn with us", "Work with us", "Stay with us", "Done for you"] }
           - { name: text, label: Short description, widget: text }
           - { name: status, label: Status, widget: select, options: [{ label: Live, value: live }, { label: Coming soon, value: coming_soon }], default: coming_soon }
           - { name: cta_label, label: Button text (live offers), widget: string, required: false }

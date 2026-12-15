@@ -14,6 +14,7 @@ eleventyComputed:
     <p class="lead">{{ speaking.intro }}</p>
     <div class="btns">
       <a class="btn" href="/contact/?type=speaking">{{ speaking.book_label }}</a>
+      {%- if founder.media_kit_file %}<a class="btn btn--ghost" href="{{ founder.media_kit_file }}" download>Download media kit</a>{% endif %}
       {%- if founder.bio_file %}<a class="btn btn--ghost" href="{{ founder.bio_file }}" download>Download speaker bio</a>{% endif %}
     </div>
   </div>

@@ -6,7 +6,7 @@
   <div class="wrap">
     <h2 class="sec" id="offers-{{ place }}">{{ offerBlock.heading or "More from CCA" }}</h2>
     {%- if offerBlock.intro %}<p class="offers-block__intro">{{ offerBlock.intro }}</p>{% endif %}
-    <ul class="offers">
+    <ul class="lrows">
       {%- for o in offerList %}{% include "partials/offer-card.njk" %}{% endfor %}
     </ul>
     <p class="offers-block__more"><a href="/start/">See every way to work with us</a></p>

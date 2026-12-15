@@ -99,15 +99,6 @@ cms_entry: "#/collections/pages/entries/home"
   </div>
 </section>
 
-{%- if offers.start_heading %}
-<section class="start-band section--tight" aria-labelledby="start-h">
-  <div class="wrap start-band__in">
-    <div><h2 id="start-h" class="sec">{{ offers.start_heading }}</h2><p>{{ offers.start_intro }}</p></div>
-    <a class="btn" href="/start/">See every way to work with us</a>
-  </div>
-</section>
-{%- endif %}
-
 {%- set f = founder %}
 {%- if home.show_founder != false and f.name %}
 <section class="founder section" id="founder" aria-labelledby="founder-h">
@@ -120,7 +111,7 @@ cms_entry: "#/collections/pages/entries/home"
       <h2 id="founder-h">{{ f.name }}</h2>
       <p>{{ f.bio }}</p>
       {%- if f.bio_2 %}<p>{{ f.bio_2 }}</p>{% endif %}
-      <p><a href="/speaking/">Speaking &amp; Media Kit</a></p>
+      <div class="btns" style="margin-top:22px"><a class="btn btn--ghost" href="/speaking/">Speaking &amp; Media Kit</a>{% if f.media_kit_file %}<a class="btn btn--ghost" href="{{ f.media_kit_file }}" download>Download media kit</a>{% endif %}</div>
       {%- if f.signature %}<span class="founder__sig script" aria-hidden="true">{{ f.signature }}</span>{% endif %}
     </div>
   </div>
