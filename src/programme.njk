@@ -45,3 +45,6 @@ eleventyComputed:
     </div>
   </aside>
 </div>
+{%- if p.status != "completed" and p.status != "archived" %}
+{%- set place = "programme" %}{% include "partials/offers.njk" %}
+{%- endif %}

@@ -410,3 +410,18 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 /* four channels: a grid that wraps instead of scrolling sideways */
 .chans { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
 @media (max-width: 700px) { .chans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
+
+/* Offer ladder */
+.offers { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.offer { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); padding: 22px 24px 24px; display: flex; flex-direction: column; }
+.offer--soon { border-style: dashed; }
+.offer__stage { margin: 0 0 10px; }
+.offer h3 { font-size: 1.55rem; margin-bottom: 6px; }
+.offer p { color: var(--text-2); }
+.offer__go { margin: auto 0 0; padding-top: 14px; }
+.offers-block__intro { margin: 0; max-width: 56ch; color: var(--text-2); }
+.offers-block__more { margin: 18px 0 0; }
+.offers-stage { border-top: 1px solid var(--line-strong); }
+.start-band { border-top: 1px solid var(--line-strong); }
+.start-band__in { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.start-band__in p { margin: 0; max-width: 56ch; color: var(--text-2); }

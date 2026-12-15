@@ -99,6 +99,15 @@ cms_entry: "#/collections/pages/entries/home"
   </div>
 </section>
 
+{%- if offers.start_heading %}
+<section class="start-band section--tight" aria-labelledby="start-h">
+  <div class="wrap start-band__in">
+    <div><h2 id="start-h" class="sec">{{ offers.start_heading }}</h2><p>{{ offers.start_intro }}</p></div>
+    <a class="btn" href="/start/">See every way to work with us</a>
+  </div>
+</section>
+{%- endif %}
+
 {%- set f = founder %}
 {%- if home.show_founder != false and f.name %}
 <section class="founder section" id="founder" aria-labelledby="founder-h">

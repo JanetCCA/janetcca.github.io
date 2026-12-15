@@ -1,0 +1,15 @@
+{#- Expects: o (one tier). Live tiers link out; Coming soon tiers go to the waitlist. -#}
+{%- set isLive = (o.status == "live") -%}
+{%- if isLive -%}
+  {%- set href = site.contact.booking_link if o.use_booking else o.cta_url -%}
+{%- else -%}
+  {%- set href = "/waitlist/?offer=" ~ (o.id | urlencode) -%}
+{%- endif -%}
+<li class="offer{% if not isLive %} offer--soon{% endif %}">
+  <p class="offer__stage"><span class="badge">{% if isLive %}{{ o.stage }}{% else %}Coming soon{% endif %}</span></p>
+  <h3>{{ o.name }}</h3>
+  <p>{{ o.text }}</p>
+  {%- if href and (not isLive or o.cta_label) %}
+  <p class="offer__go"><a class="btn btn--ghost" href="{{ href }}"{% if href.startsWith("http") %} rel="noopener"{% endif %}>{% if isLive %}{{ o.cta_label }}{% else %}Join the waitlist{% endif %}</a></p>
+  {%- endif %}
+</li>

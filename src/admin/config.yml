@@ -134,6 +134,72 @@ singletons:
       - { name: seo_title, label: Search title, widget: string }
       - { name: seo_description, label: Search description, widget: text }
 
+  - name: offers
+    label: Offers and upsells
+    icon: sell
+    file: src/_data/offers.json
+    format: json
+    fields:
+      - { name: start_heading, label: "Start here page: headline", widget: string }
+      - { name: start_intro, label: "Start here page: intro", widget: text }
+      - { name: start_help_text, label: "Start here page: help line", widget: string }
+      - { name: start_help_label, label: "Start here page: help button", widget: string }
+      - { name: waitlist_form_id, label: Waitlist form ID, widget: string, hint: "Leave as vXBGEA. Sign-ups arrive in your Tally account." }
+      - name: blocks
+        label: Headings for the offer boxes
+        widget: object
+        collapsed: true
+        fields:
+          - name: programme
+            label: On programme pages
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string, required: false }
+          - name: post
+            label: Under blog posts
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string, required: false }
+          - name: learn
+            label: On the Learn page
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string, required: false }
+          - name: work
+            label: On the Work with us page
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string, required: false }
+      - name: tiers
+        label: Offers
+        widget: list
+        summary: "{{name}} ({{status}})"
+        hint: "Each offer is a step on the ladder. Set Status to Live only when people can really buy or book it. Coming soon offers send people to the waitlist."
+        fields:
+          - { name: id, label: Short ID (no spaces), widget: string, hint: "Used by the waitlist. Do not change it once people have joined." }
+          - { name: name, label: Name, widget: string }
+          - { name: stage, label: Ladder step, widget: select, options: ["Start free", "Learn with us", "Work with us", "Stay with us"] }
+          - { name: text, label: Short description, widget: text }
+          - { name: status, label: Status, widget: select, options: [{ label: Live, value: live }, { label: Coming soon, value: coming_soon }], default: coming_soon }
+          - { name: cta_label, label: Button text (live offers), widget: string, required: false }
+          - { name: cta_url, label: Button link (live offers), widget: string, required: false, hint: "A page on this site such as /learn/ or a full link starting with https://" }
+          - { name: use_booking, label: Use my booking link (Calendly) as the button link, widget: boolean, default: false, required: false }
+          - name: show_on
+            label: Show this offer on
+            widget: select
+            multiple: true
+            options:
+              - { label: "Programme pages", value: programme }
+              - { label: "Blog posts", value: post }
+              - { label: "Learn page", value: learn }
+              - { label: "Work with us page", value: work }
+              - { label: "Start here page", value: ladder }
+          - { name: show, label: Show, widget: boolean, default: true, required: false }
+
 collections:
   - name: blog
     label: Blog posts

@@ -1,0 +1,25 @@
+{
+  "waitlist_form_id": "vXBGEA",
+  "start_heading": "Start here",
+  "start_intro": "Wherever you are with your content and your visibility, there is a next step. Pick the stage that fits and go from there. Anything marked Coming soon has a waitlist, so you hear first.",
+  "start_help_text": "Not sure which step fits you?",
+  "start_help_label": "Tell us where you are",
+  "blocks": {
+    "programme": {"heading": "Want more support around this?", "intro": "Options that go with this programme."},
+    "post": {"heading": "Keep going with Confident Creator Academy", "intro": "If this was useful, here are the next steps."},
+    "learn": {"heading": "Not ready for a live programme?", "intro": "Other ways to learn and work with us."},
+    "work": {"heading": "Looking for a smaller first step?", "intro": "You do not have to start with a big engagement."}
+  },
+  "tiers": [
+    {"id": "follow", "stage": "Start free", "name": "Follow along", "text": "Follow Confident Creator Academy for ideas on content, positioning and visibility.", "status": "live", "cta_label": "See where we post", "cta_url": "/#chan-h", "use_booking": false, "show_on": ["post", "ladder"], "show": true},
+    {"id": "free-guide", "stage": "Start free", "name": "Free starter guide", "text": "A free, practical starting point for turning your expertise into visible authority online. Join the waitlist and we will send it when it is ready.", "status": "coming_soon", "cta_label": "", "cta_url": "", "use_booking": false, "show_on": ["post", "work", "ladder"], "show": true},
+    {"id": "masterclass", "stage": "Learn with us", "name": "Live masterclasses and programmes", "text": "Live learning led by Janet. Dates, sessions and prices are on the Learn page.", "status": "live", "cta_label": "See what is open", "cta_url": "/learn/", "use_booking": false, "show_on": ["post", "work", "ladder"], "show": true},
+    {"id": "replay", "stage": "Learn with us", "name": "Learn at your own pace", "text": "Recorded, self-paced versions for people who cannot make the live dates or want a lighter first step.", "status": "coming_soon", "cta_label": "", "cta_url": "", "use_booking": false, "show_on": ["programme", "learn", "ladder"], "show": true},
+    {"id": "toolkit", "stage": "Learn with us", "name": "Templates and toolkits", "text": "Ready-to-use frameworks and templates you can apply the same day.", "status": "coming_soon", "cta_label": "", "cta_url": "", "use_booking": false, "show_on": ["programme", "learn", "work", "ladder"], "show": true},
+    {"id": "consultation", "stage": "Work with us", "name": "1:1 strategy consultation", "text": "A focused session with Janet to find the gaps in your online presence and agree clear next steps.", "status": "live", "cta_label": "Book a consultation", "cta_url": "", "use_booking": true, "show_on": ["programme", "learn", "post", "ladder"], "show": true},
+    {"id": "training", "stage": "Work with us", "name": "Team training and workshops", "text": "Workshops and webinars that help your team communicate its value and show up consistently online.", "status": "live", "cta_label": "Enquire about training", "cta_url": "/contact/?type=work", "use_booking": false, "show_on": ["programme", "ladder"], "show": true},
+    {"id": "speaking", "stage": "Work with us", "name": "Speaking and moderating", "text": "Talks and moderated conversations on digital growth, visibility, content and positioning.", "status": "live", "cta_label": "Book Janet to speak", "cta_url": "/contact/?type=speaking", "use_booking": false, "show_on": ["ladder"], "show": true},
+    {"id": "delivery", "stage": "Work with us", "name": "Done-for-you delivery", "text": "Social media management, content production, SEO, email and paid ads, delivered through our vetted partner network and managed by CCA.", "status": "live", "cta_label": "Ask about delivery", "cta_url": "/contact/?type=work", "use_booking": false, "show_on": ["ladder"], "show": true},
+    {"id": "community", "stage": "Stay with us", "name": "CCA community", "text": "A place to keep learning, ask questions and stay consistent once a programme ends.", "status": "coming_soon", "cta_label": "", "cta_url": "", "use_booking": false, "show_on": ["learn", "ladder"], "show": true}
+  ]
+}

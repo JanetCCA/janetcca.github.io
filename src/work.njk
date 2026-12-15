@@ -58,6 +58,8 @@ cms_entry: "#/collections/pages/entries/work"
   </aside>
 </div>
 
+{%- set place = "work" %}{% include "partials/offers.njk" %}
+
 {%- if work.cta.heading %}
 <section class="band-dark section" aria-labelledby="wcta">
   <div class="wrap">

@@ -223,6 +223,24 @@ export default function (eleventyConfig) {
     const q = fams.map((f) => "family=" + encodeURIComponent(f).replace(/%20/g, "+") + ":ital,wght@0,400;0,500;0,600;0,700;1,400;1,500").join("&");
     return "https://fonts.googleapis.com/css2?" + q + "&display=swap";
   });
+  // Offer ladder: tiers live in src/_data/offers.json and are edited at /admin.
+  eleventyConfig.addFilter("offersFor", (tiers, place) =>
+    (tiers || []).filter((t) => t && String(t.name || "").trim() && t.show !== false && (t.show_on || []).includes(place)));
+  eleventyConfig.addFilter("offerStages", (tiers) => {
+    const order = [];
+    const by = {};
+    (tiers || []).filter((t) => t && String(t.name || "").trim() && t.show !== false).forEach((t) => {
+      const k = String(t.stage || "More").trim() || "More";
+      if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push(t);
+    });
+    return order.map((k) => ({ stage: k, tiers: by[k] }));
+  });
+  eleventyConfig.addFilter("offerNames", (tiers) => {
+    const o = {};
+    (tiers || []).forEach((t) => { if (t && t.id && t.name) o[t.id] = t.name; });
+    return JSON.stringify(o).replace(/</g, "\\u003c");
+  });
   eleventyConfig.addFilter("year", () => String(BUILD_TIME.getFullYear()));
   eleventyConfig.addFilter("jsonld", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("isExternal", (u) => /^https?:\/\//i.test(String(u || "")));

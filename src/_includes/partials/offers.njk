@@ -1,0 +1,15 @@
+{#- Expects: place ("programme", "post", "learn" or "work"). Draws nothing when no offer is set for that place. -#}
+{%- set offerList = offers.tiers | offersFor(place) -%}
+{%- set offerBlock = offers.blocks[place] -%}
+{%- if offerList.length %}
+<section class="offers-block section--tight" aria-labelledby="offers-{{ place }}">
+  <div class="wrap">
+    <h2 class="sec" id="offers-{{ place }}">{{ offerBlock.heading or "More from CCA" }}</h2>
+    {%- if offerBlock.intro %}<p class="offers-block__intro">{{ offerBlock.intro }}</p>{% endif %}
+    <ul class="offers">
+      {%- for o in offerList %}{% include "partials/offer-card.njk" %}{% endfor %}
+    </ul>
+    <p class="offers-block__more"><a href="/start/">See every way to work with us</a></p>
+  </div>
+</section>
+{%- endif %}

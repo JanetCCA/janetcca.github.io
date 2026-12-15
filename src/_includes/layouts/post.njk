@@ -38,6 +38,7 @@ og_type: article
     </div>
   </footer>
 </article>
+{%- set place = "post" %}{% include "partials/offers.njk" %}
 {%- set me = null -%}
 {%- for p in collections.posts %}{% if p.url == page.url %}{% set me = p %}{% endif %}{% endfor -%}
 {%- set rel = collections.posts | related(me) -%}
