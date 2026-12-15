@@ -406,3 +406,7 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 [data-theme="dark"] .tl::before { border-color: var(--c-peach); }
 [data-theme="dark"] .prog-sessions h3 a, [data-theme="dark"] a.tl__card:hover h3 { color: var(--c-peach); }
 [data-theme="dark"] .form-panel { border-color: var(--c-tan); }
+
+/* four channels: a grid that wraps instead of scrolling sideways */
+.chans { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+@media (max-width: 700px) { .chans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
