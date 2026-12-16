@@ -688,3 +688,5 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
   .site-foot .fine { padding-top:12px; font-size:.9rem; }
   .site-foot .foot-legal { gap:2px 14px; font-size:.82rem; }
 }
+
+.site-foot .foot-credit { grid-column:1/-1; margin:0; font-size:.74rem; letter-spacing:.02em; opacity:.45; color:var(--c-tan); }
