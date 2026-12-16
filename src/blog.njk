@@ -7,10 +7,9 @@ pagination:
   generatePageOnEmptyData: true
 permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 eleventyComputed:
-  seo_title: "{{ blog.seo_title }}"
-  seo_description: "{{ blog.seo_description }}"
-cms_entry: "#/collections/blog"
----
+  seo_title: "{{ blog.seo_title | safe }}"
+  seo_description: "{{ blog.seo_description | safe }}"
+cms_entry: "#/collections/blog"---
 <section class="page-top page-top--film" data-bgvid="blog">
   <div class="wrap">
     <h1>{{ blog.heading }}</h1>

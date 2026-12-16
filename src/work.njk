@@ -2,10 +2,9 @@
 layout: layouts/base.njk
 permalink: /work/
 eleventyComputed:
-  seo_title: "{{ work.seo_title }}"
-  seo_description: "{{ work.seo_description }}"
-cms_entry: "#/collections/pages/entries/work"
----
+  seo_title: "{{ work.seo_title | safe }}"
+  seo_description: "{{ work.seo_description | safe }}"
+cms_entry: "#/collections/pages/entries/work"---
 <section class="page-top">
   <div class="wrap">
     <h1>{{ work.heading }}</h1>

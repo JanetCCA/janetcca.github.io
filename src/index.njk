@@ -1,10 +1,9 @@
 ---
 layout: layouts/base.njk
 eleventyComputed:
-  seo_title: "{{ home.seo_title }}"
-  seo_description: "{{ home.seo_description }}"
-cms_entry: "#/collections/pages/entries/home"
----
+  seo_title: "{{ home.seo_title | safe }}"
+  seo_description: "{{ home.seo_description | safe }}"
+cms_entry: "#/collections/pages/entries/home"---
 {%- set h = home.hero -%}
 {%- set hv = h.video_desktop -%}
 <section class="hero{% if hv %} hero--video{% endif %}">

@@ -2,10 +2,9 @@
 layout: layouts/base.njk
 permalink: /hub/
 eleventyComputed:
-  seo_title: "{{ hub.seo_title }}"
-  seo_description: "{{ hub.seo_description }}"
-cms_entry: "#/collections/pages/entries/hub"
----
+  seo_title: "{{ hub.seo_title | safe }}"
+  seo_description: "{{ hub.seo_description | safe }}"
+cms_entry: "#/collections/pages/entries/hub"---
 <section class="page-top">
   <div class="wrap">
     <h1>{{ hub.heading }}</h1>

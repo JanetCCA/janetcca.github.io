@@ -6,9 +6,8 @@ pagination:
   alias: svc
 permalink: "/work/{{ svc.slug }}/"
 eleventyComputed:
-  seo_title: "{{ svc.name }} | Confident Creator Academy"
-  seo_description: "{{ svc.seo }}"
----
+  seo_title: "{{ svc.name | safe }} | Confident Creator Academy"
+  seo_description: "{{ svc.seo | safe }}"---
 <section class="page-top">
   <div class="wrap">
     <p class="meta"><a class="meta__tag" href="/work/">Work with us</a></p>

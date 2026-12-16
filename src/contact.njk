@@ -2,9 +2,8 @@
 layout: layouts/base.njk
 permalink: /contact/
 eleventyComputed:
-  seo_title: "{{ contact.seo_title }}"
-  seo_description: "{{ contact.seo_description }}"
----
+  seo_title: "{{ contact.seo_title | safe }}"
+  seo_description: "{{ contact.seo_description | safe }}"---
 <section class="page-top page-top--film" data-bgvid="contact">
   <div class="wrap">
     <h1>{{ contact.heading }}</h1>

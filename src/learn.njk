@@ -2,10 +2,9 @@
 layout: layouts/base.njk
 permalink: /learn/
 eleventyComputed:
-  seo_title: "{{ learn.seo_title }}"
-  seo_description: "{{ learn.seo_description }}"
-cms_entry: "#/collections/programmes"
----
+  seo_title: "{{ learn.seo_title | safe }}"
+  seo_description: "{{ learn.seo_description | safe }}"
+cms_entry: "#/collections/programmes"---
 <section class="page-top page-top--film" data-bgvid="learn">
   <div class="wrap">
     <h1>{{ learn.heading }}</h1>

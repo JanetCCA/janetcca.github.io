@@ -6,9 +6,8 @@ pagination:
   alias: cat
 permalink: "/blog/category/{{ cat.slug }}/"
 eleventyComputed:
-  title: "{{ cat.name }}"
-  seo_description: "Articles on {{ cat.name }} from {{ site.name }}."
----
+  title: "{{ cat.name | safe }}"
+  seo_description: "Articles on {{ cat.name | safe }} from {{ site.name | safe }}."---
 {%- set posts = cat.posts %}
 <section class="page-top"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>{{ cat.name }}</h1></div></section>
 <div class="wrap" style="padding-bottom:64px">

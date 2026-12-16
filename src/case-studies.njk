@@ -2,10 +2,9 @@
 layout: layouts/base.njk
 permalink: /case-studies/
 eleventyComputed:
-  seo_title: "{{ results.seo_title }}"
-  seo_description: "{{ results.seo_description }}"
-cms_entry: "#/collections/pages/entries/results"
----
+  seo_title: "{{ results.seo_title | safe }}"
+  seo_description: "{{ results.seo_description | safe }}"
+cms_entry: "#/collections/pages/entries/results"---
 <section class="page-top">
   <div class="wrap">
     <h1>{{ results.heading }}</h1>
