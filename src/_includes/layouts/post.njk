@@ -10,8 +10,8 @@ og_type: article
     <p class="meta">
       <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time>
       <span>{{ mins }} min read</span>
-      {%- if series and not isCase %}<a href="/blog/series/{{ series | slug }}/">{{ series }}</a>{% endif %}
-      {%- if isCase %}{% if case_study.service %}<a class="meta__tag" href="/case-studies/?service={{ case_study.service | slug }}">{{ case_study.service }}</a>{% else %}<a href="/case-studies/">Case study</a>{% endif %}{% elif category %}<a href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
+      {%- if series and not isCase %}<a class="meta__tag" href="/blog/series/{{ series | slug }}/">{{ series }}</a>{% endif %}
+      {%- if isCase %}{% if case_study.service %}<a class="meta__tag" href="/case-studies/?service={{ case_study.service | slug }}">{{ case_study.service }}</a>{% else %}<a href="/case-studies/">Case study</a>{% endif %}{% elif category %}<a class="meta__tag" href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
     </p>
     <h1>{{ title }}</h1>
     {%- if excerpt %}<p class="article__dek">{{ excerpt }}</p>{% endif %}
