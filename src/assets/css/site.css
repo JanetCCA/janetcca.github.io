@@ -591,3 +591,6 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .svc-chip:hover { background: var(--surface); }
 .svc-chip.is-on { background: var(--c-brown); border-color: var(--c-brown); color: #fff; }
 .post-list > li[hidden] { display: none; }
+
+.meta a.meta__tag { transition: background .2s, color .2s, border-color .2s; }
+.meta a.meta__tag:hover, .meta a.meta__tag:focus-visible { background: var(--c-brown); color: #fff; border-color: var(--c-brown); }
