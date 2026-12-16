@@ -16,7 +16,7 @@ cms_entry: "#/collections/pages/entries/work"
 <section class="wrap section--tight" aria-label="Services">
   <ul class="svc">
     {%- for s in work.services %}{% if s.name %}
-    <li class="svc__card"><h3>{{ s.name }}</h3><p>{{ s.text }}</p></li>
+    <li class="svc__card"><h3><a href="/work/{{ s.name | lower }}/">{{ s.name }}</a></h3><p>{{ s.text }}</p><span class="svc__more" aria-hidden="true">See how it works</span></li>
     {%- endif %}{% endfor %}
   </ul>
   {%- if work.topics.length %}
