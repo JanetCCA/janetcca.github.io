@@ -16,7 +16,8 @@ case_study:
   services:
     - "Social media management"
     - "Instagram content strategy"
-  result: "126,400 accounts reached and 38% follower growth in 90 days"proof_images:
+  result: "126,400 accounts reached and 38% follower growth in 90 days"
+proof_images:
   - image: "/assets/img/proof/003-dash.webp"
     alt: "Instagram professional dashboard for 1 May to 29 July 2026 showing 126,400 accounts reached and 3,312 followers"
     w: 1400

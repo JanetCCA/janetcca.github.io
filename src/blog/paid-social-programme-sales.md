@@ -16,7 +16,8 @@ case_study:
   services:
     - "Meta Ads, paid social"
     - "Conversion optimisation"
-  result: "24 purchases and 6.00x return on ad spend in 14 days"proof_images:
+  result: "24 purchases and 6.00x return on ad spend in 14 days"
+proof_images:
   - image: "/assets/img/proof/02-ads.webp"
     alt: "Meta Ads Manager showing campaign-level purchase results"
     w: 1400

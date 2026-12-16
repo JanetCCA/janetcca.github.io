@@ -16,7 +16,8 @@ case_study:
   services:
     - "Meta Ads management"
     - "Lead generation"
-  result: "142 leads across three campaigns in 14 days"proof_images:
+  result: "142 leads across three campaigns in 14 days"
+proof_images:
   - image: "/assets/img/proof/001-ads.webp"
     alt: "Meta Ads Manager showing three lead campaigns with 87, 24 and 31 leads and KSh 24,458 spent over 3 to 16 April 2026"
     w: 1400
