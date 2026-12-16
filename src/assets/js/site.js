@@ -6,10 +6,12 @@
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
+    nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.classList.contains("is-open")) { document.documentElement.classList.remove("menu-open"); } });
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.textContent = open ? "Close" : "Menu";
+      document.documentElement.classList.toggle("menu-open", open);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) { toggle.click(); toggle.focus(); }

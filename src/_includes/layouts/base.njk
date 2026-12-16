@@ -35,8 +35,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261216r">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261216s">
 {%- if jsonld %}
 <script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
 {%- endif %}
@@ -61,10 +62,16 @@
     </button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
+      <span class="nav__glow" aria-hidden="true"></span>
+      <p class="nav__label" aria-hidden="true">Navigate</p>
       {%- for item in navItems %}
       {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
       <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
+      <div class="nav__note">
+        <p>{{ site.footer_text }}</p>
+        {%- if site.contact.email %}<a class="nav__mail" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}
+      </div>
     </nav>
   </div>
 </header>
@@ -110,7 +117,7 @@
 
 <a class="edit-fab" href="/admin/{{ cms_entry or '' }}" hidden data-edit-link>Edit this page</a>
 <a class="to-top" href="#main" data-to-top aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=2" defer></script>
 <script defer src="/assets/js/alive.js?v=14"></script>
 <script defer src="/assets/js/consent.js?v=1"></script>
   <script defer src="/assets/js/reveal.js"></script>
