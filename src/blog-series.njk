@@ -10,7 +10,7 @@ cms_entry: "#/collections/pages/entries/blogseries"
 {%- set posts = s.posts %}
 <section class="page-top">
   <div class="wrap">
-    <p class="meta"><a href="/blog/">Blog</a><span>Series</span></p>
+    <p class="meta"><a href="/blog/#series-h">&larr; All series</a></p>
     <h1>{{ s.name }}</h1>
     <p class="lead">{{ s.description }}</p>
     <p class="meta"><span>{% if s.posts.length %}{{ s.posts.length }} article{% if s.posts.length != 1 %}s{% endif %}{% else %}First edition coming soon{% endif %}</span></p>
