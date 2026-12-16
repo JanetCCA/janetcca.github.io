@@ -27,9 +27,21 @@ cms_entry: "#/collections/pages/entries/results"
 {%- endif %}
 <div class="wrap section--tight">
   <h2 class="sec">{{ results.cases_heading }}</h2>
+  {%- set svcs = [] %}
+  {%- for cp in collections.caseStudies %}{% set sv = cp.data.case_study.service %}{% if sv and not (sv in svcs) %}{% set _x = svcs.push(sv) %}{% endif %}{% endfor %}
+  {%- if svcs.length > 1 %}
+  <div class="svc-filter" role="group" aria-label="Filter results by service">
+    <span class="svc-filter__label">Show results for</span>
+    <button type="button" class="svc-chip is-on" data-svc="all" aria-pressed="true">All services</button>
+    {%- for s in svcs %}<button type="button" class="svc-chip" data-svc="{{ s | slug }}" aria-pressed="false">{{ s }}</button>{% endfor %}
+  </div>
+  {%- endif %}
   {%- set posts = collections.caseStudies %}
   {%- set blog = { empty_text: "Case studies will appear here soon." } %}
   {%- include "partials/post-list.njk" %}
+  {%- if svcs.length > 1 %}
+  <script>(function(){var bs=document.querySelectorAll('.svc-chip'),items=document.querySelectorAll('.post-list > li[data-service]');function show(k){items.forEach(function(li){li.hidden=!(k==='all'||li.dataset.service===k)});bs.forEach(function(b){var on=b.dataset.svc===k;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false')})}bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.svc);try{history.replaceState(null,'',b.dataset.svc==='all'?location.pathname:'?service='+b.dataset.svc)}catch(e){}})});var q=(new URLSearchParams(location.search).get('service')||'').replace(/[^a-z0-9-]/g,'');if(q&&document.querySelector('.svc-chip[data-svc="'+q+'"]'))show(q)})();</script>
+  {%- endif %}
 </div>
 {%- set tm = results.testimonials | filled("quote") %}
 {%- if tm.length %}

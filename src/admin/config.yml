@@ -285,6 +285,7 @@ collections:
         fields:
           - { name: client, label: Client, widget: string, required: false }
           - { name: industry, label: Industry, widget: string, required: false }
+          - { name: service, label: Main service (shown as a tag; lets visitors filter results), widget: string, required: false, hint: "One short name, for example Meta advertising. The full list below stays as it is." }
           - { name: services, label: What we did, widget: list, required: false }
           - { name: result, label: Result in one line, widget: string, required: false }
       - name: body
@@ -462,6 +463,9 @@ collections:
               - { name: secondary_url, label: Second button link, widget: string, required: false }
               - { name: image, label: Photo, widget: image, required: false }
               - { name: image_alt, label: Photo description, widget: string, required: false }
+              - { name: video_desktop, label: Background video (computer), widget: file, required: false, hint: "A short, calm .mp4 under 3 MB. Shows behind the headline." }
+              - { name: video_mobile, label: Background video (phone), widget: file, required: false, hint: "A smaller .mp4 under 1 MB for phones." }
+              - { name: poster, label: Still picture shown while the video loads, widget: image, required: false }
           - { name: channels_heading, label: Social circles heading, widget: string }
           - { name: channels_note, label: Social circles note, widget: string, required: false }
           - { name: show_masterclass, label: Show the featured masterclass, widget: boolean, default: true }

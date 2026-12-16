@@ -12,6 +12,7 @@ post_tags:
 case_study:
   client: "Anonymous, at the client's request"
   industry: "Leadership development and corporate training"
+  service: "Meta advertising"
   services:
     - "Meta Ads, paid social"
     - "Conversion optimisation"

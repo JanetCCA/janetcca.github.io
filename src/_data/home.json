@@ -10,7 +10,10 @@
     "secondary_label": "Work with us",
     "secondary_url": "/work/",
     "image": "",
-    "image_alt": ""
+    "image_alt": "",
+    "video_desktop": "/assets/video/hero-desktop.mp4",
+    "video_mobile": "/assets/video/hero-mobile.mp4",
+    "poster": "/assets/video/hero-poster.jpg"
   },
   "channels_heading": "Follow CCA",
   "channels_note": "Tap a circle to go straight there.",

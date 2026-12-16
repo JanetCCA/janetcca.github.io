@@ -12,6 +12,7 @@ post_tags:
 case_study:
   client: "Anonymous, at the client's request"
   industry: "Business consulting, brand strategy and entrepreneurship"
+  service: "Social media management"
   services:
     - "Social media management"
     - "Instagram content strategy"

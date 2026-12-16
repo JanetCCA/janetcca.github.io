@@ -12,6 +12,7 @@ post_tags:
 case_study:
   client: "Anonymous, at the client's request"
   industry: "Digital education, coaching and personal development"
+  service: "Meta advertising"
   services:
     - "Meta Ads management"
     - "Lead generation"
