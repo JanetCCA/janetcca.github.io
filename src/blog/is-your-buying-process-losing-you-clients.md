@@ -2,9 +2,10 @@
 title: Are You Losing Potential Clients Because Your Buying Process Is Unclear?
 kind: article
 status: published
-date: 2026-12-16T09:00:00+03:00
+date: 2026-11-27T09:00:00+03:00
 excerpt: A practical buying-process audit for service businesses. Review offer clarity, scope, timelines, payment and next steps to reduce avoidable friction.
 category: Content to clients
+series: Inside the Growth System
 post_tags:
   - Inside the Growth System
   - client acquisition
