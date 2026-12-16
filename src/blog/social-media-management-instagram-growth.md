@@ -16,7 +16,18 @@ case_study:
   services:
     - "Social media management"
     - "Instagram content strategy"
-  result: "126,400 accounts reached and 38% follower growth in 90 days"
+  result: "126,400 accounts reached and 38% follower growth in 90 days"proof_images:
+  - image: "/assets/img/proof/003-dash.webp"
+    alt: "Instagram professional dashboard for 1 May to 29 July 2026 showing 126,400 accounts reached and 3,312 followers"
+    w: 1400
+    h: 708
+    caption: "Instagram professional dashboard, 90 days."
+  - image: "/assets/img/proof/003-growth.webp"
+    alt: "Instagram followers screen showing 3,312 followers, up 38 percent, with 912 net growth"
+    w: 852
+    h: 1846
+feedback_image: "/assets/img/proof/003-said.webp"
+feedback_alt: "Client feedback message about the Instagram growth, with the client's details blurred"
 seo:
   seo_title: "Case Study: 126,400 Reached and 38% Audience Growth"
   seo_description: "How strategic Instagram management for a brand strategist reached 126,400 accounts and grew the audience by 38% in 90 days."
@@ -56,7 +67,6 @@ Confident Creator Academy developed and implemented a structured social media ma
 
 Reporting period: 1 May to 29 July 2026 (90 days), on Instagram.
 
-<div class="cca-block" data-type="stats" data-json="{&quot;items&quot;: [{&quot;value&quot;: &quot;126,400&quot;, &quot;label&quot;: &quot;accounts reached&quot;}, {&quot;value&quot;: &quot;9,760&quot;, &quot;label&quot;: &quot;content interactions&quot;}, {&quot;value&quot;: &quot;8,420&quot;, &quot;label&quot;: &quot;profile visits&quot;}, {&quot;value&quot;: &quot;+38%&quot;, &quot;label&quot;: &quot;follower growth&quot;}]}"></div>
 
 | Metric | Result |
 | --- | --- |
@@ -79,16 +89,6 @@ Compared with the preceding 90-day period:
 - Accounts reached increased by 218.6%.
 - Content interactions increased by 231.4%, indicating a substantial improvement in audience activity.
 - Profile visits increased by 233.1%, suggesting that more users were taking the next step after discovering the client's content.
-
-## What the client said
-
-The client acknowledged the transformation in their social media presence over the 90-day engagement.
-
-Beyond the increase in visibility and audience size, the feedback highlighted improvements in the quality of engagement, more meaningful conversations, increased profile visits and a steady rise in enquiries for consulting sessions and an upcoming workshop.
-
-The client also recognised the consistency of the content strategy, the quality of the work and the support provided throughout the engagement.
-
-This feedback reinforces an important distinction: effective social media management should not focus exclusively on growing follower numbers. It should also help businesses communicate their expertise, build relationships and create opportunities for meaningful business conversations.
 
 ## Key findings
 

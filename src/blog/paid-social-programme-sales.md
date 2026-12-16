@@ -16,7 +16,18 @@ case_study:
   services:
     - "Meta Ads, paid social"
     - "Conversion optimisation"
-  result: "24 purchases and 6.00x return on ad spend in 14 days"
+  result: "24 purchases and 6.00x return on ad spend in 14 days"proof_images:
+  - image: "/assets/img/proof/02-ads.webp"
+    alt: "Meta Ads Manager showing campaign-level purchase results"
+    w: 1400
+    h: 697
+    caption: "Campaign results in Meta Ads Manager, 1 to 14 June 2026."
+  - image: "/assets/img/proof/02-overview.webp"
+    alt: "Meta Ads Manager performance overview showing 24 purchases, KSh 288,000 conversion value and a 6.00 return on ad spend"
+    w: 1400
+    h: 788
+feedback_image: "/assets/img/proof/02-said.webp"
+feedback_alt: "Client feedback email about the campaign's purchase results, with the client's details blurred"
 seo:
   seo_title: "Case Study: 6.00x Return on Ad Spend With Meta Ads"
   seo_description: "How a conversion-focused Meta advertising strategy recorded 24 programme purchases and a 6.00x return on ad spend in 14 days for a leadership consultancy."
@@ -54,7 +65,6 @@ Confident Creator Academy developed and implemented a conversion-focused Meta ad
 
 Reporting period: 1 to 14 June 2026 (14 days).
 
-<div class="cca-block" data-type="stats" data-json="{&quot;items&quot;: [{&quot;value&quot;: &quot;24&quot;, &quot;label&quot;: &quot;purchases&quot;}, {&quot;value&quot;: &quot;KSh 288,000&quot;, &quot;label&quot;: &quot;purchase conversion value&quot;}, {&quot;value&quot;: &quot;6.00x&quot;, &quot;label&quot;: &quot;return on ad spend&quot;}, {&quot;value&quot;: &quot;KSh 2,000&quot;, &quot;label&quot;: &quot;cost per purchase&quot;}]}"></div>
 
 Total advertising spend was KSh 48,000.
 

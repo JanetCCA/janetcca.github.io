@@ -16,7 +16,14 @@ case_study:
   services:
     - "Meta Ads management"
     - "Lead generation"
-  result: "142 leads across three campaigns in 14 days"
+  result: "142 leads across three campaigns in 14 days"proof_images:
+  - image: "/assets/img/proof/001-ads.webp"
+    alt: "Meta Ads Manager showing three lead campaigns with 87, 24 and 31 leads and KSh 24,458 spent over 3 to 16 April 2026"
+    w: 1400
+    h: 788
+    caption: "Meta Ads Manager, 3 to 16 April 2026. Client campaign names blurred at their request."
+feedback_image: "/assets/img/proof/001-said.webp"
+feedback_alt: "Client feedback message about the lead generation campaigns, with the client's details blurred"
 seo:
   seo_title: "Case Study: 142 Leads Through Meta Advertising"
   seo_description: "How three separate Meta ad campaigns generated 142 leads in 14 days for a digital education and coaching business, with the numbers behind each campaign."
@@ -57,7 +64,6 @@ Our approach included:
 
 Reporting period: 3 to 16 April 2026 (14 days), across 3 separate lead-generation campaigns.
 
-<div class="cca-block" data-type="stats" data-json="{&quot;items&quot;: [{&quot;value&quot;: &quot;142&quot;, &quot;label&quot;: &quot;leads generated&quot;}, {&quot;value&quot;: &quot;22,901&quot;, &quot;label&quot;: &quot;people reached&quot;}, {&quot;value&quot;: &quot;47,638&quot;, &quot;label&quot;: &quot;impressions&quot;}, {&quot;value&quot;: &quot;KSh 172.24&quot;, &quot;label&quot;: &quot;blended cost per lead&quot;}]}"></div>
 
 Total advertising expenditure during the reporting period was **KSh 24,458**.
 
