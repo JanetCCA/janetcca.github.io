@@ -14,6 +14,23 @@ cms_entry: "#/collections/pages/entries/home"
       {%- if h.video_mobile %}<source src="{{ h.video_mobile }}" type="video/mp4" media="(max-width: 700px)">{% endif %}
       <source src="{{ hv }}" type="video/mp4">
     </video>
+    <div class="hero__dim"></div>
+    <div class="hero__light"></div>
+    <svg class="hero__lamp" viewBox="0 0 120 260" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></linearGradient>
+        <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFE7B8"/><stop offset="1" stop-color="#FFB867" stop-opacity="0"/></radialGradient>
+        <linearGradient id="shadeLit" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE3B0"/><stop offset="1" stop-color="#F6B86A"/></linearGradient>
+      </defs>
+      <polygon class="lamp__on" points="20,106 100,106 230,260 -110,260" fill="url(#lampCone)"/>
+      <ellipse cx="60" cy="246" rx="34" ry="8" fill="#2E2018"/>
+      <rect x="57" y="106" width="6" height="140" rx="3" fill="#3E2C21"/>
+      <path d="M18 104C18 60 40 30 60 30s42 30 42 74z" fill="#CDB9A5"/>
+      <path class="lamp__on" d="M18 104C18 60 40 30 60 30s42 30 42 74z" fill="url(#shadeLit)"/>
+      <ellipse cx="60" cy="104" rx="42" ry="6" fill="#A8927E"/>
+      <circle class="lamp__on" cx="60" cy="112" r="34" fill="url(#lampGlow)"/>
+      <circle class="lamp__on" cx="60" cy="111" r="8" fill="#FFF3D6"/>
+    </svg>
   </div>
   {%- endif %}
   <div class="wrap hero__grid{% if not h.image %} hero__grid--solo{% endif %}">
@@ -35,7 +52,7 @@ cms_entry: "#/collections/pages/entries/home"
   {%- endif %}
 </section>
 {%- if hv %}
-<script>(function(){var v=document.querySelector('.hero__video'),b=document.querySelector('.hero__pause');if(!v)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData,off=rm||sd,user=false;function lab(p){if(!b)return;b.setAttribute('aria-label',p?'Play background video':'Pause background video');b.classList.toggle('is-paused',p)}if(off){v.removeAttribute('autoplay');v.preload='none';v.pause();lab(true)}else{v.playbackRate=.75}if(v.readyState>=2)v.classList.add('is-ready');v.addEventListener('loadeddata',function(){v.classList.add('is-ready')});if(b)b.addEventListener('click',function(){user=true;if(v.paused){v.classList.add('is-ready');v.play();lab(false)}else{v.pause();lab(true)}});if(!off&&'IntersectionObserver' in window){new IntersectionObserver(function(e){if(user)return;if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}}).observe(v)}})();</script>
+<script>(function(){var v=document.querySelector('.hero__video'),b=document.querySelector('.hero__pause');if(!v)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData,off=rm||sd,user=false;function lab(p){if(!b)return;b.setAttribute('aria-label',p?'Play background video':'Pause background video');b.classList.toggle('is-paused',p);var hs=document.querySelector('.hero');if(hs)hs.classList.toggle('is-still',p)}if(off){v.removeAttribute('autoplay');v.preload='none';v.pause();lab(true)}else{v.playbackRate=.75}if(v.readyState>=2)v.classList.add('is-ready');v.addEventListener('loadeddata',function(){v.classList.add('is-ready')});if(b)b.addEventListener('click',function(){user=true;if(v.paused){v.classList.add('is-ready');v.play();lab(false)}else{v.pause();lab(true)}});if(!off&&'IntersectionObserver' in window){new IntersectionObserver(function(e){if(user)return;if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}}).observe(v)}})();</script>
 {%- endif %}
 
 {%- set homeChans = site.channels | homeChannels %}
