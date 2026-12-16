@@ -207,7 +207,6 @@ h2.sec { font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin-bottom: 18px; }
 .prose { max-width: var(--read); margin: 34px auto 0; font-size: 1.3rem; line-height: 1.68; }
 @media (max-width: 640px) { .prose { font-size: 1.2rem; } }
 .prose > * + * { margin-top: 1.1em; }
-.prose p { margin: 0; }
 .prose h2 { font-size: 2rem; margin-top: 1.7em; }
 .prose h3 { font-size: 1.6rem; margin-top: 1.5em; }
 .prose h4 { font-size: 1.3rem; margin-top: 1.3em; }
