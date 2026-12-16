@@ -728,3 +728,8 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .cs-proof img, .cs-said img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:0 8px 24px rgba(40,22,10,.10); background:#fff; }
 .cs-proof figcaption, .cs-said figcaption { margin-top:8px; font-size:.88rem; color:var(--text-2); }
 .cs-said h2 { margin:0 0 12px; }
+
+/* Icons follow you down the page: they dock small in the bottom corners */
+.alive--fixed { position:fixed; inset:0; z-index:35; }
+.alive--fixed .alive__i { box-shadow:0 4px 12px rgba(70,40,20,.16); }
+@media print { .alive--fixed { display:none; } }
