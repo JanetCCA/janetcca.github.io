@@ -1,7 +1,12 @@
 // Settings shared by every blog post. You never need to edit this file.
+import { isLive } from "../../eleventy.config.js";
+
 export default {
   layout: "layouts/post.njk",
   eleventyComputed: {
+    // Case studies live under /case-studies/, everything else under /blog/.
+    // Drafts and not-yet-due posts get no page at all.
+    permalink: (d) => !isLive(d) ? false : `/${(d.kind || "article") === "case-study" ? "case-studies" : "blog"}/${d.page.fileSlug}/`,
     // The editor keeps search fields together under "seo".
     seo_title: (d) => (d.seo && d.seo.seo_title) || d.seo_title || "",
     seo_description: (d) => (d.seo && d.seo.seo_description) || d.seo_description || d.excerpt || "",
@@ -10,7 +15,7 @@ export default {
     cms_entry: (d) => (d.page ? `#/collections/blog/entries/${d.page.fileSlug}` : ""),
     jsonld: (d) => ({
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": (d.kind || "article") === "case-study" ? "Article" : "BlogPosting",
       headline: d.title,
       description: (d.seo && d.seo.seo_description) || d.excerpt || undefined,
       datePublished: d.page && d.page.date ? new Date(d.page.date).toISOString() : undefined,

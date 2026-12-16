@@ -3,6 +3,7 @@
 // and src/blog (posts), and is edited at /admin.
 
 import { renderEmbed, renderEmbedCode } from "./src/admin/embeds.js";
+import { renderBlock } from "./src/admin/blocks.js";
 
 const WPM = 200;
 
@@ -63,6 +64,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
   eleventyConfig.addPassthroughCopy({ "src/admin/cms.js": "admin/cms.js" });
   eleventyConfig.addPassthroughCopy({ "src/admin/embeds.js": "admin/embeds.js" });
+  eleventyConfig.addPassthroughCopy({ "src/admin/blocks.js": "admin/blocks.js" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
@@ -91,6 +93,13 @@ export default function (eleventyConfig) {
       .filter((p) => isLive(p.data, BUILD_TIME))
       .sort((a, b) => b.date - a.date)
   );
+
+  const isCase = (p) => (p.data.kind || "article") === "case-study";
+  eleventyConfig.addCollection("articles", (api) =>
+    api.getFilteredByGlob("src/blog/*.md").filter((p) => isLive(p.data, BUILD_TIME) && !isCase(p))
+      .sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0) || b.date - a.date));
+  eleventyConfig.addCollection("caseStudies", (api) =>
+    api.getFilteredByGlob("src/blog/*.md").filter((p) => isLive(p.data, BUILD_TIME) && isCase(p)).sort((a, b) => b.date - a.date));
 
   eleventyConfig.addCollection("postCategories", (api) => {
     const map = new Map();
@@ -242,6 +251,21 @@ export default function (eleventyConfig) {
     return JSON.stringify(o).replace(/</g, "\\u003c");
   });
   eleventyConfig.addFilter("year", () => String(BUILD_TIME.getFullYear()));
+  // Adds anchors to headings and builds a contents list for long articles.
+  eleventyConfig.addFilter("withHeadings", (html) => {
+    const used = new Set();
+    const toc = [];
+    const out = String(html || "").replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, lvl, inner) => {
+      const text = stripHtml(inner).replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+      let id = slugify(text) || "section";
+      let n = 2; const base = id;
+      while (used.has(id)) id = base + "-" + n++;
+      used.add(id);
+      if (lvl === "2") toc.push({ id, text });
+      return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
+    });
+    return { html: out, toc };
+  });
   eleventyConfig.addFilter("jsonld", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("isExternal", (u) => /^https?:\/\//i.test(String(u || "")));
 
@@ -252,6 +276,9 @@ export default function (eleventyConfig) {
     return content
       .replace(/<div class="cca-embed" data-url="([^"]*)"(?: data-caption="([^"]*)")?><\/div>/g,
         (_, url, cap) => renderEmbed(decode(url), cap ? decode(cap) : ""))
+      .replace(/<div class="cca-block" data-type="([a-z]+)" data-json="([^"]*)"><\/div>/g, (_, type, json) => {
+        try { return renderBlock(type, JSON.parse(decode(json))); } catch (e) { return ""; }
+      })
       .replace(/<div class="cca-embed-code"><!-- embed:start -->\n?([\s\S]*?)\n?<!-- embed:end --><\/div>/g,
         (_, code) => renderEmbedCode(code));
   });

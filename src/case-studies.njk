@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+permalink: /case-studies/
+eleventyComputed:
+  seo_title: "Case studies | Confident Creator Academy"
+  seo_description: "Real work and real results from Confident Creator Academy."
+cms_entry: "#/collections/blog"
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>Case studies</h1>
+    <p class="lead">What we did, how we did it and what changed.</p>
+  </div>
+</section>
+<div class="wrap" style="padding-bottom:64px">
+  {%- set posts = collections.caseStudies %}
+  {%- set blog = { empty_text: "Case studies will appear here soon." } %}
+  {%- include "partials/post-list.njk" %}
+</div>

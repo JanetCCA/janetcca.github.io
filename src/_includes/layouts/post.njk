@@ -3,12 +3,14 @@ layout: layouts/base.njk
 og_type: article
 ---
 {%- set mins = content | readingTime -%}
+{%- set doc = content | withHeadings -%}
+{%- set isCase = (kind == "case-study") -%}
 <article class="article wrap">
   <header class="article__head">
     <p class="meta">
       <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time>
       <span>{{ mins }} min read</span>
-      {%- if category %}<a href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
+      {%- if isCase %}<a href="/case-studies/">Case study</a>{% elif category %}<a href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
     </p>
     <h1>{{ title }}</h1>
     {%- if excerpt %}<p class="article__dek">{{ excerpt }}</p>{% endif %}
@@ -19,8 +21,22 @@ og_type: article
     {%- if featured_caption %}<figcaption>{{ featured_caption }}</figcaption>{% endif %}
   </figure>
   {%- endif %}
+  {%- if isCase and case_study and (case_study.client or case_study.industry or case_study.result or case_study.services.length) %}
+  <dl class="facts">
+    {%- if case_study.client %}<div><dt>Client</dt><dd>{{ case_study.client }}</dd></div>{% endif %}
+    {%- if case_study.industry %}<div><dt>Industry</dt><dd>{{ case_study.industry }}</dd></div>{% endif %}
+    {%- if case_study.services.length %}<div><dt>What we did</dt><dd>{{ case_study.services | join(", ") }}</dd></div>{% endif %}
+    {%- if case_study.result %}<div><dt>Result</dt><dd>{{ case_study.result }}</dd></div>{% endif %}
+  </dl>
+  {%- endif %}
+  {%- if show_toc != false and doc.toc.length >= 3 %}
+  <nav class="toc" aria-label="In this article">
+    <p class="toc__t">In this article</p>
+    <ol>{% for h in doc.toc %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}</ol>
+  </nav>
+  {%- endif %}
   <div class="prose">
-{{ content | safe }}
+{{ doc.html | safe }}
   </div>
   <footer class="article__foot">
     {%- if post_tags and post_tags.length %}
@@ -37,6 +53,16 @@ og_type: article
       <a class="pill" href="mailto:?subject={{ title | urlencode }}&amp;body={{ u | urlencode }}">Email</a>
     </div>
   </footer>
+  {%- if founder.name %}
+  <aside class="author" aria-label="About the author">
+    {%- if founder.photo %}<img src="{{ founder.photo }}" alt="{{ founder.photo_alt }}" width="96" height="96" loading="lazy">{% endif %}
+    <div>
+      <p class="author__name">{{ founder.name }} <span>{{ founder.role }}</span></p>
+      <p>{{ founder.bio }}</p>
+      <p><a href="/speaking/">Speaking &amp; Media Kit</a> &middot; <a href="/work/">Work with us</a></p>
+    </div>
+  </aside>
+  {%- endif %}
 </article>
 {%- set place = "post" %}{% include "partials/offers.njk" %}
 {%- set me = null -%}

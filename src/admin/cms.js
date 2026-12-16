@@ -1,6 +1,7 @@
 // Confident Creator Academy — editor additions.
 // Adds "Embed a link" and "Embed code" to the post editor, and styles the preview like the site.
 import { providerFor, renderEmbed } from "./embeds.js";
+import { renderBlock } from "./blocks.js";
 
 const CMS = window.CMS;
 
@@ -76,6 +77,67 @@ CMS.registerEditorComponent({
   },
 });
 
+
+// ── Editorial blocks: one marker in the text, drawn by the site when it builds. ──
+const addBlock = (id, label, icon, fields, note) =>
+  CMS.registerEditorComponent({
+    id: `cca-${id}`,
+    label,
+    icon,
+    mode: "dialog",
+    fields,
+    pattern: new RegExp(`^<div class="cca-block" data-type="${id}" data-json="([^"]*)"></div>$`, "m"),
+    fromBlock: (m) => { try { return JSON.parse(unattr(m[1])); } catch (e) { return {}; } },
+    toBlock: (data = {}) => `<div class="cca-block" data-type="${id}" data-json="${attr(JSON.stringify(data))}"></div>`,
+    toPreview: (data = {}) => {
+      const box = document.createElement("div");
+      box.innerHTML = renderBlock(id, data) || `<p class="cca-note">${note}</p>`;
+      return box;
+    },
+  });
+
+addBlock("callout", "Callout box", "campaign", [
+  { name: "kind", label: "Style", widget: "select", default: "note", options: [
+    { label: "Note", value: "note" }, { label: "Tip", value: "tip" }, { label: "Watch out", value: "warning" }, { label: "Result", value: "success" } ] },
+  { name: "title", label: "Title", widget: "string", required: false, hint: "Optional. The style name is used if empty." },
+  { name: "text", label: "Text", widget: "text" },
+], "Add the text for the box.");
+
+addBlock("pullquote", "Pull quote", "format_quote", [
+  { name: "quote", label: "Quote", widget: "text" },
+  { name: "who", label: "Who said it", widget: "string", required: false, hint: "Only add a name for a real quote you have permission to use." },
+], "Add the quote.");
+
+addBlock("button", "Button", "smart_button", [
+  { name: "label", label: "Button text", widget: "string" },
+  { name: "url", label: "Link", widget: "string", hint: "A page on this site such as /learn/ or a full link starting with https://" },
+  { name: "style", label: "Look", widget: "select", default: "solid", options: [{ label: "Solid", value: "solid" }, { label: "Outline", value: "outline" }] },
+], "Add the button text and link.");
+
+addBlock("takeaways", "Key takeaways", "checklist", [
+  { name: "title", label: "Title", widget: "string", required: false, hint: "Optional. Shows Key takeaways if empty." },
+  { name: "items", label: "Points", widget: "list", fields: [{ name: "text", label: "Point", widget: "string" }] },
+], "Add the points.");
+
+addBlock("stats", "Numbers row", "bar_chart", [
+  { name: "items", label: "Numbers (up to four)", widget: "list", max: 4, fields: [
+    { name: "value", label: "Number", widget: "string", hint: "For example 3x, 42% or 1,200. Only real figures." },
+    { name: "label", label: "What it means", widget: "string" } ] },
+], "Add the numbers.");
+
+addBlock("faq", "Questions and answers", "help", [
+  { name: "items", label: "Questions", widget: "list", fields: [
+    { name: "q", label: "Question", widget: "string" },
+    { name: "a", label: "Answer", widget: "text" } ] },
+], "Add the questions.");
+
+addBlock("gallery", "Image gallery", "photo_library", [
+  { name: "items", label: "Images", widget: "list", fields: [
+    { name: "image", label: "Image", widget: "image", choose_url: true },
+    { name: "alt", label: "Describe the image", widget: "string", required: false },
+    { name: "caption", label: "Caption", widget: "string", required: false } ] },
+], "Add the images.");
+
 CMS.registerPreviewStyle(
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
 );
@@ -92,6 +154,15 @@ CMS.registerPreviewStyle(
   .embed__frame iframe { width:100%; height:100%; border:0; display:block; }
   .embed--narrow .embed__frame { max-width:540px; margin:0 auto; }
   .embed-card { display:block; padding:14px 16px; border:1.5px solid #AE7F62; border-radius:3px; background:#fff; }
+  .callout, .takeaways { border-left:4px solid #AE7F62; background:#fff; border-radius:3px; padding:14px 18px; margin:1.2em 0; }
+  .callout p { margin:0; } .callout__t { font-weight:700; margin-bottom:4px !important; }
+  .callout--tip { border-left-color:#613D28; } .callout--warning { border-left-color:#b45309; } .callout--success { border-left-color:#2f6f4e; }
+  .pullquote { text-align:center; margin:1.6em 0; } .pullquote blockquote { border:0; padding:0; font-size:30px; }
+  .stats { list-style:none; padding:0; display:flex; gap:20px; flex-wrap:wrap; } .stats li { border-top:3px solid #613D28; padding-top:8px; }
+  .stats strong { display:block; font-size:36px; } .prose-btn a { display:inline-block; padding:10px 20px; border:2px solid #613D28; background:#613D28; color:#fff; text-decoration:none; border-radius:3px; }
+  .btn--ghost { background:transparent !important; color:#613D28 !important; }
+  .faq details { border-bottom:1px solid #AE7F62; padding:10px 0; } .faq summary { font-weight:700; cursor:pointer; }
+  .gallery { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; } .gallery img { width:100%; }
   .cca-note { padding:12px 14px; border:1.5px dashed #AE7F62; border-radius:6px; color:#613D28; font-size:16px; }
   `,
   { raw: true }

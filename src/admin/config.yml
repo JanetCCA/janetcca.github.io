@@ -222,6 +222,14 @@ collections:
       preview: true
     fields:
       - { name: title, label: Title, widget: string }
+      - name: kind
+        label: Type
+        widget: select
+        default: article
+        options:
+          - { label: "Article (appears on the Blog)", value: article }
+          - { label: "Case study (appears under Case studies)", value: case-study }
+        hint: "Case studies use the same editor and the same blocks, and get their own page."
       - name: status
         label: Status
         widget: select
@@ -246,11 +254,24 @@ collections:
         display_fields: ["categories.*.name"]
         hint: "Manage the list under Pages → Blog page."
       - { name: post_tags, label: Tags, widget: list, required: false, hint: "Add as many as you like." }
+      - { name: featured, label: Pin to the top of the Blog, widget: boolean, default: false, required: false }
+      - { name: show_toc, label: Show "In this article" contents list, widget: boolean, default: true, required: false, hint: "Appears when the post has three or more headings." }
+      - name: case_study
+        label: Case study details
+        widget: object
+        collapsed: true
+        required: false
+        hint: "Only for case studies. Only add real facts you can stand behind."
+        fields:
+          - { name: client, label: Client, widget: string, required: false }
+          - { name: industry, label: Industry, widget: string, required: false }
+          - { name: services, label: What we did, widget: list, required: false }
+          - { name: result, label: Result in one line, widget: string, required: false }
       - name: body
         label: Post
         widget: richtext
         buttons: [bold, italic, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list]
-        editor_components: [image, embed, embed-code, hr, table]
+        editor_components: [image, embed, embed-code, hr, table, cca-callout, cca-pullquote, cca-button, cca-takeaways, cca-stats, cca-faq, cca-gallery]
         captioned_images: true
         linked_images: true
       - name: seo
