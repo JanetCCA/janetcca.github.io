@@ -72,7 +72,7 @@ items.forEach(function(it,idx){if(it.drag||it.rest)return;
 if(docked&&it.home&&it.landed){it.vx+=(slotX(it.slot)-it.x)*36*dt;it.vx*=.94}else{it.vx+=gx*dt;if(it.vx>1800)it.vx=1800;else if(it.vx<-1800)it.vx=-1800}
 it.vy+=G*gyf*dt;if(it.vy<-1600)it.vy=-1600;if(mar){it.vx*=Math.exp(-.8*dt);it.vy*=Math.exp(-.3*dt);it.rot=(it.rot||0)+it.vx*dt/(S*sc*.5)}it.x+=it.vx*dt;it.y+=it.vy*dt;
 if(it.y>fl){it.y=fl;it.landed=true;if(Math.abs(it.vy)>650){it.sq=Math.min(1,Math.abs(it.vy)/1500);it.sqa=Math.PI/2}if(Math.abs(it.vy)>70){it.vy=-it.vy*Ee}else{it.vy=0}it.vx*=(mar?.985:.9)}
-if(it.y<0&&it.vy<0){it.y=0;if(Math.abs(it.vy)>650){it.sq=Math.min(1,Math.abs(it.vy)/1500);it.sqa=Math.PI/2}it.vy=Math.abs(it.vy)>70?-it.vy*E:0}
+if(it.y<0&&it.vy<0){it.y=0;if(Math.abs(it.vy)>650){it.sq=Math.min(1,Math.abs(it.vy)/1500);it.sqa=Math.PI/2}it.vy=Math.abs(it.vy)>70?-it.vy*Ee:0}
 if(it.x<xmin()){it.x=xmin();it.vx=-it.vx*Ee}
 if(it.x>xmax()){it.x=xmax();it.vx=-it.vx*Ee}
 var hm=docked&&it.home&&it.landed;
