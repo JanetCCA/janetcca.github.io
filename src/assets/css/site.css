@@ -744,3 +744,9 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .alive__ask-y { background:var(--c-brown); color:#fff; padding:0 14px; }
 .alive__ask-n { background:transparent; color:var(--text-2); width:34px; padding:0; }
 @media print { .alive__ask { display:none; } }
+
+/* Footer: address on three lines, copyright on its own centred line */
+.site-foot .foot-address { grid-column:1/-1; font-style:normal; text-align:center; display:grid; gap:2px; border-top:1px solid color-mix(in srgb, var(--c-tan) 40%, transparent); padding-top:18px; color:color-mix(in srgb, var(--c-peach) 82%, var(--c-tan)); }
+.site-foot .fine { grid-column:1/-1; text-align:center; border-top:0; padding-top:0; }
+.site-foot .foot-legal { grid-column:1/-1; justify-content:center; }
+.site-foot .foot-credit { grid-column:1/-1; text-align:center; }
