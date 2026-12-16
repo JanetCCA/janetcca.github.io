@@ -72,32 +72,34 @@
       "id": "masterclass",
       "stage": "Learn with us",
       "name": "Live masterclasses and programmes",
-      "text": "Live learning led by Janet. Dates and prices are on the Learn page.",
+      "text": "Live learning led by Janet, built around your business.",
       "status": "live",
       "cta_label": "See what is open",
-      "cta_url": "/learn/",
+      "cta_url": "/learn/#live",
       "use_booking": false,
       "show_on": [
         "post",
         "work",
         "ladder"
       ],
-      "show": true
+      "show": true,
+      "learn_url": "/learn/live-masterclasses/"
     },
     {
       "id": "replay",
       "stage": "Learn with us",
-      "name": "Recorded masterclass",
-      "text": "Stop Being the Best-Kept Secret in Your Industry: a recorded, self-paced masterclass you can start any time.",
+      "name": "Recorded masterclasses",
+      "text": "Self-paced masterclasses you can start any time. Our first one is ready now.",
       "status": "live",
-      "cta_label": "Open the masterclass",
+      "cta_label": "Open the first masterclass",
       "cta_url": "https://masterclass.confidentcreatoracademy.com",
       "use_booking": false,
       "show_on": [
         "programme",
         "ladder"
       ],
-      "show": true
+      "show": true,
+      "learn_url": "/learn/recorded-masterclasses/"
     },
     {
       "id": "toolkit",
@@ -117,14 +119,61 @@
       "show": true
     },
     {
-      "id": "consultation",
+      "id": "speaking",
       "stage": "Work with us",
-      "name": "1:1 strategy consultation",
-      "text": "One focused session to find the gaps and agree next steps.",
+      "name": "Speaking",
+      "text": "Talks that educate and guide audiences on digital growth, visibility, content and positioning.",
+      "status": "live",
+      "cta_label": "Book Janet to speak",
+      "cta_url": "/contact/?type=speaking",
+      "use_booking": false,
+      "learn_url": "/work/speaking/",
+      "show_on": [
+        "ladder"
+      ],
+      "show": true
+    },
+    {
+      "id": "moderating",
+      "stage": "Work with us",
+      "name": "Moderating",
+      "text": "Panels, fireside chats and live conversations, hosted so the discussion stays on track.",
+      "status": "live",
+      "cta_label": "Enquire about moderating",
+      "cta_url": "/contact/?type=moderating",
+      "use_booking": false,
+      "learn_url": "/work/moderating/",
+      "show_on": [
+        "ladder"
+      ],
+      "show": true
+    },
+    {
+      "id": "team-training-and-workshops",
+      "stage": "Work with us",
+      "name": "Team training and workshops",
+      "text": "Corporate workshops, webinars and group training for your team.",
+      "status": "live",
+      "cta_label": "Enquire about training",
+      "cta_url": "/contact/?type=team-training-and-workshops",
+      "use_booking": false,
+      "learn_url": "/work/team-training-and-workshops/",
+      "show_on": [
+        "programme",
+        "ladder"
+      ],
+      "show": true
+    },
+    {
+      "id": "one-to-one-strategy-consultation",
+      "stage": "Work with us",
+      "name": "One-to-one strategy consultation",
+      "text": "A focused call to work on your strategy and agree what to do next.",
       "status": "live",
       "cta_label": "Book a consultation",
       "cta_url": "",
       "use_booking": true,
+      "learn_url": "/work/one-to-one-strategy-consultation/",
       "show_on": [
         "programme",
         "learn",
@@ -134,29 +183,45 @@
       "show": true
     },
     {
-      "id": "training",
+      "id": "digital-marketing-audit",
       "stage": "Work with us",
-      "name": "Team training and workshops",
-      "text": "Workshops that help your team show up consistently online.",
+      "name": "Digital marketing audit",
+      "text": "A review that finds the gaps in your digital presence.",
       "status": "live",
-      "cta_label": "Enquire about training",
-      "cta_url": "/contact/?type=work",
+      "cta_label": "Enquire about an audit",
+      "cta_url": "/contact/?type=digital-marketing-audit",
       "use_booking": false,
+      "learn_url": "/work/digital-marketing-audit/",
       "show_on": [
-        "programme",
         "ladder"
       ],
       "show": true
     },
     {
-      "id": "speaking",
+      "id": "digital-marketing-strategy-development",
       "stage": "Work with us",
-      "name": "Speaking and moderating",
-      "text": "Talks and moderated conversations on digital growth and visibility.",
+      "name": "Digital marketing strategy development",
+      "text": "A fuller piece of work that builds your longer-term digital marketing strategy.",
       "status": "live",
-      "cta_label": "Book Janet to speak",
-      "cta_url": "/contact/?type=speaking",
+      "cta_label": "Enquire about strategy development",
+      "cta_url": "/contact/?type=digital-marketing-strategy-development",
       "use_booking": false,
+      "learn_url": "/work/digital-marketing-strategy-development/",
+      "show_on": [
+        "ladder"
+      ],
+      "show": true
+    },
+    {
+      "id": "coaching",
+      "stage": "Work with us",
+      "name": "Coaching",
+      "text": "1:1 training and momentum coaching built around your goals.",
+      "status": "live",
+      "cta_label": "Enquire about coaching",
+      "cta_url": "/contact/?type=coaching",
+      "use_booking": false,
+      "learn_url": "/work/coaching/",
       "show_on": [
         "ladder"
       ],

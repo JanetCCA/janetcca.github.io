@@ -1,0 +1,7 @@
+{#- Expects: items. Shows only real quotes that have been added. -#}
+{%- if items and items.length %}
+<section class="wrap section--tight" aria-label="What people say">
+  <h2 class="sec">What people say</h2>
+  <div class="quotes">{% for q in items %}<figure class="quote"><blockquote>{{ q.quote }}</blockquote><figcaption>{{ q.name }}{% if q.role %}, {{ q.role }}{% endif %}</figcaption></figure>{% endfor %}</div>
+</section>
+{%- endif %}

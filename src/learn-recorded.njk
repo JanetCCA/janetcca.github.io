@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+permalink: /learn/recorded-masterclasses/
+eleventyComputed:
+  seo_title: "Recorded masterclasses | Confident Creator Academy"
+  seo_description: "Recorded masterclasses from Confident Creator Academy that you can start any time and finish at your own pace."
+---
+<section class="page-top">
+  <div class="wrap">
+    <p class="meta"><a class="meta__tag" href="/learn/">Learn with us</a></p>
+    <h1>{{ recorded.heading }}.</h1>
+    <p class="lead">{{ recorded.lead }}</p>
+  </div>
+</section>
+<div class="wrap section">
+  <h2 class="sec">{{ recorded.library_heading }}</h2>
+  <ul class="stack">
+    {%- for m in recorded.items %}
+    <li class="row"><div><h3>{{ m.title }}</h3><p>{{ m.text }}</p></div><a class="btn" href="{{ m.url }}" rel="noopener">{{ m.button }}</a></li>
+    {%- endfor %}
+  </ul>
+  <p style="margin-top:18px">{{ recorded.library_note }}</p>
+</div>
+{%- set items = recorded.testimonials %}{% include "partials/testimonials.njk" %}

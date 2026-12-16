@@ -1,4 +1,4 @@
-{#- Expects: o (one tier). Live tiers link out; Coming soon tiers go to the waitlist. -#}
+{#- Expects: o (one tier). Live tiers: optional "Learn more" plus the action. Coming soon tiers go to the waitlist. -#}
 {%- set isLive = (o.status == "live") -%}
 {%- if isLive -%}
   {%- set href = site.contact.booking_link if o.use_booking else o.cta_url -%}
@@ -10,7 +10,8 @@
     <h3>{{ o.name }}{% if not isLive %} <span class="lrow__soon">Coming soon</span>{% endif %}</h3>
     <p>{{ o.text }}</p>
   </div>
-  {%- if href and (not isLive or o.cta_label) %}
-  <a class="btn btn--ghost lrow__btn" href="{{ href }}"{% if href.startsWith("http") %} rel="noopener"{% endif %}>{% if isLive %}{{ o.cta_label }}{% else %}Join the waitlist{% endif %}</a>
-  {%- endif %}
+  <div class="lrow__btns">
+  {%- if isLive and o.learn_url %}<a class="btn btn--ghost lrow__btn" href="{{ o.learn_url }}">Learn more</a>{% endif %}
+  {%- if href and (not isLive or o.cta_label) %}<a class="btn {% if isLive and o.learn_url %}{% else %}btn--ghost {% endif %}lrow__btn" href="{{ href }}"{% if href.startsWith("http") %} rel="noopener"{% endif %}>{% if isLive %}{{ o.cta_label }}{% else %}Join the waitlist{% endif %}</a>{% endif %}
+  </div>
 </li>

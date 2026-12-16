@@ -13,93 +13,41 @@ cms_entry: "#/collections/programmes"
   </div>
 </section>
 
-{%- set mc = programmes | featuredProgramme %}
-{%- if mc %}
-<section class="mc mc--light" aria-labelledby="mc-h">
-  <div class="wrap mc__grid">
-    <div>
-      {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
-      <h2 id="mc-h">{{ mc.title }}</h2>
-      {%- if mc.subtitle %}<p class="mc__sub">{{ mc.subtitle }}</p>{% endif %}
-      <p>{{ mc.summary }}</p>
-      {%- if mc.facts and mc.facts.length %}<ul class="pill-list" aria-label="Format" style="margin-top:18px">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
-      {%- if mc.objectives and mc.objectives.length %}
-      <h3 class="mc__h">What you'll learn</h3>
-      <ul>{% for o in mc.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
-      {%- endif %}
-    </div>
-    <div class="panel">
-      {%- if mc.sessions.length %}
-      <h3>One {{ (mc.kind or "programme") | lower }}, {{ mc.sessions.length }} live sessions</h3>
-      {%- set ss = mc.sessions %}{% set compact = true %}
-      {%- include "partials/sessions.njk" %}
-      {%- endif %}
-      {%- if mc.pricing %}
-      <h3 style="margin-top:20px">Price</h3>
-      <p class="mc__price">{{ mc.pricing }}</p>
-      {%- endif %}
-      <div class="btns" style="margin-top:20px">
-        {%- if mc | canRegister %}<a class="btn" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label or "Register" }}</a>{% endif %}
-        <a class="btn btn--ghost" href="/learn/{{ mc.slug }}/">{{ learn.details_label }}</a>
-      </div>
-    </div>
-  </div>
-</section>
-{%- endif %}
-
 <div class="wrap section">
-  {%- set others = programmes | liveProgrammes | without(mc) %}
-  {%- if others.length %}
-  <h2 class="sec">{{ learn.current_heading }}</h2>
-  <ul class="stack" style="margin-bottom:46px">
-    {%- for p in others %}
-    <li><a class="row" href="/learn/{{ p.slug }}/"><div><h3>{{ p.title }}</h3>{% if p.subtitle %}<p>{{ p.subtitle }}</p>{% endif %}</div><span class="row__meta">{{ p.status | statusLabel }}{% if p.start_date %}, {{ p.start_date | dateLong }}{% endif %}</span></a></li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
-
-  {%- set progs = learn.programmes | filled("title") %}
-  {%- if progs.length %}
-  <h2 class="sec">{{ learn.programmes_heading }}</h2>
-  <ul class="stack" style="margin-bottom:46px">
-    {%- for p in progs %}
-    <li>{% if p.url %}<a class="row" href="{{ p.url }}">{% else %}<div class="row">{% endif %}<div><h3>{{ p.title }}</h3>{% if p.text %}<p>{{ p.text }}</p>{% endif %}</div>{% if p.when %}<span class="row__meta">{{ p.when }}</span>{% endif %}{% if p.url %}</a>{% else %}</div>{% endif %}</li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
-
-  {%- set past = programmes | pastProgrammes %}
-  {%- if past.length %}
-  <h2 class="sec">{{ learn.past_heading }}</h2>
-  <ul class="stack" style="margin-bottom:46px">
-    {%- for p in past %}
-    <li><a class="row" href="/learn/{{ p.slug }}/"><div><h3>{{ p.title }}</h3>{% if p.subtitle %}<p>{{ p.subtitle }}</p>{% endif %}</div>{% if p.start_date %}<span class="row__meta">{{ p.start_date | dateLong }}</span>{% endif %}</a></li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
-
-  {%- if learn.recorded_url %}
-  <section class="learn-rec" aria-labelledby="rec-h">
-    <h2 class="sec" id="rec-h">{{ learn.recorded_heading }}</h2>
-    <div class="panel">
-      <h3>{{ learn.recorded_title }}</h3>
-      <p>{{ learn.recorded_text }}</p>
-      <a class="btn" href="{{ learn.recorded_url }}" rel="noopener">{{ learn.recorded_button }}</a>
-    </div>
-    {%- if learn.free_url %}
-    <div class="panel">
-      <h3>{{ learn.free_title }}</h3>
-      <p>{{ learn.free_text }}</p>
-      <a class="btn btn--ghost" href="{{ learn.free_url }}">{{ learn.free_button }}</a>
+  <section id="live" class="ltile" aria-labelledby="live-h">
+    <h2 id="live-h">{{ learn.live_heading }}</h2>
+    <p>{{ learn.live_text }}</p>
+    {%- set mc = programmes | featuredProgramme %}
+    {%- if mc %}
+    <div class="ltile__feature">
+      {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
+      <h3>{{ mc.title }}</h3>
+      {%- if mc.subtitle %}<p>{{ mc.subtitle }}</p>{% endif %}
+      <ul class="pill-list" aria-label="Format">
+        {%- for f in mc.facts or [] %}<li>{{ f }}</li>{% endfor %}
+        {%- if mc.start_date %}<li>Starts {{ mc.start_date | dateLong }}</li>{% endif %}
+        {%- if mc.sessions.length %}<li>{{ mc.sessions.length }} live sessions</li>{% endif %}
+      </ul>
+      <div class="btns" style="margin-top:16px"><a class="btn" href="/learn/{{ mc.slug }}/">See details and register</a></div>
     </div>
     {%- endif %}
+    <p><a href="/learn/live-masterclasses/">Learn more about live masterclasses and programmes</a></p>
   </section>
-  {%- endif %}
+
+  <section id="recorded" class="ltile" aria-labelledby="rec-h">
+    <h2 id="rec-h">{{ recorded.heading }}</h2>
+    <p>{{ recorded.lead }}</p>
+    <div class="btns">
+      <a class="btn btn--ghost" href="/learn/recorded-masterclasses/">Learn more</a>
+      {%- if recorded.items.length %}<a class="btn" href="{{ recorded.items[0].url }}" rel="noopener">Open the first masterclass</a>{% endif %}
+    </div>
+  </section>
 
   <div class="panel" style="max-width:720px">
     <h2>{{ learn.teams_heading }}</h2>
     <p>{{ learn.teams_text }}</p>
-    <a class="btn btn--ghost" href="{{ learn.teams_url }}">{{ learn.teams_button or "Work with us" }}</a>
+    <a class="btn btn--ghost" href="/work/team-training-and-workshops/">Team training and workshops</a>
   </div>
 </div>
+{%- set items = learn.testimonials %}{% include "partials/testimonials.njk" %}
 {%- set place = "learn" %}{% include "partials/offers.njk" %}

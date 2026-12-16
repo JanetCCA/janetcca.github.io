@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+permalink: /learn/live-masterclasses/
+eleventyComputed:
+  seo_title: "Live masterclasses and programmes | Confident Creator Academy"
+  seo_description: "Live masterclasses and programmes led by Janet Gathuru at Confident Creator Academy, built around your business."
+---
+<section class="page-top">
+  <div class="wrap">
+    <p class="meta"><a class="meta__tag" href="/learn/">Learn with us</a></p>
+    <h1>Live masterclasses and programmes.</h1>
+    <p class="lead">{{ learn.live_text }}</p>
+  </div>
+</section>
+<div class="wrap section">
+  {%- set others = programmes | liveProgrammes %}
+  {%- if others.length %}
+  <h2 class="sec" id="open">{{ learn.current_heading }}</h2>
+  <ul class="stack" style="margin-bottom:46px">
+    {%- for p in others %}
+    <li><a class="row" href="/learn/{{ p.slug }}/"><div><h3>{{ p.title }}</h3>{% if p.subtitle %}<p>{{ p.subtitle }}</p>{% endif %}</div><span class="row__meta">{{ p.status | statusLabel }}{% if p.start_date %}, {{ p.start_date | dateLong }}{% endif %}</span></a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- set past = programmes | pastProgrammes %}
+  {%- if past.length %}
+  <h2 class="sec">{{ learn.past_heading }}</h2>
+  <ul class="stack" style="margin-bottom:46px">
+    {%- for p in past %}
+    <li><a class="row" href="/learn/{{ p.slug }}/"><div><h3>{{ p.title }}</h3>{% if p.subtitle %}<p>{{ p.subtitle }}</p>{% endif %}</div>{% if p.start_date %}<span class="row__meta">{{ p.start_date | dateLong }}</span>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <div class="panel" style="max-width:720px"><h2>Not sure which fits?</h2><p>Tell us where you are and we will point you to the right step.</p><a class="btn btn--ghost" href="/contact/">Contact us</a></div>
+</div>
+{%- set items = learn.testimonials %}{% include "partials/testimonials.njk" %}

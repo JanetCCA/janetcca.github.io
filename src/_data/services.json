@@ -19,7 +19,8 @@
     "link": {
       "label": "See the speaker profile and media kit",
       "url": "/speaking/"
-    }
+    },
+    "testimonials": []
   },
   {
     "slug": "moderating",
@@ -35,11 +36,12 @@
     "gets": [
       "A discussion that stays on track",
       "An audience that leaves with something they can use"
-    ]
+    ],
+    "testimonials": []
   },
   {
-    "slug": "training",
-    "name": "Training",
+    "slug": "team-training-and-workshops",
+    "name": "Team training and workshops",
     "lead": "Corporate workshops, webinars and group training that help teams improve communication, visibility and their understanding of digital marketing.",
     "seo": "Corporate workshops, webinars and group training in digital marketing from Confident Creator Academy.",
     "includes_h": "Formats",
@@ -52,23 +54,65 @@
       "Clearer communication",
       "Better visibility",
       "A stronger understanding of digital marketing"
-    ]
+    ],
+    "testimonials": []
   },
   {
-    "slug": "consulting",
-    "name": "Consulting",
-    "lead": "Strategic consultations and marketing audits that find the gaps in your digital presence, sharpen your message and set clear next steps.",
-    "seo": "Strategic consultations and marketing audits from Confident Creator Academy to sharpen your message and digital presence.",
+    "slug": "one-to-one-strategy-consultation",
+    "name": "One-to-one strategy consultation",
+    "book_label": "Book a consultation",
+    "lead": "A focused call where we work on your strategy together and agree what to do next, in a way that lines up with your goals.",
+    "seo": "A one-to-one strategy consultation with Janet Gathuru at Confident Creator Academy: a focused call to agree what to do next.",
     "includes_h": "What it includes",
     "includes": [
-      "Strategic consultations",
-      "Marketing audits"
+      "A focused one-to-one call",
+      "Working on your strategy together"
+    ],
+    "gets": [
+      "Clarity on what to do next",
+      "Next steps that line up with your goals"
+    ],
+    "link": {
+      "label": "Need a longer-term plan? See Digital marketing strategy development",
+      "url": "/work/digital-marketing-strategy-development/"
+    },
+    "testimonials": []
+  },
+  {
+    "slug": "digital-marketing-audit",
+    "name": "Digital marketing audit",
+    "lead": "A review of your digital presence that finds the gaps and sets clear next steps.",
+    "seo": "A digital marketing audit from Confident Creator Academy that finds the gaps in your digital presence and sets clear next steps.",
+    "includes_h": "What it includes",
+    "includes": [
+      "A review of your digital presence",
+      "The gaps identified"
     ],
     "gets": [
       "The gaps in your digital presence, found",
-      "A sharper message",
       "Clear next steps"
-    ]
+    ],
+    "testimonials": []
+  },
+  {
+    "slug": "digital-marketing-strategy-development",
+    "name": "Digital marketing strategy development",
+    "lead": "A fuller piece of work that builds your digital marketing strategy, including the longer-term plan.",
+    "seo": "Digital marketing strategy development from Confident Creator Academy, including your longer-term marketing plan.",
+    "includes_h": "What it includes",
+    "includes": [
+      "Your digital marketing strategy, developed",
+      "Long-term marketing planning"
+    ],
+    "gets": [
+      "A strategy to work from over the longer term",
+      "Direction beyond the next step"
+    ],
+    "link": {
+      "label": "Just need to decide what to do next? See One-to-one strategy consultation",
+      "url": "/work/one-to-one-strategy-consultation/"
+    },
+    "testimonials": []
   },
   {
     "slug": "coaching",
@@ -83,6 +127,7 @@
     "gets": [
       "A plan that gets done",
       "Visibility that stays consistent"
-    ]
+    ],
+    "testimonials": []
   }
 ]

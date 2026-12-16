@@ -705,3 +705,16 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .steps h3 { margin:0 0 6px; font-size:1.2rem; }
 .steps p { margin:0; line-height:1.6; }
 @media (max-width:700px) { .steps { grid-template-columns:1fr; } }
+
+/* Learn with us tiles, two-button rows, quotes */
+.ltile { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:26px; margin-bottom:22px; }
+.ltile h2 { margin-top:0; }
+.ltile__feature { margin:18px 0; padding:18px 20px; border-radius:var(--r-sm); background:var(--band); }
+.ltile__feature h3 { margin:4px 0 6px; }
+.lrow__btns { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+@media (max-width:700px) { .lrow__btns { width:100%; } .lrow__btns .btn { flex:1 1 auto; text-align:center; } }
+.quotes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.quote { margin:0; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); }
+.quote blockquote { margin:0 0 10px; font-family:var(--f-heading); font-size:1.25rem; line-height:1.5; }
+.quote figcaption { color:var(--text-2); font-size:.95rem; }
+[data-theme="dark"] .page-top .meta a.meta__tag { color:var(--c-peach); border-color:var(--c-tan); }

@@ -15,7 +15,7 @@ eleventyComputed:
     <h1>{{ svc.name }}.</h1>
     <p class="lead">{{ svc.lead }}</p>
     <div class="btns">
-      {%- if site.contact.booking_link %}<a class="btn" href="{{ site.contact.booking_link }}" rel="noopener">Book a call</a>{% endif %}
+      {%- if site.contact.booking_link %}<a class="btn" href="{{ site.contact.booking_link }}" rel="noopener">{{ svc.book_label or "Book a call" }}</a>{% endif %}
       <a class="btn btn--ghost" href="/contact/?type={{ svc.slug }}">Send a short brief</a>
     </div>
   </div>
@@ -44,12 +44,13 @@ eleventyComputed:
   </ol>
 </section>
 
+{%- set items = svc.testimonials %}{% include "partials/testimonials.njk" %}
 <section class="band-dark section--tight" aria-labelledby="go">
   <div class="wrap">
     <h2 id="go" class="sec">Ready to talk about {{ svc.name | lower }}?</h2>
     <p style="max-width:52ch">Book a call now, or send a short brief and we will come back to you.</p>
     <div class="btns">
-      {%- if site.contact.booking_link %}<a class="btn btn--light" href="{{ site.contact.booking_link }}" rel="noopener">Book a call</a>{% endif %}
+      {%- if site.contact.booking_link %}<a class="btn btn--light" href="{{ site.contact.booking_link }}" rel="noopener">{{ svc.book_label or "Book a call" }}</a>{% endif %}
       <a class="btn btn--tan" href="/contact/?type={{ svc.slug }}">Send a short brief</a>
     </div>
   </div>
@@ -57,5 +58,6 @@ eleventyComputed:
 
 <section class="wrap section--tight" aria-labelledby="more">
   <h2 id="more" class="sec">Other ways to work with us</h2>
+  <p><a href="/case-studies/">See client results</a></p>
   <ul class="pill-list">{% for o in services %}{% if o.slug != svc.slug %}<li><a href="/work/{{ o.slug }}/">{{ o.name }}</a></li>{% endif %}{% endfor %}</ul>
 </section>
