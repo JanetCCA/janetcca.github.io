@@ -736,3 +736,11 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 
 /* Struggling at the top of the screen before they drop (wiggle is driven by alive.js) */
 .alive--cling .alive__i { pointer-events:none; }
+
+/* Tiny, friendly ask before the phone's motion prompt */
+.alive__ask { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,14px); opacity:0; transition:opacity .25s, transform .25s; z-index:60; display:flex; align-items:center; gap:8px; padding:5px 6px 5px 14px; background:var(--surface); color:var(--text); border:1px solid var(--c-tan); border-radius:999px; box-shadow:0 6px 18px rgba(70,40,20,.18); font-size:14px; line-height:1.2; max-width:calc(100vw - 24px); }
+.alive__ask.on { opacity:1; transform:translate(-50%,0); }
+.alive__ask button { font:inherit; border:0; border-radius:999px; cursor:pointer; min-height:34px; }
+.alive__ask-y { background:var(--c-brown); color:#fff; padding:0 14px; }
+.alive__ask-n { background:transparent; color:var(--text-2); width:34px; padding:0; }
+@media print { .alive__ask { display:none; } }
