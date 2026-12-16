@@ -70,6 +70,102 @@
   "cta_heading": "Want results like these?",
   "cta_text": "Book a strategy consultation, or tell us what you are working towards.",
   "cta_label": "Send an enquiry",
-  "logos_heading": "Brands we have worked with",
-  "logos": []
+  "logos_heading": "Brands and organisations we have worked with",
+  "logos": [
+    {
+      "name": "Pilot Snacks",
+      "image": "/assets/img/logos/pilot-snacks.png",
+      "url": ""
+    },
+    {
+      "name": "Ardy Marketing",
+      "image": "/assets/img/logos/ardy-marketing.png",
+      "url": ""
+    },
+    {
+      "name": "Susan Nganga",
+      "image": "/assets/img/logos/susan-nganga.png",
+      "url": ""
+    },
+    {
+      "name": "Chianda Interior Design Studio",
+      "image": "/assets/img/logos/chianda.png",
+      "url": ""
+    },
+    {
+      "name": "J Henley Realty",
+      "image": "/assets/img/logos/j-henley-realty.jpg",
+      "url": ""
+    },
+    {
+      "name": "Let's Talk Deep",
+      "image": "/assets/img/logos/lets-talk-deep.png",
+      "url": ""
+    },
+    {
+      "name": "Mucii",
+      "image": "/assets/img/logos/mucii.png",
+      "url": ""
+    },
+    {
+      "name": "KDee Nails",
+      "image": "/assets/img/logos/kdee-nails.png",
+      "url": ""
+    },
+    {
+      "name": "Prochange",
+      "image": "/assets/img/logos/prochange.png",
+      "url": ""
+    },
+    {
+      "name": "Allora Medical Practice",
+      "image": "/assets/img/logos/allora.png",
+      "url": ""
+    },
+    {
+      "name": "Wild About Me Wellness",
+      "image": "/assets/img/logos/wild-about-me.png",
+      "url": ""
+    },
+    {
+      "name": "Velvet Vogue",
+      "image": "/assets/img/logos/velvet-vogue.png",
+      "url": ""
+    },
+    {
+      "name": "Huru Consult",
+      "image": "/assets/img/logos/huru-consult.png",
+      "url": ""
+    },
+    {
+      "name": "LabLinkUp",
+      "image": "/assets/img/logos/lablinkup.png",
+      "url": ""
+    },
+    {
+      "name": "Space for Giants",
+      "image": "/assets/img/logos/space-for-giants.png",
+      "url": ""
+    },
+    {
+      "name": "KNCCI",
+      "image": "/assets/img/logos/kncci.png",
+      "url": ""
+    },
+    {
+      "name": "Rotary",
+      "image": "/assets/img/logos/rotary.png",
+      "url": ""
+    },
+    {
+      "name": "Rotaract",
+      "image": "/assets/img/logos/rotaract.png",
+      "url": ""
+    },
+    {
+      "name": "Directors Referral Network",
+      "image": "/assets/img/logos/drn.png",
+      "url": ""
+    }
+  ]
 }
