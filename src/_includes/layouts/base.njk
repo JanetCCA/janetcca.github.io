@@ -98,7 +98,7 @@
         {%- endfor %}
       </ul>
     </div>
-    <p class="fine">&copy; {{ "" | year }} {{ site.name }}{% if site.location %}, {{ site.location }}{% endif %}</p>
+    <p class="fine">&copy; {{ "" | year }} {{ site.name }}{% if site.address %}, {{ site.address }}{% elif site.location %}, {{ site.location }}{% endif %}</p>
     <ul class="foot-legal"><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="#" data-consent-open>Cookie settings</a></li><li><a href="/admin/" rel="nofollow">Admin</a></li></ul>
     <p class="foot-credit">Website by Confident Creator Academy</p>
   </div>
