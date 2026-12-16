@@ -9,7 +9,8 @@ permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumbe
 eleventyComputed:
   seo_title: "{{ blog.seo_title | safe }}"
   seo_description: "{{ blog.seo_description | safe }}"
-cms_entry: "#/collections/blog"---
+cms_entry: "#/collections/blog"
+---
 <section class="page-top page-top--film" data-bgvid="blog">
   <div class="wrap">
     <h1>{{ blog.heading }}</h1>

@@ -3,7 +3,8 @@ layout: layouts/base.njk
 permalink: /speaking/
 eleventyComputed:
   seo_title: "{{ speaking.seo_title | safe }}"
-  seo_description: "{{ speaking.seo_description | safe }}"---
+  seo_description: "{{ speaking.seo_description | safe }}"
+---
 {%- set tps = topics | publishedTopics %}
 {%- set fmts = speaking.formats | visible | filled("name") %}
 {%- set eng = collections.engagements %}
