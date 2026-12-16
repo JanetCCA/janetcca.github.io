@@ -752,3 +752,12 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .site-foot .foot-credit { grid-column:1/-1; text-align:center; }
 
 .site-foot .foot-address { text-align:left; justify-self:start; width:100%; }
+
+/* Logo marquee on phones: closer logos, about 3.7 visible, same pace */
+@media (max-width:700px){
+  .lm__item { width:92px; height:72px; padding:4px; margin-right:6px; }
+  .lm__item img { max-height:50px; }
+  .lm__row--0 { --lm-dur:86s; }
+  .lm__row--1 { --lm-dur:101s; }
+  .lm__row--2 { --lm-dur:93s; }
+}
