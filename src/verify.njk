@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+permalink: /verify/
+eleventyComputed:
+  seo_title: "Check a certificate | Confident Creator Academy"
+  seo_description: "Confirm that a Confident Creator Academy certificate is genuine by entering its code."
+---
+<section class="page-top">
+  <div class="wrap">
+    <h1>Check a certificate</h1>
+    <p class="lead">Every Confident Creator Academy certificate has its own code. Enter it to confirm the certificate is genuine.</p>
+  </div>
+</section>
+<div class="wrap pt">
+  <div data-portal="verify">
+    <form class="pt-card pt-form"><label>Certificate code<input name="code" required placeholder="CCA-2027-0001" autocomplete="off"></label><button class="btn" type="submit">Check</button></form>
+    <div class="pt-out" aria-live="polite"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<script src="/assets/js/portal.js?v=1" defer></script>
