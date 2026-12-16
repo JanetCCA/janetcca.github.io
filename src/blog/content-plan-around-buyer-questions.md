@@ -1,9 +1,9 @@
 ---
-title: Build a Content Plan Around the Questions Your Buyers Need Answered
+title: "Build a Content Plan Around the Questions Your Buyers Need Answered"
 kind: article
 status: published
 date: 2026-11-25T09:00:00+03:00
-excerpt: A full content calendar can still leave key questions unanswered. Six buyer questions, and a prompt, to plan content that helps people decide.
+excerpt: "A full content calendar can still leave key questions unanswered. Six buyer questions, and a prompt, to plan content that helps people decide."
 category: AI in digital marketing
 series: The AI Marketing Brief
 post_tags:
@@ -13,8 +13,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: Plan Your Content Around Buyer Questions (With an AI Prompt)
-  seo_description: Six buyer questions that turn a full content calendar into a purposeful plan, plus a prompt to organise your real audience questions with AI.
+  seo_title: "Plan Your Content Around Buyer Questions (With an AI Prompt)"
+  seo_description: "Six buyer questions that turn a full content calendar into a purposeful plan, plus a prompt to organise your real audience questions with AI."
 ---
 A content calendar can be full and still be disconnected from what your potential clients need to understand.
 

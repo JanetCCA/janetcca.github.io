@@ -1,9 +1,9 @@
 ---
-title: Does Your Online Presence Keep Working When You Log Off?
+title: "Does Your Online Presence Keep Working When You Log Off?"
 kind: article
 status: published
 date: 2026-11-23T09:00:00+03:00
-excerpt: A potential client finds you at 10:30 p.m. and you are offline. Can they still understand your offer and find the next step?
+excerpt: "A potential client finds you at 10:30 p.m. and you are offline. Can they still understand your offer and find the next step?"
 category: Positioning and personal branding
 series: The Visibility Edit
 post_tags:
@@ -13,8 +13,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: Does Your Online Presence Work When You're Offline?
-  seo_description: Five digital touchpoints that help a visitor understand your offer, evaluate your work and find the next step without waiting for you.
+  seo_title: "Does Your Online Presence Work When You're Offline?"
+  seo_description: "Five digital touchpoints that help a visitor understand your offer, evaluate your work and find the next step without waiting for you."
 ---
 A potential client discovers your business at 10:30 p.m.
 

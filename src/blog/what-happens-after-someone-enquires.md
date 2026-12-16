@@ -1,9 +1,9 @@
 ---
-title: What Happens After Someone Enquires? Build a Follow-Up Process That Helps People Decide
+title: "What Happens After Someone Enquires? Build a Follow-Up Process That Helps People Decide"
 kind: article
 status: published
 date: 2026-11-20T09:00:00+03:00
-excerpt: An enquiry is the start of a conversation, not a completed sale. A simple, respectful follow-up process keeps good-fit opportunities from fading away.
+excerpt: "An enquiry is the start of a conversation, not a completed sale. A simple, respectful follow-up process keeps good-fit opportunities from fading away."
 category: Content to clients
 series: Inside the Growth System
 post_tags:
@@ -13,8 +13,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: How to Build a Simple Client Enquiry and Follow-Up Process
-  seo_description: Learn how service businesses can manage enquiries with a clear, respectful process that improves communication and reduces missed opportunities.
+  seo_title: "How to Build a Simple Client Enquiry and Follow-Up Process"
+  seo_description: "Learn how service businesses can manage enquiries with a clear, respectful process that improves communication and reduces missed opportunities."
 ---
 A potential client sends a message asking about your service.
 

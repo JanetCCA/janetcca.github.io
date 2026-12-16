@@ -1,9 +1,9 @@
 ---
-title: The Work Is Not Finished When You Start. A Reflection on Follow-Through
+title: "The Work Is Not Finished When You Start. A Reflection on Follow-Through"
 kind: article
 status: published
 date: 2026-11-22T09:00:00+03:00
-excerpt: What Nehemiah's rebuilding of Jerusalem's wall teaches about focus, distraction and finishing what matters.
+excerpt: "What Nehemiah's rebuilding of Jerusalem's wall teaches about focus, distraction and finishing what matters."
 series: The Biblical Blueprint
 post_tags:
   - The Biblical Blueprint
@@ -12,8 +12,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: The Work Is Not Finished When You Start: A Reflection on Follow-Through
-  seo_description: A reflection on Nehemiah 4 and 6: focus, discernment and the difference between wise adjustment and abandoning work when the middle gets hard.
+  seo_title: "The Work Is Not Finished When You Start: A Reflection on Follow-Through"
+  seo_description: "A reflection on Nehemiah 4 and 6: focus, discernment and the difference between wise adjustment and abandoning work when the middle gets hard."
 ---
 Starting something can feel exciting.
 

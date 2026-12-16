@@ -1,9 +1,9 @@
 ---
-title: Your Audience Is Engaging. But Are They Moving Closer to Buying?
+title: "Your Audience Is Engaging. But Are They Moving Closer to Buying?"
 kind: article
 status: published
 date: 2026-11-16T09:00:00+03:00
-excerpt: Likes, saves and comments show that something resonated. They do not show that someone understands your offer, trusts you or knows how to enquire.
+excerpt: "Likes, saves and comments show that something resonated. They do not show that someone understands your offer, trusts you or knows how to enquire."
 category: Content to clients
 series: The Visibility Edit
 post_tags:
@@ -13,8 +13,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: Why Engagement Doesn't Always Lead to Enquiries
-  seo_description: Likes and saves are signals, not sales conversations. Learn what your content needs to help people understand your offer and take the next step.
+  seo_title: "Why Engagement Doesn't Always Lead to Enquiries"
+  seo_description: "Likes and saves are signals, not sales conversations. Learn what your content needs to help people understand your offer and take the next step."
 ---
 There is a particular kind of frustration that comes with creating content that appears to be working.
 

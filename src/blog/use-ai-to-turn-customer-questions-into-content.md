@@ -1,9 +1,9 @@
 ---
-title: Use AI to Turn Customer Questions Into Content That Builds Buying Confidence
+title: "Use AI to Turn Customer Questions Into Content That Builds Buying Confidence"
 kind: article
 status: published
 date: 2026-11-18T09:00:00+03:00
-excerpt: Your enquiries already show what people need clarified before they buy. How to collect those questions and use AI to organise them, not invent them.
+excerpt: "Your enquiries already show what people need clarified before they buy. How to collect those questions and use AI to organise them, not invent them."
 category: AI in digital marketing
 series: The AI Marketing Brief
 post_tags:
@@ -13,8 +13,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: Use AI to Turn Customer Questions Into Marketing Content
-  seo_description: Collect real customer questions, let AI find the patterns, and turn them into content that builds buying confidence. Includes a practical prompt.
+  seo_title: "Use AI to Turn Customer Questions Into Marketing Content"
+  seo_description: "Collect real customer questions, let AI find the patterns, and turn them into content that builds buying confidence. Includes a practical prompt."
 ---
 One of the easiest ways to end up with generic marketing content is to ask AI to generate ideas without giving it anything meaningful to work with.
 

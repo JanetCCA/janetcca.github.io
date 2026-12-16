@@ -1,9 +1,9 @@
 ---
-title: Faithfulness Is More Than Activity. What Are You Doing With What's in Your Hands?
+title: "Faithfulness Is More Than Activity. What Are You Doing With What's in Your Hands?"
 kind: article
 status: published
 date: 2026-11-15T09:00:00+03:00
-excerpt: The parable of the talents and the difference between being busy and being intentional with what you have been entrusted.
+excerpt: "The parable of the talents and the difference between being busy and being intentional with what you have been entrusted."
 series: The Biblical Blueprint
 post_tags:
   - The Biblical Blueprint
@@ -12,8 +12,8 @@ post_tags:
 featured: false
 show_toc: true
 seo:
-  seo_title: Faithfulness Is More Than Activity: The Parable of the Talents
-  seo_description: A reflection on Matthew 25:14-30: the difference between being busy and being intentional with the time, abilities and opportunities already in your hands.
+  seo_title: "Faithfulness Is More Than Activity: The Parable of the Talents"
+  seo_description: "A reflection on Matthew 25:14-30: the difference between being busy and being intentional with the time, abilities and opportunities already in your hands."
 ---
 There is a difference between being occupied with something and being faithful with it.
 
