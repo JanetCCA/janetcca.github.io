@@ -81,12 +81,15 @@ cms_entry: "#/collections/pages/entries/results"
   <h2 class="sec">{{ results.logos_heading }}</h2>
   <div class="lm" role="group" aria-label="{{ results.logos_heading }}">
     {%- for row in [0, 1, 2] %}
-    {%- set k = ((lg.length * row) / 3) | round(0, "floor") | int %}
-    {%- set rot = lg.slice(k).concat(lg.slice(0, k)) %}
-    <div class="lm__row lm__row--{{ row }}">
+    {%- set mine = [] %}
+    {%- for l in lg %}{% if loop.index0 % 3 == row %}{% set mine = (mine.push(l), mine) %}{% endif %}{% endfor %}
+    {%- set k = ((mine.length * 2) / lg.length) | round(2) %}
+    <div class="lm__row lm__row--{{ row }}" style="--lm-k:{{ k }}">
       <ul class="lm__track">
-        {%- for l in rot %}{{ tile(l) }}{% endfor %}
-        {%- for l in rot %}{{ tile(l) | replace("<li ", "<li aria-hidden=\"true\" ") | safe }}{% endfor %}
+        {%- for l in mine %}{{ tile(l) }}{% endfor %}
+        {%- for l in mine %}{{ tile(l) | replace("<li ", "<li aria-hidden=\"true\" ") | safe }}{% endfor %}
+        {%- for l in mine %}{{ tile(l) | replace("<li ", "<li aria-hidden=\"true\" ") | safe }}{% endfor %}
+        {%- for l in mine %}{{ tile(l) | replace("<li ", "<li aria-hidden=\"true\" ") | safe }}{% endfor %}
       </ul>
     </div>
     {%- endfor %}

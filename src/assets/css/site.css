@@ -599,7 +599,7 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .lm { display:grid; gap:14px; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
 .lm__row { overflow:hidden; }
 .lm__track { display:flex; width:max-content; margin:0; padding:0; list-style:none; animation:lm-scroll var(--lm-dur,100s) linear infinite; will-change:transform; }
-.lm__row--0 { --lm-dur:125s; } .lm__row--1 { --lm-dur:146s; animation-direction:normal; } .lm__row--2 { --lm-dur:135s; }
+.lm__row--0 { --lm-dur:calc(125s*var(--lm-k,1)); } .lm__row--1 { --lm-dur:calc(146s*var(--lm-k,1)); animation-direction:normal; } .lm__row--2 { --lm-dur:calc(135s*var(--lm-k,1)); }
 .lm__row--0 .lm__track, .lm__row--2 .lm__track { animation-direction:reverse; }
 .lm__row:hover .lm__track { animation-play-state:paused; }
 .lm__item { flex:0 0 auto; width:170px; height:100px; margin-right:18px; padding:10px; display:flex; align-items:center; justify-content:center; }
@@ -757,7 +757,7 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 @media (max-width:700px){
   .lm__item { width:92px; height:72px; padding:4px; margin-right:6px; }
   .lm__item img { max-height:50px; }
-  .lm__row--0 { --lm-dur:86s; }
-  .lm__row--1 { --lm-dur:101s; }
-  .lm__row--2 { --lm-dur:93s; }
+  .lm__row--0 { --lm-dur:calc(86s*var(--lm-k,1)); }
+  .lm__row--1 { --lm-dur:calc(101s*var(--lm-k,1)); }
+  .lm__row--2 { --lm-dur:calc(93s*var(--lm-k,1)); }
 }
