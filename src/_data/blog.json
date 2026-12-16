@@ -1,8 +1,8 @@
 {
-  "seo_title": "Blog | Confident Creator Academy",
-  "seo_description": "Articles from Confident Creator Academy on positioning, content strategy and turning attention into clients.",
-  "heading": "Blog.",
-  "intro": "Ideas from Confident Creator Academy on positioning, content and turning attention into clients.",
+  "seo_title": "Blog and series | Confident Creator Academy",
+  "seo_description": "Four series from Confident Creator Academy: visibility, client acquisition, AI in marketing, and faith and leadership. Practical reading for experts.",
+  "heading": "The Blog.",
+  "intro": "Four ongoing series on visibility, client acquisition, AI in marketing, and faith and leadership. Start with the series that fits where you are.",
   "empty_text": "The first articles are on their way.",
   "posts_per_page": 10,
   "categories": [
@@ -21,5 +21,7 @@
     {
       "name": "Building authority online"
     }
-  ]
+  ],
+  "series_heading": "Read by series",
+  "latest_heading": "Latest articles"
 }

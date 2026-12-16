@@ -489,3 +489,15 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 .author__name { font-weight: 700; font-size: 1.2rem; color: var(--heading); }
 .author__name span { font-weight: 500; color: var(--text-2); font-size: 1rem; margin-left: 6px; }
 [data-theme="dark"] .facts dt, [data-theme="dark"] .toc a { color: var(--c-peach); }
+
+/* Series library */
+.series-band { margin: 0 0 44px; }
+.series-grid { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.series-card { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 20px 18px; border: 1.5px solid var(--line-strong); border-top: 4px solid var(--c-brown); border-radius: var(--r-sm); background: var(--surface); text-decoration: none; color: var(--text); }
+.series-card:hover { border-color: var(--c-brown); }
+.series-card h3 { margin: 0; font-size: 1.45rem; line-height: 1.15; color: var(--heading); }
+.series-card p { margin: 0; color: var(--text-2); font-size: 1.05rem; line-height: 1.5; }
+.series-card__n { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 0.98rem; color: var(--c-brown); }
+.series-more { margin-top: 10px; }
+[data-theme="dark"] .series-card { border-top-color: var(--c-peach); }
+[data-theme="dark"] .series-card__n { color: var(--c-peach); }

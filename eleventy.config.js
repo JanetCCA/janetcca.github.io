@@ -4,6 +4,7 @@
 
 import { renderEmbed, renderEmbedCode } from "./src/admin/embeds.js";
 import { renderBlock } from "./src/admin/blocks.js";
+import { readFileSync } from "node:fs";
 
 const WPM = 200;
 
@@ -115,6 +116,18 @@ export default function (eleventyConfig) {
     return [...map.values()].map((c) => ({ ...c, posts: c.posts.sort((a, b) => b.date - a.date) }));
   });
 
+  // The recurring series (set under Pages → Blog series). Each lists its live articles, newest first.
+  eleventyConfig.addCollection("seriesList", (api) => {
+    let defs = [];
+    try { defs = JSON.parse(readFileSync("src/_data/blogseries.json", "utf8")).series || []; } catch (e) { defs = []; }
+    const posts = api.getFilteredByGlob("src/blog/*.md").filter((p) => isLive(p.data, BUILD_TIME) && !isCase(p));
+    return defs.filter((d) => d && d.name).map((d) => ({
+      ...d,
+      slug: d.slug || slugify(d.name),
+      posts: posts.filter((p) => (p.data.series || "").trim() === d.name).sort((a, b) => b.date - a.date),
+    }));
+  });
+
   eleventyConfig.addCollection("postTags", (api) => {
     const map = new Map();
     api.getFilteredByGlob("src/blog/*.md")
@@ -149,6 +162,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("liveWithSessions", (obj) =>
     liveOf(obj).map((p) => ({ ...p, sessions: p.sessions.filter((s) => sessionEnd(s) > BUILD_TIME.getTime()) }))
       .filter((p) => p.sessions.length));
+  eleventyConfig.addFilter("otherPosts", (arr, url, n = 3) => (arr || []).filter((p) => p.url !== url).slice(0, n));
   eleventyConfig.addFilter("without", (arr, item) => (arr || []).filter((p) => !item || p.slug !== item.slug));
   eleventyConfig.addFilter("statusLabel", (s) => STATUS[s] || "");
   eleventyConfig.addFilter("sessionStatus", (s) => SESSION_STATUS[s] || "");

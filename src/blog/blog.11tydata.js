@@ -19,6 +19,8 @@ export default {
       headline: d.title,
       description: (d.seo && d.seo.seo_description) || d.excerpt || undefined,
       datePublished: d.page && d.page.date ? new Date(d.page.date).toISOString() : undefined,
+      ...(d.series ? { isPartOf: { "@type": "CreativeWorkSeries", name: d.series } } : {}),
+      ...(d.category ? { articleSection: d.category } : {}),
       author: { "@type": "Person", name: d.site.founder },
       publisher: { "@type": "Organization", name: d.site.name, url: d.site.url },
       image: (d.seo && d.seo.share_image) || d.featured_image

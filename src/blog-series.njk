@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.seriesList
+  size: 1
+  alias: s
+permalink: "/blog/series/{{ s.slug }}/"
+cms_entry: "#/collections/pages/entries/blogseries"
+---
+{%- set posts = s.posts %}
+<section class="page-top">
+  <div class="wrap">
+    <p class="meta"><a href="/blog/">Blog</a><span>Series</span></p>
+    <h1>{{ s.name }}</h1>
+    <p class="lead">{{ s.description }}</p>
+    <p class="meta"><span>{% if s.posts.length %}{{ s.posts.length }} article{% if s.posts.length != 1 %}s{% endif %}{% else %}First edition coming soon{% endif %}</span></p>
+  </div>
+</section>
+<div class="wrap" style="padding-bottom:64px">
+  {%- if s.posts.length %}{% include "partials/post-list.njk" %}{% else %}<p class="empty">The first edition of {{ s.name }} is on its way.</p>{% endif %}
+  <h2 class="sec">More series</h2>
+  <ul class="series-grid">
+    {%- for o in collections.seriesList %}{% if o.slug != s.slug %}
+    <li><a class="series-card" href="/blog/series/{{ o.slug }}/"><h3>{{ o.name }}</h3><p>{{ o.description }}</p></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</div>

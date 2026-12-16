@@ -18,6 +18,21 @@ cms_entry: "#/collections/blog"
   </div>
 </section>
 <div class="wrap" style="padding-bottom:64px">
+  {%- if pagination.pageNumber == 0 and collections.seriesList.length %}
+  <section aria-labelledby="series-h" class="series-band">
+    <h2 class="sec" id="series-h">{{ blog.series_heading or "Read by series" }}</h2>
+    <ul class="series-grid">
+      {%- for s in collections.seriesList %}
+      <li><a class="series-card" href="/blog/series/{{ s.slug }}/">
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.description }}</p>
+        <span class="series-card__n">{% if s.posts.length %}{{ s.posts.length }} article{% if s.posts.length != 1 %}s{% endif %}{% else %}First edition coming soon{% endif %}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  <h2 class="sec">{{ blog.latest_heading or "Latest articles" }}</h2>
   {%- if collections.postCategories.length > 1 %}
   <nav class="filters" aria-label="Categories">
     <a class="pill" href="/blog/" aria-current="page">All</a>

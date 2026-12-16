@@ -10,6 +10,7 @@ og_type: article
     <p class="meta">
       <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time>
       <span>{{ mins }} min read</span>
+      {%- if series and not isCase %}<a href="/blog/series/{{ series | slug }}/">{{ series }}</a>{% endif %}
       {%- if isCase %}<a href="/case-studies/">Case study</a>{% elif category %}<a href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
     </p>
     <h1>{{ title }}</h1>
@@ -64,6 +65,26 @@ og_type: article
   </aside>
   {%- endif %}
 </article>
+{%- if series and not isCase %}
+{%- for sdef in collections.seriesList %}{% if sdef.name == series %}
+{%- set mates = sdef.posts | otherPosts(page.url, 3) %}
+<section class="wrap section--tight series-more" aria-labelledby="series-more-h">
+  <div class="read" style="margin:0 auto">
+    <p class="meta"><a href="/blog/series/{{ sdef.slug }}/">{{ sdef.name }}</a><span>Series</span></p>
+    <h2 class="sec" id="series-more-h">{% if mates.length %}More from {{ sdef.name }}{% else %}About this series{% endif %}</h2>
+    <p>{{ sdef.description }}</p>
+    {%- if mates.length %}
+    <ul class="stack">
+      {%- for p in mates %}
+      <li><a class="row" href="{{ p.url }}"><div><h3>{{ p.data.title }}</h3><p>{{ p | excerpt }}</p></div><span class="row__meta">{{ p.date | dateLong }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <p><a class="btn btn--ghost" href="/blog/series/{{ sdef.slug }}/">See the whole series</a></p>
+  </div>
+</section>
+{%- endif %}{% endfor %}
+{%- endif %}
 {%- set place = "post" %}{% include "partials/offers.njk" %}
 {%- set me = null -%}
 {%- for p in collections.posts %}{% if p.url == page.url %}{% set me = p %}{% endif %}{% endfor -%}
