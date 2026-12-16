@@ -6,7 +6,8 @@
     <a class="post-card__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" width="440" height="330"></a>
     {%- endif %}
     <div>
-      <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | dateLong }}</time><span>{{ p.content | readingTime }} min read</span>{% if p.data.series %}<span>{{ p.data.series }}</span>{% elif p.data.category %}<span>{{ p.data.category }}</span>{% endif %}</p>
+      {%- if p.data.series %}<a class="series-tag" href="/blog/series/{{ p.data.series | slug }}/">Series: {{ p.data.series }}</a>{% endif %}
+      <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | dateLong }}</time><span>{{ p.content | readingTime }} min read</span>{% if not p.data.series and p.data.category %}<span>{{ p.data.category }}</span>{% endif %}</p>
       <h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
       <p>{{ p | excerpt }}</p>
     </div>

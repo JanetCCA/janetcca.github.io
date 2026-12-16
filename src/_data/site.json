@@ -16,8 +16,12 @@
   },
   "menu": [
     {
-      "label": "Home",
-      "url": "/"
+      "label": "Start here",
+      "url": "/start/"
+    },
+    {
+      "label": "Learn",
+      "url": "/learn/"
     },
     {
       "label": "Work with us",
@@ -28,20 +32,12 @@
       "url": "/speaking/"
     },
     {
-      "label": "Learn",
-      "url": "/learn/"
-    },
-    {
       "label": "Resources",
       "url": "/resources/"
     },
     {
       "label": "Blog",
       "url": "/blog/"
-    },
-    {
-      "label": "Student hub",
-      "url": "/hub/"
     },
     {
       "label": "Contact",

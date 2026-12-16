@@ -1,8 +1,8 @@
 {
   "seo_title": "Learn | Confident Creator Academy",
-  "seo_description": "Live masterclasses from Confident Creator Academy on content marketing, LinkedIn and Meta ads.",
-  "heading": "Learn it properly, live.",
-  "intro": "Live programmes from Confident Creator Academy, led by our founder Janet Gathuru and built around your business, so you finish with the work done, not just notes.",
+  "seo_description": "Paid masterclasses and programmes from Confident Creator Academy on content marketing, LinkedIn and visibility, live and recorded.",
+  "heading": "Learn it properly.",
+  "intro": "Paid masterclasses and programmes from Confident Creator Academy, led by our founder Janet Gathuru and built around your business, so you finish with the work done, not just notes.",
   "programmes_heading": "Other programmes",
   "programmes": [],
   "teams_heading": "Training a team?",
@@ -11,5 +11,14 @@
   "teams_button": "Work with us",
   "current_heading": "Open now",
   "past_heading": "Past programmes",
-  "details_label": "Full programme details"
+  "details_label": "Full programme details",
+  "recorded_heading": "Already recorded: learn at your own pace",
+  "recorded_title": "Stop Being the Best-Kept Secret in Your Industry",
+  "recorded_text": "Our first masterclass, now available as a recording. Two parts: strategic brand positioning and audience mapping, then turning your digital marketing strategy into a repeatable system. Price and what is included are on its own page.",
+  "recorded_url": "https://masterclass.confidentcreatoracademy.com",
+  "recorded_button": "Open the masterclass",
+  "free_title": "Looking for something free?",
+  "free_text": "Our webinars are free. The first one is coming soon, and the waitlist hears first.",
+  "free_url": "/waitlist/?offer=webinar",
+  "free_button": "Join the webinar waitlist"
 }

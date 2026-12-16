@@ -55,6 +55,20 @@
       "show": true
     },
     {
+      "id": "webinar",
+      "stage": "Start free",
+      "name": "Free webinars",
+      "text": "Free live sessions led by Janet on one practical topic.",
+      "status": "coming_soon",
+      "cta_label": "",
+      "cta_url": "",
+      "use_booking": false,
+      "show_on": [
+        "ladder"
+      ],
+      "show": true
+    },
+    {
       "id": "masterclass",
       "stage": "Learn with us",
       "name": "Live masterclasses and programmes",
@@ -73,15 +87,14 @@
     {
       "id": "replay",
       "stage": "Learn with us",
-      "name": "Learn at your own pace",
-      "text": "Recorded, self-paced versions you can do any time.",
-      "status": "coming_soon",
-      "cta_label": "",
-      "cta_url": "",
+      "name": "Recorded masterclass",
+      "text": "Stop Being the Best-Kept Secret in Your Industry: a recorded, self-paced masterclass you can start any time.",
+      "status": "live",
+      "cta_label": "Open the masterclass",
+      "cta_url": "https://masterclass.confidentcreatoracademy.com",
       "use_booking": false,
       "show_on": [
         "programme",
-        "learn",
         "ladder"
       ],
       "show": true

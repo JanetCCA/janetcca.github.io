@@ -78,6 +78,24 @@ cms_entry: "#/collections/programmes"
   </ul>
   {%- endif %}
 
+  {%- if learn.recorded_url %}
+  <section class="learn-rec" aria-labelledby="rec-h">
+    <h2 class="sec" id="rec-h">{{ learn.recorded_heading }}</h2>
+    <div class="panel">
+      <h3>{{ learn.recorded_title }}</h3>
+      <p>{{ learn.recorded_text }}</p>
+      <a class="btn" href="{{ learn.recorded_url }}" rel="noopener">{{ learn.recorded_button }}</a>
+    </div>
+    {%- if learn.free_url %}
+    <div class="panel">
+      <h3>{{ learn.free_title }}</h3>
+      <p>{{ learn.free_text }}</p>
+      <a class="btn btn--ghost" href="{{ learn.free_url }}">{{ learn.free_button }}</a>
+    </div>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
   <div class="panel" style="max-width:720px">
     <h2>{{ learn.teams_heading }}</h2>
     <p>{{ learn.teams_text }}</p>

@@ -412,8 +412,9 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 
 /* Offer ladder: compact rows */
 .ladder { padding-bottom: 48px; }
-.ladder__stage { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 26px 0; border-top: 2px solid var(--c-brown); }
-.ladder__name { font-size: 1.7rem; margin: 0; }
+.ladder__stage { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 24px 28px; margin: 0 0 14px; border-radius: var(--r-lg); background: var(--surface); }
+.ladder__stage:nth-of-type(even) { background: color-mix(in srgb, var(--c-peach) 38%, var(--surface)); }
+.ladder__name { font-size: 1.55rem; margin: 0; color: var(--c-brown); }
 .lrows { list-style: none; margin: 0; padding: 0; }
 .lrow { display: flex; gap: 18px; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line-strong); }
 .lrow:first-child { padding-top: 0; }
@@ -428,7 +429,7 @@ a.tl__card:hover h3 { color: var(--c-brown); }
   .lrow { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0; }
   .lrow p { font-size: 1.02rem; line-height: 1.45; }
   .lrow__btn { min-height: 40px; padding: .3em 1em; font-size: 1rem; }
-  .ladder__stage { padding: 20px 0; }
+  .ladder__stage { padding: 20px 18px; }
 }
 .offers-block__intro { margin: 0 0 14px; max-width: 56ch; color: var(--text-2); }
 .offers-block__more { margin: 14px 0 0; }
@@ -501,3 +502,17 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 .series-more { margin-top: 10px; }
 [data-theme="dark"] .series-card { border-top-color: var(--c-peach); }
 [data-theme="dark"] .series-card__n { color: var(--c-peach); }
+
+/* Speaking founder callout */
+.founder__call { margin-top: 22px; padding: 20px 22px; border-radius: var(--r-lg); background: var(--surface); border-left: 4px solid var(--c-brown); }
+.founder__call p { margin: 0 0 14px; }
+.founder__call .pill-list { gap: 6px; }
+.founder__call .pill-list li { font-size: .9rem; padding: 2px 10px; white-space: nowrap; }
+/* Series tag on article cards */
+.series-tag { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border-radius: 999px; background: var(--c-peach); color: var(--c-espresso); font-weight: 700; font-size: .92rem; text-decoration: none; }
+.series-tag:hover { background: var(--c-brown); color: #fff; }
+[data-theme="dark"] .series-tag { background: var(--c-brown); color: #fff; }
+/* Learn: recorded + free */
+.learn-rec { margin-bottom: 46px; }
+.learn-rec .panel + .panel { margin-top: 14px; }
+.learn-rec h3 { margin: 0 0 6px; }

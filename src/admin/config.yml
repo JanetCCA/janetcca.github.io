@@ -548,6 +548,15 @@ collections:
               - { name: text, label: Description, widget: text, required: false }
               - { name: when, label: When, widget: string, required: false }
               - { name: url, label: Link, widget: string, required: false }
+          - { name: recorded_heading, label: Recorded masterclass heading, widget: string, required: false }
+          - { name: recorded_title, label: Recorded masterclass title, widget: string, required: false }
+          - { name: recorded_text, label: Recorded masterclass text, widget: text, required: false }
+          - { name: recorded_url, label: Recorded masterclass link, widget: string, required: false }
+          - { name: recorded_button, label: Recorded masterclass button text, widget: string, required: false }
+          - { name: free_title, label: Free webinars heading, widget: string, required: false }
+          - { name: free_text, label: Free webinars text, widget: text, required: false }
+          - { name: free_url, label: Free webinars link, widget: string, required: false }
+          - { name: free_button, label: Free webinars button text, widget: string, required: false }
           - { name: teams_heading, label: Team training heading, widget: string }
           - { name: teams_text, label: Team training text, widget: text }
           - { name: teams_url, label: Team training link, widget: string }

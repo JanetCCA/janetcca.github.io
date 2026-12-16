@@ -27,9 +27,11 @@ eleventyComputed:
       <p class="founder__label">{{ founder.role }}</p>
       <h2 id="sp-founder">{{ founder.name }}</h2>
       <p>{{ founder.bio }}</p>
-      {%- if founder.bio_2 %}<p>{{ founder.bio_2 }}</p>{% endif %}
       {%- if founder.speaking_experience %}<p>{{ founder.speaking_experience }}</p>{% endif %}
+      <div class="founder__call">
+      {%- if founder.bio_2 %}<p>{{ founder.bio_2 }}</p>{% endif %}
       {%- if founder.expertise and founder.expertise.length %}<ul class="pill-list" aria-label="Areas of expertise">{% for e in founder.expertise %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
     </div>
   </div>
 </section>
