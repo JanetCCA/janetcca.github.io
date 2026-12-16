@@ -49,7 +49,7 @@ function vh(){return(S-S*sc)/2}
 function xmin(){return docked?2-vh():4}
 function xmax(){return docked?W-S*sc-vh()-2:W-S-4}
 function slotX(i){var s=S*sc,m=8,g=s*.18+3;var v=i<2?m+i*(s+g):W-m-s-(3-i)*(s+g);return v-vh()}
-function floor(){return docked?H-10-S*sc-vh():Math.max(0,H-S-8)}
+function floor(){return docked?H-78-S*sc-vh():Math.max(0,H-S-8)}
 function place(it){it.el.style.transform='translate3d('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px,0)'+(docked?' scale('+sc.toFixed(3)+')':'')}
 function layout(){var narrow=W<700;items.forEach(function(it,i){var x=narrow?W*(.40+i*.14)-S/2:W*(.56+i*.1)-S/2;it.x=Math.max(4,Math.min(W-S-4,x));it.y=floor();it.rest=true;place(it);if(rm)it.el.classList.add('on')})}
 function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
