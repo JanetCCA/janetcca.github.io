@@ -627,3 +627,32 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .hero.is-still .hero__light, .hero.is-still .lamp__on { animation:none; opacity:1; }
 @media (max-width:700px) { .hero__lamp { right:4%; bottom:auto; top:9%; height:26%; } .hero__light { background:radial-gradient(ellipse 130% 70% at 88% 16%, rgba(255,190,115,.55) 0%, rgba(255,165,85,.2) 45%, transparent 75%); } }
 @media (prefers-reduced-motion:reduce) { .hero__dim { animation:none; opacity:0; } .hero__light, .lamp__on { animation:none; opacity:1; } }
+
+/* Alive banners: soft drifting light, a drawn underline and icons you can drag */
+.page-top { position:relative; overflow:hidden; isolation:isolate; }
+.page-top > .wrap { position:relative; z-index:1; }
+.alive__bg { position:absolute; inset:0; z-index:0; pointer-events:none; }
+.alive__b { position:absolute; display:block; border-radius:50%; aspect-ratio:1; will-change:transform; }
+.alive__b1 { width:min(52vw,600px); right:-10%; top:-70%; background:radial-gradient(circle, rgba(246,190,150,.5), transparent 68%); animation:alive-a 26s ease-in-out infinite alternate; }
+.alive__b2 { width:min(42vw,480px); left:28%; bottom:-90%; background:radial-gradient(circle, rgba(196,146,112,.32), transparent 68%); animation:alive-b 32s ease-in-out infinite alternate; }
+[data-theme="dark"] .alive__b1 { background:radial-gradient(circle, rgba(246,190,150,.16), transparent 68%); }
+[data-theme="dark"] .alive__b2 { background:radial-gradient(circle, rgba(196,146,112,.14), transparent 68%); }
+.alive--off .alive__b { animation-play-state:paused; }
+@keyframes alive-a { to { transform:translate3d(-12%,18%,0) scale(1.12); } }
+@keyframes alive-b { to { transform:translate3d(16%,-14%,0) scale(1.1); } }
+.alive { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.alive__i { position:absolute; left:0; top:0; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; background:var(--surface); border:1px solid var(--c-tan); color:var(--c-brown); box-shadow:0 6px 16px rgba(70,40,20,.12); will-change:transform; opacity:0; transition:opacity .3s, box-shadow .2s; }
+.alive__i.on { opacity:1; }
+.alive__i.is-drag { cursor:grabbing; box-shadow:0 12px 26px rgba(70,40,20,.22); }
+.alive__i svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+[data-theme="dark"] .alive__i { color:var(--c-peach); box-shadow:0 6px 16px rgba(0,0,0,.35); }
+.page-top h1 { position:relative; }
+.alive__ul { position:absolute; left:0; bottom:-.28em; width:clamp(96px,16vw,150px); height:auto; fill:none; stroke:var(--c-tan); stroke-width:2.5; stroke-linecap:round; overflow:visible; pointer-events:none; }
+.alive__ul path { stroke-dasharray:1; stroke-dashoffset:1; animation:alive-draw 1.3s .5s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes alive-draw { to { stroke-dashoffset:0; } }
+@media (max-width:700px) { .alive__i { width:42px; height:42px; } .alive__i svg { width:20px; height:20px; } }
+/* Dark bands: a very slow drift of warm light */
+.band-dark { position:relative; isolation:isolate; overflow:hidden; }
+.band-dark::before { content:""; position:absolute; inset:-20%; z-index:-1; pointer-events:none; background:radial-gradient(40% 50% at 20% 30%, rgba(246,190,150,.10), transparent 70%), radial-gradient(35% 45% at 80% 70%, rgba(196,146,112,.12), transparent 70%); animation:alive-drift 28s ease-in-out infinite alternate; }
+@keyframes alive-drift { to { transform:translate3d(4%,3%,0) scale(1.06); } }
+@media (prefers-reduced-motion:reduce) { .alive__b, .band-dark::before { animation:none; } .alive__ul path { animation:none; stroke-dashoffset:0; } }
