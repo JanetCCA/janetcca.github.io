@@ -750,3 +750,5 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .site-foot .fine { grid-column:1/-1; text-align:center; border-top:0; padding-top:0; }
 .site-foot .foot-legal { grid-column:1/-1; justify-content:center; }
 .site-foot .foot-credit { grid-column:1/-1; text-align:center; }
+
+.site-foot .foot-address { text-align:left; justify-self:start; width:100%; }
