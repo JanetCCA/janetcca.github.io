@@ -718,3 +718,13 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .quote blockquote { margin:0 0 10px; font-family:var(--f-heading); font-size:1.25rem; line-height:1.5; }
 .quote figcaption { color:var(--text-2); font-size:.95rem; }
 [data-theme="dark"] .page-top .meta a.meta__tag { color:var(--c-peach); border-color:var(--c-tan); }
+
+/* Case study: calmer top, screenshots as proof */
+.cs-tags { margin:4px 0 22px; }
+.cs-tags .pill-list { margin:0; }
+.cs-note { margin:10px 0 0; font-size:.9rem; color:var(--text-2); }
+.cs-proof, .cs-said { margin:8px 0 28px; display:grid; gap:18px; }
+.cs-proof figure, .cs-said figure { margin:0; }
+.cs-proof img, .cs-said img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:0 8px 24px rgba(40,22,10,.10); background:#fff; }
+.cs-proof figcaption, .cs-said figcaption { margin-top:8px; font-size:.88rem; color:var(--text-2); }
+.cs-said h2 { margin:0 0 12px; }
