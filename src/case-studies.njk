@@ -76,7 +76,7 @@ cms_entry: "#/collections/pages/entries/results"
 {%- set lg = results.logos | filled("image") %}
 {%- set lg = results.logos %}
 {%- if lg.length %}
-{%- macro tile(l) %}<li class="lm__item">{% if l.image %}<img src="{{ l.image }}" alt="{{ l.name }}" height="70" decoding="async">{% else %}<span class="lm__txt"><b>{{ l.text or l.name }}</b>{% if l.sub %}<i>{{ l.sub }}</i>{% endif %}</span>{% endif %}</li>{% endmacro %}
+{%- macro tile(l) %}<li class="lm__item">{% if l.image %}<img{% if l.tone %} class="lm__img--{{ l.tone }}"{% endif %} src="{{ l.image }}" alt="{{ l.name }}" height="70" decoding="async">{% else %}<span class="lm__txt"><b>{{ l.text or l.name }}</b>{% if l.sub %}<i>{{ l.sub }}</i>{% endif %}</span>{% endif %}</li>{% endmacro %}
 <div class="wrap section--tight">
   <h2 class="sec">{{ results.logos_heading }}</h2>
   <div class="lm" role="group" aria-label="{{ results.logos_heading }}">
