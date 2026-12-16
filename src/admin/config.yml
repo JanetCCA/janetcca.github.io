@@ -617,6 +617,58 @@ collections:
           - { name: seo_title, label: Search title, widget: string }
           - { name: seo_description, label: Search description, widget: text }
 
+      - name: results
+        label: Results page
+        file: src/_data/results.json
+        fields:
+          - { name: heading, label: Headline, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: highlights
+            label: Headline numbers (top of the page)
+            widget: list
+            required: false
+            summary: "{{value}}"
+            fields:
+              - { name: value, label: Big number, widget: string }
+              - { name: label, label: What it means, widget: string }
+              - { name: url, label: Link to the case study, widget: string, required: false }
+          - { name: cases_heading, label: Case studies heading, widget: string }
+          - { name: feedback_heading, label: Client feedback heading, widget: string }
+          - name: testimonials
+            label: Client feedback
+            widget: list
+            required: false
+            summary: "{{who}}"
+            hint: "Only add real words from a client who gave you permission. The section stays hidden while this is empty."
+            fields:
+              - { name: quote, label: What they said, widget: text }
+              - { name: who, label: Name and role (or Anonymous client, with their industry), widget: string }
+          - { name: creds_heading, label: Credentials heading, widget: string }
+          - name: creds
+            label: Training and credentials
+            widget: list
+            required: false
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: text, label: Detail, widget: text, required: false }
+              - { name: url, label: Link, widget: string, required: false }
+          - { name: earlier_heading, label: Earlier work heading, widget: string }
+          - { name: earlier_note, label: Earlier work note, widget: text, required: false }
+          - name: earlier
+            label: Earlier work numbers
+            widget: list
+            required: false
+            summary: "{{value}} {{label}}"
+            fields:
+              - { name: value, label: Number, widget: string }
+              - { name: label, label: What it means, widget: string }
+          - { name: cta_heading, label: Closing headline, widget: string }
+          - { name: cta_text, label: Closing text, widget: text }
+          - { name: cta_label, label: Closing button, widget: string }
+          - { name: seo_title, label: Search title, widget: string }
+          - { name: seo_description, label: Search description, widget: text }
+
       - name: authors
         label: Authors
         file: src/_data/authors.json

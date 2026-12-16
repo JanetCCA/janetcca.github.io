@@ -519,3 +519,18 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 
 .author__label { font-size: .85rem; font-weight: 700; color: var(--c-brown); margin: 0 0 2px; }
 [data-theme="dark"] .author__label { color: var(--c-peach); }
+
+/* Results page */
+.proof-grid { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.proof-grid--small { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.proof-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px; border-radius: var(--r-lg); background: var(--surface); color: var(--text); text-decoration: none; }
+.proof-card__v { font: 700 clamp(2rem, 7vw, 2.7rem)/1 var(--f-heading); color: var(--c-brown); }
+.proof-card p { margin: 0; color: var(--text-2); }
+.proof-card__go { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--c-brown); }
+a.proof-card:hover { background: color-mix(in srgb, var(--c-peach) 38%, var(--surface)); }
+.proof-quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.proof-quotes blockquote { margin: 0; padding: 20px 22px; border-left: 4px solid var(--c-brown); background: var(--surface); border-radius: var(--r-lg); }
+.proof-quotes footer { margin-top: 8px; font-weight: 700; color: var(--c-brown); }
+[data-theme="dark"] .proof-card__v, [data-theme="dark"] .proof-card__go, [data-theme="dark"] .proof-quotes footer { color: var(--c-peach); }
+.prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose table th, .prose table td { white-space: nowrap; }

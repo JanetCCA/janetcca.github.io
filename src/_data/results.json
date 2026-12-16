@@ -1,0 +1,73 @@
+{
+  "seo_title": "Results and case studies | Confident Creator Academy",
+  "seo_description": "Real campaign results, case studies and credentials from Confident Creator Academy and founder Janet Gathuru, across paid advertising, social media and content marketing.",
+  "heading": "Results.",
+  "intro": "Real work for real clients, with the numbers behind it. Where a client asked us to keep their name private, we have.",
+  "highlights": [
+    {
+      "value": "142 leads",
+      "label": "from three Meta ad campaigns in 14 days, at KSh 172.24 per lead",
+      "url": "/case-studies/generating-142-leads-meta-advertising/"
+    },
+    {
+      "value": "6.00x",
+      "label": "return on ad spend, with 24 programme purchases in 14 days",
+      "url": "/case-studies/paid-social-programme-sales/"
+    },
+    {
+      "value": "+38%",
+      "label": "follower growth and 126,400 accounts reached in 90 days on Instagram",
+      "url": "/case-studies/social-media-management-instagram-growth/"
+    }
+  ],
+  "cases_heading": "Case studies",
+  "feedback_heading": "What clients say",
+  "testimonials": [],
+  "creds_heading": "Training and credentials",
+  "creds": [
+    {
+      "name": "Bachelor of Commerce, Marketing",
+      "text": "Catholic University of Eastern Africa, Nairobi. Second Upper Honours, October 2024."
+    },
+    {
+      "name": "Google Ads Search and Display certifications",
+      "text": "Keyword research, ad copywriting and testing, audience targeting and performance tracking."
+    },
+    {
+      "name": "Content and web auditing, Google Analytics",
+      "text": "Redesign Learning Solutions training."
+    },
+    {
+      "name": "More than 7 CPD-accredited certifications",
+      "text": "Continuing professional development in digital marketing."
+    },
+    {
+      "name": "Published research",
+      "text": "Critical Factors Affecting the Institutional Image of a University Using Social Media Marketing.",
+      "url": "https://www.academia.edu/120086319/Critical_Factors_Affecting_the_Institutional_Image_of_a_University_Using_Social_Media_Marketing"
+    }
+  ],
+  "earlier_heading": "From earlier client work",
+  "earlier_note": "Campaign results from Janet's earlier client work, before Confident Creator Academy. Client names are available on request.",
+  "earlier": [
+    {
+      "value": "338%",
+      "label": "reach growth in one month"
+    },
+    {
+      "value": "200K+",
+      "label": "impressions in two weeks"
+    },
+    {
+      "value": "363%",
+      "label": "increase in impressions"
+    },
+    {
+      "value": "300%",
+      "label": "sales growth"
+    }
+  ],
+  "cta_heading": "Want results like these?",
+  "cta_text": "Book a strategy consultation, or tell us what you are working towards.",
+  "cta_label": "Send an enquiry"
+}
