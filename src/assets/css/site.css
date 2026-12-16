@@ -534,3 +534,22 @@ a.proof-card:hover { background: color-mix(in srgb, var(--c-peach) 38%, var(--su
 [data-theme="dark"] .proof-card__v, [data-theme="dark"] .proof-card__go, [data-theme="dark"] .proof-quotes footer { color: var(--c-peach); }
 .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .prose table th, .prose table td { white-space: nowrap; }
+
+/* Gentle scroll reveal (switched on by reveal.js, off for reduced motion) */
+.js-reveal .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+a.proof-card, .proof-card { transition: transform .25s ease, background .25s ease; }
+a.proof-card:hover { transform: translateY(-3px); }
+/* Results: dark numbers band */
+.proof-band { padding: 56px 0 60px; margin-top: 8px; }
+.proof-band__t { margin: 0 0 22px; max-width: 24ch; }
+.proof-grid--dark .proof-card { background: rgba(255,255,255,.07); color: #fff; border: 1px solid rgba(255,255,255,.14); }
+.proof-grid--dark .proof-card__v { color: var(--c-peach); font-size: clamp(2.4rem, 9vw, 3.3rem); }
+.proof-grid--dark .proof-card p { color: rgba(255,255,255,.82); }
+.proof-grid--dark .proof-card__go { color: var(--c-tan); }
+a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { background: rgba(255,255,255,.13); }
+.proof-grid--small .proof-card { border-left: 4px solid var(--c-tan); border-radius: var(--r-sm); }
+.logo-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: center; }
+.logo-strip img { display: block; max-height: 44px; width: auto; filter: grayscale(1); opacity: .85; }
+.logo-strip a:hover img { filter: none; opacity: 1; }

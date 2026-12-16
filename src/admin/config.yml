@@ -643,6 +643,17 @@ collections:
             fields:
               - { name: quote, label: What they said, widget: text }
               - { name: who, label: Name and role (or Anonymous client, with their industry), widget: string }
+          - { name: logos_heading, label: Brand logos heading, widget: string }
+          - name: logos
+            label: Brand logos
+            widget: list
+            required: false
+            summary: "{{name}}"
+            hint: "Only add a logo once the brand has said yes. The section stays hidden while this is empty."
+            fields:
+              - { name: name, label: Brand name, widget: string }
+              - { name: image, label: Logo, widget: image }
+              - { name: url, label: Their website, widget: string, required: false }
           - { name: creds_heading, label: Credentials heading, widget: string }
           - name: creds
             label: Training and credentials
