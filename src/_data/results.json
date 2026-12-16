@@ -166,6 +166,40 @@
       "name": "Directors Referral Network",
       "image": "/assets/img/logos/drn.png",
       "url": ""
+    },
+    {
+      "name": "Lions Clubs International",
+      "image": "/assets/img/logos/lions-clubs-international.png",
+      "url": ""
+    },
+    {
+      "name": "Leos",
+      "image": "/assets/img/logos/leos.png",
+      "url": ""
+    },
+    {
+      "name": "The Nexus Series",
+      "image": "/assets/img/logos/the-nexus-series.png",
+      "url": ""
+    },
+    {
+      "name": "Digipath Africa",
+      "image": "/assets/img/logos/digipath-africa.png",
+      "url": ""
+    },
+    {
+      "name": "Imelda Mugambi",
+      "image": "",
+      "text": "Imelda Mugambi",
+      "sub": "Build. Trust. Last.",
+      "url": ""
+    },
+    {
+      "name": "Brian Nyambego",
+      "image": "",
+      "text": "Brian Nyambego",
+      "sub": "",
+      "url": ""
     }
   ]
 }

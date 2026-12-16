@@ -74,12 +74,23 @@ cms_entry: "#/collections/pages/entries/results"
 </div>
 {%- endif %}
 {%- set lg = results.logos | filled("image") %}
+{%- set lg = results.logos %}
 {%- if lg.length %}
+{%- macro tile(l) %}<li class="lm__item">{% if l.image %}<img src="{{ l.image }}" alt="{{ l.name }}" height="70" decoding="async">{% else %}<span class="lm__txt"><b>{{ l.text or l.name }}</b>{% if l.sub %}<i>{{ l.sub }}</i>{% endif %}</span>{% endif %}</li>{% endmacro %}
 <div class="wrap section--tight">
   <h2 class="sec">{{ results.logos_heading }}</h2>
-  <ul class="logo-strip">
-    {%- for l in lg %}<li>{% if l.url %}<a href="{{ l.url }}" rel="noopener">{% endif %}<img src="{{ l.image }}" alt="{{ l.name }}" loading="lazy">{% if l.url %}</a>{% endif %}</li>{% endfor %}
-  </ul>
+  <div class="lm" role="group" aria-label="{{ results.logos_heading }}">
+    {%- for row in [0, 1, 2] %}
+    {%- set k = ((lg.length * row) / 3) | round(0, "floor") | int %}
+    {%- set rot = lg.slice(k).concat(lg.slice(0, k)) %}
+    <div class="lm__row lm__row--{{ row }}">
+      <ul class="lm__track">
+        {%- for l in rot %}{{ tile(l) }}{% endfor %}
+        {%- for l in rot %}{{ tile(l) | replace("<li ", "<li aria-hidden=\"true\" ") | safe }}{% endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
 </div>
 {%- endif %}
 <section class="band-dark section" aria-labelledby="rs-cta">
