@@ -553,3 +553,8 @@ a.proof-grid--dark .proof-card:hover, .proof-grid--dark a.proof-card:hover { bac
 .logo-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: center; }
 .logo-strip img { display: block; max-height: 44px; width: auto; filter: grayscale(1); opacity: .85; }
 .logo-strip a:hover img { filter: none; opacity: 1; }
+
+/* Logo tiles */
+.logo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; }
+.logo-strip li { display: flex; align-items: center; justify-content: center; height: 100px; padding: 14px; background: #fff; border-radius: var(--r-lg); }
+.logo-strip img { max-height: 70px; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: none; opacity: 1; }
