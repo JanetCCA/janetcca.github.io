@@ -89,9 +89,13 @@ eleventyComputed:
 {%- if fmts.length %}
 <section class="wrap section--tight" aria-labelledby="sp-formats">
   <h2 class="sec" id="sp-formats">{{ speaking.formats_heading }}</h2>
-  <div class="formats">
-    {%- for f in fmts %}<div class="format"><h3>{{ f.name }}</h3>{% if f.text %}<p>{{ f.text }}</p>{% endif %}</div>{% endfor %}
-  </div>
+  <ul class="topics">
+    {%- for f in fmts %}
+    <li>
+      <div class="topic topic--plain"><h3>{{ f.name }}</h3>{% if f.text %}<p>{{ f.text }}</p>{% endif %}</div>
+    </li>
+    {%- endfor %}
+  </ul>
 </section>
 {%- endif %}
 

@@ -516,3 +516,6 @@ a.tl__card:hover h3 { color: var(--c-brown); }
 .learn-rec { margin-bottom: 46px; }
 .learn-rec .panel + .panel { margin-top: 14px; }
 .learn-rec h3 { margin: 0 0 6px; }
+
+.author__label { font-size: .85rem; font-weight: 700; color: var(--c-brown); margin: 0 0 2px; }
+[data-theme="dark"] .author__label { color: var(--c-peach); }

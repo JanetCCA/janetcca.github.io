@@ -263,6 +263,16 @@ collections:
         search_fields: ["series.*.name"]
         display_fields: ["series.*.name"]
         hint: "Which recurring series this article belongs to. Manage the list under Pages → Blog series."
+      - name: author
+        label: Author
+        widget: relation
+        required: false
+        collection: pages
+        file: authors
+        value_field: "list.*.name"
+        search_fields: ["list.*.name"]
+        display_fields: ["list.*.name"]
+        hint: "Leave empty for Janet. Manage authors under Pages → Authors."
       - { name: post_tags, label: Tags, widget: list, required: false, hint: "Add as many as you like." }
       - { name: featured, label: Pin to the top of the Blog, widget: boolean, default: false, required: false }
       - { name: show_toc, label: Show "In this article" contents list, widget: boolean, default: true, required: false, hint: "Appears when the post has three or more headings." }
@@ -606,6 +616,20 @@ collections:
               - { name: name, label: Category, widget: string }
           - { name: seo_title, label: Search title, widget: string }
           - { name: seo_description, label: Search description, widget: text }
+
+      - name: authors
+        label: Authors
+        file: src/_data/authors.json
+        fields:
+          - name: list
+            label: Authors
+            widget: list
+            summary: "{{name}}, {{role}}"
+            hint: "Janet's photo and bio come from the Founder settings. For anyone else, add a role and an optional short bio."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: bio, label: Short bio, widget: text, required: false }
 
       - name: blogseries
         label: Blog series
