@@ -18,7 +18,20 @@ mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6
 calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 pen:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/>'};
 var sets={work:['megaphone','chart','chat','target'],learn:['book','bulb','play','star'],speaking:['mic','chat','star','calendar'],'case-studies':['chart','target','star','heart'],blog:['pen','book','bulb','chat'],contact:['chat','mail','heart','calendar'],start:['target','star','bulb','play'],resources:['book','bulb','star','pen'],waitlist:['calendar','star','heart','mail'],hub:['star','book','target','bulb']};
-var names=sets[location.pathname.split('/')[1]||'']||['star','bulb','heart','chat'];
+var key=location.pathname.split('/')[1]||'';
+var names=sets[key]||['star','bulb','heart','chat'];
+var T={
+work:['Speaking, training and advisory, led by Janet Gathuru.','Social media marketing that helps the right people find you.','Not sure which fits? Send an enquiry and we will point you right.','Start with what you want to be known for.'],
+learn:['Training for professionals, teams and organisations.','Learn the marketing that makes you discoverable.','Open a programme to see what it covers.','Start with the programme that fits where you are.'],
+speaking:['Janet speaks on social media marketing and visibility.','Want Janet at your event? Use the contact page.','Past stages include Rotaract and Rotary chapters.','Tell us your date and we will take it from there.'],
+'case-studies':['Real client results, with identities kept private.','Each case study names the service behind the result.','Brands and organisations we have worked with.','Thank you to every client who trusted us.'],
+blog:['Written by Janet and contributing writers.','Browse by series to follow one topic.','Ideas on being discoverable, trusted and chosen.','Tap a series tag to see all its articles.'],
+contact:['Send an enquiry and we will reply by email.','You can also email us directly.','Thank you for reaching out.','Tell us your date and we will plan around it.'],
+start:['Not sure where to begin? You are in the right place.','Pick the offer that matches your goal.','Small, clear steps first.','See what each option includes.'],
+resources:['Practical resources for creators and professionals.','Tools to help you be found online.','Pick what helps you most right now.','Written by the CCA team.'],
+waitlist:['Join the waitlist to hear when doors open.','Be among the first to know.','Thank you for your interest.','Leave your email and we will tell you first.'],
+hub:['Your student space.','Find your materials in one place.','Set your next goal.','Questions? Contact us any time.']};
+var tips=T[key]||['Become discoverable, trusted and chosen.','Practical marketing, explained simply.','Built with care in Nairobi.','Questions? We would love to hear from you.'];
 var bg=document.createElement('div');bg.className='alive__bg';bg.setAttribute('aria-hidden','true');
 bg.innerHTML='<i class="alive__b alive__b1"></i><i class="alive__b alive__b2"></i>';
 top.insertBefore(bg,top.firstChild);
@@ -26,6 +39,8 @@ var h=top.querySelector('h1');
 if(h)h.insertAdjacentHTML('beforeend','<svg class="alive__ul" viewBox="0 0 160 14" aria-hidden="true" focusable="false"><path d="M2 9C28 3 52 12 80 6s56 4 78-2" pathLength="1"/></svg>');
 var layer=document.createElement('div');layer.className='alive';layer.setAttribute('aria-hidden','true');
 var items=names.map(function(n){var el=document.createElement('span');el.className='alive__i';el.innerHTML='<svg viewBox="0 0 24 24">'+P[n]+'</svg>';layer.appendChild(el);return{el:el,x:0,y:0,vx:0,vy:0,rest:true,drag:false};});
+var tip=document.createElement('div');tip.className='alive__tip';layer.appendChild(tip);var tt=0;
+function say(i){tip.textContent=tips[i];tip.classList.add('on');var it=items[i],tw=tip.offsetWidth,th=tip.offsetHeight;var x=Math.max(8,Math.min(W-tw-8,it.x+S/2-tw/2));var y=it.y-th-10;if(y<8)y=Math.min(H-th-8,it.y+S+10);tip.style.transform='translate3d('+x.toFixed(0)+'px,'+y.toFixed(0)+'px,0)';clearTimeout(tt);tt=setTimeout(function(){tip.classList.remove('on')},4200)}
 top.appendChild(layer);
 var W=0,H=0,S=48,G=2000,E=.42,raf=0,last=0;
 function measure(){W=top.clientWidth;H=top.clientHeight;S=items[0].el.offsetWidth||48}
@@ -44,10 +59,10 @@ if(it.x>W-S-4){it.x=W-S-4;it.vx=-it.vx*E}
 if(it.y>=fl-.5&&it.vy===0&&Math.abs(it.vx)<12){it.rest=true;it.vx=0;it.y=fl}else awake=true;
 place(it)});
 raf=awake?requestAnimationFrame(step):0}
-items.forEach(function(it){var el=it.el,ox=0,oy=0,lx=0,ly=0,lt=0,vx=0,vy=0;
-el.addEventListener('pointerdown',function(e){it.drag=true;it.rest=false;var r=top.getBoundingClientRect();ox=e.clientX-r.left-it.x;oy=e.clientY-r.top-it.y;lx=e.clientX;ly=e.clientY;lt=e.timeStamp;vx=vy=0;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('is-drag');e.preventDefault()});
-el.addEventListener('pointermove',function(e){if(!it.drag)return;var r=top.getBoundingClientRect();it.x=Math.max(0,Math.min(W-S,e.clientX-r.left-ox));it.y=Math.max(0,Math.min(H-S,e.clientY-r.top-oy));var dt=(e.timeStamp-lt)/1000;if(dt>0){vx=.6*vx+.4*(e.clientX-lx)/dt;vy=.6*vy+.4*(e.clientY-ly)/dt}lx=e.clientX;ly=e.clientY;lt=e.timeStamp;place(it)});
-function up(e){if(!it.drag)return;it.drag=false;el.classList.remove('is-drag');if(e&&e.timeStamp-lt>90){vx=vy=0}it.vx=Math.max(-1400,Math.min(1400,vx));it.vy=Math.max(-1400,Math.min(1400,vy));wake()}
+items.forEach(function(it,idx){var el=it.el,ox=0,oy=0,lx=0,ly=0,lt=0,vx=0,vy=0,sx=0,sy=0,st=0,mv=0;
+el.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;st=e.timeStamp;mv=0;tip.classList.remove('on');it.drag=true;it.rest=false;var r=top.getBoundingClientRect();ox=e.clientX-r.left-it.x;oy=e.clientY-r.top-it.y;lx=e.clientX;ly=e.clientY;lt=e.timeStamp;vx=vy=0;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('is-drag');e.preventDefault()});
+el.addEventListener('pointermove',function(e){if(!it.drag)return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>7)mv=1;var r=top.getBoundingClientRect();it.x=Math.max(0,Math.min(W-S,e.clientX-r.left-ox));it.y=Math.max(0,Math.min(H-S,e.clientY-r.top-oy));var dt=(e.timeStamp-lt)/1000;if(dt>0){vx=.6*vx+.4*(e.clientX-lx)/dt;vy=.6*vy+.4*(e.clientY-ly)/dt}lx=e.clientX;ly=e.clientY;lt=e.timeStamp;place(it)});
+function up(e){if(!it.drag)return;it.drag=false;if(e&&e.type==='pointerup'&&!mv&&e.timeStamp-st<600)say(idx);el.classList.remove('is-drag');if(e&&e.timeStamp-lt>90){vx=vy=0}it.vx=Math.max(-1400,Math.min(1400,vx));it.vy=Math.max(-1400,Math.min(1400,vy));wake()}
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 measure();layout();
 var started=false;
