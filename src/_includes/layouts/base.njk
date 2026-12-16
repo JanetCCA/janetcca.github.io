@@ -1,7 +1,7 @@
 {%- set navItems = site.menu | liveLinks(collections.posts.length, resources.items.length) -%}
 {%- set pageTitle = seo_title or (title ~ " | " ~ site.name if title else site.name) -%}
 {%- set pageDesc = seo_description or site.default_description -%}
-{%- set shareImg = share_image or site.default_share_image -%}
+{%- set shareImg = share_image or (page.url | ogPath) -%}
 {%- set canonical = page.url | absUrl(site.url) -%}
 <!DOCTYPE html>
 <html lang="en">

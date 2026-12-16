@@ -5,6 +5,7 @@
 import { renderEmbed, renderEmbedCode } from "./src/admin/embeds.js";
 import { renderBlock } from "./src/admin/blocks.js";
 import { readFileSync } from "node:fs";
+import { ogPath, buildCards } from "./og.js";
 
 const WPM = 200;
 
@@ -298,6 +299,9 @@ export default function (eleventyConfig) {
       .replace(/<div class="cca-embed-code"><!-- embed:start -->\n?([\s\S]*?)\n?<!-- embed:end --><\/div>/g,
         (_, code) => renderEmbedCode(code));
   });
+
+  eleventyConfig.addFilter("ogPath", ogPath);
+  eleventyConfig.on("eleventy.after", async (data) => { try { await buildCards(data); } catch (e) { console.warn("[og] failed:", e.message); } });
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
