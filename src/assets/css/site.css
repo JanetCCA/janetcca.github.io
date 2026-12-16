@@ -823,5 +823,6 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 
 .nav { overflow-x: hidden; }
 .site-foot .wrap > div ul { font-size: .84rem; }
-.site-foot .wrap > div:nth-child(3) a { overflow-wrap: normal; word-break: normal; }
-@media (max-width: 420px) { .site-foot .wrap > div:nth-child(3) ul { font-size: .78rem; } }
+@media (max-width: 820px) { .site-foot .wrap { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); } }
+.site-foot a[href^="mailto:"] { word-break: break-all; }
+@media (max-width: 420px) { .site-foot .wrap > div ul { font-size: .78rem; } .site-foot .wrap > div:nth-child(2) ul a { letter-spacing: .04em; } }
