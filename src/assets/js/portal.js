@@ -150,11 +150,35 @@
       var s = r.data && r.data.session;
       if (!s) { signInView(page === "studio" ? "Your private CCA studio. Only Janet's addresses can open it." : "See your programmes, certificates and, if we work together, your full project record."); return; }
       var email = (s.user.email || "").toLowerCase();
-      if (page === "studio") studio(email); else account(email);
+      if (page === "studio") studio(email); else if (page === "dashboard") dash(email); else account(email);
     });
   }
   sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && !root.dataset.ready) { root.dataset.ready = "1"; start(); } });
   start();
+
+  // ── student dashboard (/dashboard/) ──
+  function dash(email) {
+    root.dataset.ready = "1";
+    root.innerHTML = "<p>Loading your dashboard…</p>";
+    Promise.all([
+      sb.from("enrolments").select("id,status,total_fee,amount_paid,programmes(title)").eq("email", email).order("created_at", { ascending: false }),
+      sb.from("certificates").select("code,issued_on,programmes(title)").eq("email", email).order("issued_on", { ascending: false })
+    ]).then(function (res) {
+      var en = res[0].data || [], ce = res[1].data || [];
+      var h = '<div class="pt-bar"><span>Signed in as <b>' + esc(email) + '</b></span><button type="button" class="pt-link" data-out>Sign out</button></div>';
+      h += '<div style="display:flex;gap:12px;flex-wrap:wrap"><section class="pt-card" style="flex:1;min-width:140px"><b>' + en.length + '</b><p class="pt-note">Courses</p></section><section class="pt-card" style="flex:1;min-width:140px"><b>' + ce.length + '</b><p class="pt-note">Certificates</p></section></div>';
+      h += '<section class="pt-card"><p class="pt-kick">Home updates</p><h2>Latest from CCA</h2><p>Updates for you will appear here.</p></section>';
+      h += en.length ? en.map(function (e) {
+        var p = e.programmes || {}, paid = e.amount_paid || 0, tot = e.total_fee || 0, pct = tot ? Math.min(100, Math.round(paid / tot * 100)) : (e.status === "paid" ? 100 : 0);
+        return '<section class="pt-card"><p class="pt-kick">' + esc(STATUS[e.status] || e.status) + '</p><h2>' + esc(p.title || "Programme") + '</h2>' +
+          (tot ? '<div class="pt-meter" aria-label="Paid ' + pct + '%"><span style="width:' + pct + '%"></span></div><p class="pt-note">' + kes(paid) + " of " + kes(tot) + " paid</p>" : "") + "</section>";
+      }).join("") : '<section class="pt-card"><h2>My courses</h2><p>Courses you join with this email will appear here.</p><a class="btn" href="/learn/">See what you can join</a></section>';
+      h += ce.length ? '<section class="pt-card"><h2>My certificates</h2><ul class="pt-list">' + ce.map(function (c) {
+        return "<li><b>" + esc(c.programmes ? c.programmes.title : "Certificate") + "</b> · " + day(c.issued_on) + ' · <a href="/certificate/?code=' + encodeURIComponent(c.code) + '">View and download</a></li>';
+      }).join("") + "</ul></section>" : '<section class="pt-card"><h2>My certificates</h2><p>Your certificates appear here once you complete a programme.</p></section>';
+      root.innerHTML = h;
+    });
+  }
 
   // ── student / client account ──
   function account(email) {
