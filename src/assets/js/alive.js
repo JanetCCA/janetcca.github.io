@@ -91,9 +91,9 @@ items.forEach(function(it,i){it.slot=i;it.landed=true});
 measure();layout();
 var started=false;
 var tiltFlat=true,gotEv=false,gyf=1,vflat=true,mar=false,lvT=0;
-function onTilt(e){var g=e.gamma,b=e.beta;if(g==null||b==null)return;gotEv=true;var a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;var t=a===90?-b:(a===270||a===-90)?b:a===180?-g:g;if(Math.abs(t)<4)t=0;else t-=(t>0?4:-4);var target=Math.max(-1,Math.min(1,Math.sin(t*Math.PI/180)*2.4));tilt+=(target-tilt)*.3;if(Math.abs(tilt)<.02)tilt=0;gx=tilt*G*.9;
-var tg=a===0?Math.max(-1,Math.min(1,(b-20)/30)):1;gyf+=(tg-gyf)*.2;if(Math.abs(gyf-tg)<.01)gyf=tg;
-var lv=Math.abs(tilt)<.06&&gyf>.9;
+function onTilt(e){var g=e.gamma,b=e.beta;if(g==null||b==null)return;gotEv=true;var a=((screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0));a=((a%360)+360)%360;var rb=b*Math.PI/180,rg=g*Math.PI/180,gxd=Math.sin(rg)*Math.cos(rb),gyd=-Math.sin(rb),sx,sy;if(a===90){sx=-gyd;sy=-gxd}else if(a===180){sx=-gxd;sy=gyd}else if(a===270){sx=gyd;sy=gxd}else{sx=gxd;sy=-gyd}var t=Math.abs(sx)<.07?0:sx-(sx>0?.07:-.07);var target=Math.max(-1,Math.min(1,t*2.6));tilt+=(target-tilt)*.3;if(Math.abs(tilt)<.02)tilt=0;gx=tilt*G*.9;
+var tg=Math.max(-1,Math.min(1,sy/.6));gyf+=(tg-gyf)*.2;if(Math.abs(gyf-tg)<.01)gyf=tg;
+var lv=Math.abs(tilt)<.06&&sy>.45;
 if(!lv){if(lvT){clearTimeout(lvT);lvT=0}tiltFlat=false;vflat=false;mar=true;
 if(!cling&&(docked||!top.classList.contains('alive--off'))){items.forEach(function(it){if(!it.drag){it.rest=false;it.home=false}});wake()}}
 else if(mar&&!lvT){lvT=setTimeout(function(){lvT=0;mar=false;tiltFlat=true;vflat=true;if(docked&&!cling){items.forEach(function(it){if(!it.drag){it.home=true;it.rest=false}});wake()}},450)}}
