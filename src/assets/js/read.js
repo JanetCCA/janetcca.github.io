@@ -3,7 +3,7 @@
 var words=(a.innerText||'').trim().split(/\s+/).length;if(words<250)return;var mins=Math.max(1,Math.round(words/220));
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var r=document.createElement('div');r.className='rp';r.setAttribute('aria-hidden','true');
-r.innerHTML='<div class="rp__track"></div><div class="rp__bar"></div><div class="rp__tip"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4z" fill="currentColor"/><path d="M11.4 13.6 21.5 3" stroke="var(--paper,#fdf6f0)" stroke-width="1.3" fill="none"/></svg></div><div class="rp__lbl"></div>';
+r.innerHTML='<div class="rp__track"></div><div class="rp__bar"></div><div class="rp__tip"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4z" fill="currentColor"/><path d="M11.4 13.6 21.5 3" stroke="var(--paper,#fdf6f0)" stroke-width="1.3" fill="none"/></svg></div><div class="rp__lbl"></div>';
 h.appendChild(r);var bar=r.querySelector('.rp__bar'),tip=r.querySelector('.rp__tip'),lbl=r.querySelector('.rp__lbl');
 var t=0,lastY=scrollY,last='',tilt=0,done=false;
 function msg(p){if(p>=.985)return'You made it! \uD83C\uDF89';if(p>=.45&&p<=.55)return'Halfway there! \u2728';var left=Math.ceil(mins*(1-p));if(p<.12)return"Let's go! "+mins+' min read';if(left<=1)return'Almost there\u2026';return left+' min to go'}
