@@ -161,8 +161,8 @@
     root.dataset.ready = "1";
     root.innerHTML = "<p>Loading your account…</p>";
     Promise.all([
-      sb.from("enrolments").select("id,status,total_fee,amount_paid,created_at,programmes(title,starts_on,ends_on,status)").order("created_at", { ascending: false }),
-      sb.from("certificates").select("code,full_name,issued_on,status,programmes(title)").order("issued_on", { ascending: false }),
+      sb.from("enrolments").select("id,status,total_fee,amount_paid,created_at,programmes(title,starts_on,ends_on,status)").eq("email", email).order("created_at", { ascending: false }),
+      sb.from("certificates").select("code,full_name,issued_on,status,programmes(title)").eq("email", email).order("issued_on", { ascending: false }),
       sb.from("clients").select("id,name,company,status,started_on").order("started_on"),
       sb.from("touchpoints").select("id,client_id,happened_on,kind,title,details,link").order("happened_on"),
       sb.rpc("is_admin")
@@ -186,6 +186,7 @@
           }).join("");
         } else {
           var h = "";
+          h += '<section class="pt-card"><p class="pt-kick">Home updates</p><h2>Latest from CCA</h2><p>Updates for you will appear here.</p></section>';
           h += en.length ? en.map(function (e) {
             var p = e.programmes || {}, paid = e.amount_paid || 0, tot = e.total_fee || 0, pct = tot ? Math.min(100, Math.round(paid / tot * 100)) : (e.status === "paid" ? 100 : 0);
             return '<section class="pt-card"><p class="pt-kick">' + esc(STATUS[e.status] || e.status) + "</p><h2>" + esc(p.title || "Programme") + "</h2>" +
