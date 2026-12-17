@@ -120,9 +120,3 @@ og_type: article
   </div>
 </section>
 {%- endif %}
-
-<div class="rp" aria-hidden="true"><div class="rp__bar"><span class="rp__tip"><span class="rp__lbl">{{ mins }} min left</span></span></div></div>
-<script>(function(){var a=document.querySelector('.article'),r=document.querySelector('.rp'),b=r&&r.firstChild,l=r&&r.querySelector('.rp__lbl'),m={{ mins }},t=0;if(!a||!r)return;
-function u(){t=0;var x=a.getBoundingClientRect(),h=a.offsetHeight-innerHeight*.6,p=Math.max(0,Math.min(1,-x.top/(h>0?h:1)));b.style.transform='scaleX('+p+')';l.parentNode.style.left=(p*100)+'%';
-var left=Math.ceil(m*(1-p));l.textContent=p>.985?'All read \u2713':(left<=1?'Almost there':left+' min left');r.classList.toggle('is-on',p>.02);r.classList.toggle('is-done',p>.985)}
-addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();</script>
