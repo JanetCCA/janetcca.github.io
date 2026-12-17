@@ -933,3 +933,35 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   .bgvid--contact .bgvid-shade { background: linear-gradient(90deg, rgba(27,18,12,.86) 0%, rgba(27,18,12,.62) 42%, rgba(27,18,12,.22) 75%, rgba(27,18,12,.3) 100%); }
 }
 .page-top--film .btn--ghost { color: var(--c-peach) !important; border-color: var(--c-tan) !important; }
+
+/* ── Dark mode: every word readable ── */
+html[data-theme="dark"] .ladder__name { color: var(--c-tan); }
+html[data-theme="dark"] .ladder__stage:nth-of-type(even) { background: color-mix(in srgb, var(--c-tan) 12%, var(--surface)); }
+html[data-theme="dark"] .lrow__soon { color: var(--c-peach); }
+html[data-theme="dark"] .btn.btn--ghost { color: var(--c-peach) !important; border-color: var(--c-tan) !important; background: transparent !important; }
+html[data-theme="dark"] .btn.btn--ghost:hover, html[data-theme="dark"] .btn.btn--ghost:focus-visible { background: var(--c-peach) !important; color: var(--c-espresso) !important; border-color: var(--c-peach) !important; }
+html[data-theme="dark"] .svc-chip { color: var(--c-peach); border-color: var(--c-tan); }
+html[data-theme="dark"] .svc-chip:hover { background: color-mix(in srgb, var(--c-tan) 22%, transparent); }
+html[data-theme="dark"] .svc-chip.is-on { background: var(--c-peach); border-color: var(--c-peach); color: var(--c-espresso); }
+html[data-theme="dark"] .meta__tag, html[data-theme="dark"] .meta a.meta__tag { color: var(--c-peach); border-color: var(--c-tan); background: transparent; }
+html[data-theme="dark"] .meta a.meta__tag:hover { background: var(--c-peach); color: var(--c-espresso); border-color: var(--c-peach); }
+
+/* ── "See how it works" and "Read the case study" as real pill buttons ── */
+.svc__more, .proof-card__go {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  padding: 9px 18px 9px 20px; border-radius: 999px; border: 1.5px solid var(--c-tan);
+  font-weight: 600; font-size: 1rem; line-height: 1.1; text-decoration: none;
+  color: var(--c-brown); background: color-mix(in srgb, var(--c-peach) 30%, transparent);
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.svc__more::after, .proof-card__go::after {
+  content: ""; width: 7px; height: 7px; border-top: 1.8px solid currentColor; border-right: 1.8px solid currentColor;
+  transform: rotate(45deg); transition: transform .25s ease; margin-left: 2px;
+}
+.svc__card:hover .svc__more, .svc__card:focus-within .svc__more { background: var(--c-brown); border-color: var(--c-brown); color: #fff; }
+.svc__card:hover .svc__more::after, .proof-card:hover .proof-card__go::after { transform: translateX(3px) rotate(45deg); }
+.proof-card__go { color: var(--c-peach); background: transparent; border-color: color-mix(in srgb, var(--c-tan) 80%, transparent); }
+.proof-card:hover .proof-card__go, .proof-card:focus-visible .proof-card__go { background: var(--c-peach); border-color: var(--c-peach); color: var(--c-espresso); }
+html[data-theme="dark"] .svc__more { color: var(--c-peach); background: transparent; border-color: var(--c-tan); }
+html[data-theme="dark"] .svc__card:hover .svc__more, html[data-theme="dark"] .svc__card:focus-within .svc__more { background: var(--c-peach); border-color: var(--c-peach); color: var(--c-espresso); }
+@media (prefers-reduced-motion: reduce) { .svc__more, .proof-card__go, .svc__more::after, .proof-card__go::after { transition: none; } }
