@@ -926,3 +926,10 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   body * { visibility: hidden !important; }
   .cert-print { visibility: visible !important; position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; border-radius: 0; box-shadow: none; }
 }
+
+/* Let's talk on laptops: show the steam above the mug and lighten the mug side */
+@media (min-width: 1024px) {
+  .bgvid--contact .bgvid { object-position: 70% 12%; }
+  .bgvid--contact .bgvid-shade { background: linear-gradient(90deg, rgba(27,18,12,.86) 0%, rgba(27,18,12,.62) 42%, rgba(27,18,12,.22) 75%, rgba(27,18,12,.3) 100%); }
+}
+.page-top--film .btn--ghost { color: var(--c-peach) !important; border-color: var(--c-tan) !important; }

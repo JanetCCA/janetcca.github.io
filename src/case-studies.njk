@@ -6,7 +6,7 @@ eleventyComputed:
   seo_description: "{{ results.seo_description | safe }}"
 cms_entry: "#/collections/pages/entries/results"
 ---
-<section class="page-top">
+<section class="page-top page-top--film" data-bgvid="results">
   <div class="wrap">
     <h1>{{ results.heading }}</h1>
     <p class="lead">{{ results.intro }}</p>
@@ -96,7 +96,7 @@ cms_entry: "#/collections/pages/entries/results"
   </div>
 </div>
 {%- endif %}
-<section class="band-dark section" data-bgvid="results" aria-labelledby="rs-cta">
+<section class="band-dark section" aria-labelledby="rs-cta">
   <div class="wrap">
     <h2 id="rs-cta" class="sec">{{ results.cta_heading }}</h2>
     <p style="max-width:52ch">{{ results.cta_text }}</p>
