@@ -16,7 +16,7 @@
   function skillsBlock(c) {
     var list = c.skills || [];
     if (!list.length) return "";
-    return '<section class="pt-card cert-skills"><p class="pt-kick">What this person can do</p><h2>Skills covered</h2><ul>' +
+    return '<section class="pt-card cert-skills"><p class="pt-kick">What ' + esc(c.full_name) + ' can do</p><h2>Skills covered</h2><ul>' +
       list.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
       '</ul><p class="pt-note">These are the skills covered in the ' + esc(c.programme || "programme") + '.</p></section>';
   }
@@ -127,8 +127,14 @@
     root.innerHTML = '<div class="pt-card pt-signin"><h2>Sign in</h2><p>' + intro + '</p>' +
       '<form class="pt-form"><label>Your email address<input type="email" name="email" required autocomplete="email" inputmode="email"></label>' +
       '<button class="btn" type="submit">Email me a sign-in link</button></form>' +
+      '<p class="pt-note">or</p><button class="btn btn--ghost" type="button" data-google>Continue with Google</button>' +
       '<p class="pt-note">No password needed. We email you a link; open it on this device to sign in. New here? The same link creates your account.</p></div>';
     var f = root.querySelector("form");
+    root.querySelector("[data-google]").addEventListener("click", function () {
+      sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }).then(function (r) {
+        if (r.error) say("Google sign-in is not ready yet: " + r.error.message, true);
+      });
+    });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = f.email.value.trim().toLowerCase(), b = f.querySelector("button");
