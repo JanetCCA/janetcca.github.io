@@ -200,7 +200,7 @@
       var tabs = [["overview", "Overview"], ["programmes", "Masterclasses"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"]];
       var cur = sessionStorage.getItem("stTab") || "overview", state = { prog: "", client: null };
       root.innerHTML = bar(email, '<a class="pt-link" href="/account/">My account view</a>') +
-        '<div class="pt-switch pt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div class="pt-view"></div>';
+        '<div class="pt-switch pt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '<a class="pt-link" href="/admin/" style="margin-left:auto;align-self:center">Website admin &rarr;</a></div><div class="pt-view"></div>';
       var V = root.querySelector(".pt-view");
       function mark(t) { cur = t; sessionStorage.setItem("stTab", t); root.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); }); }
       function go(t) { mark(t); ({ overview: overview, programmes: progs, students: students, clients: clients, certs: certs })[t](); }
@@ -247,7 +247,7 @@
               '<button type="button" class="pt-link" data-goprog="' + next.id + '">See its students</button></section>' : "") +
             '<div class="pt-two-col"><section class="pt-card"><h3>Latest registrations</h3>' + (E.length ? '<ul class="pt-feed">' + E.slice(0, 6).map(function (e) { return '<li><b>' + esc(e.full_name || e.email) + '</b><span>' + esc(e.programmes ? e.programmes.title : "") + '</span><span class="pt-pill is-' + e.status + '">' + esc(STATUS[e.status] || e.status) + '</span></li>'; }).join("") + "</ul>" : "<p>None yet.</p>") + '</section>' +
             '<section class="pt-card"><h3>Latest client touchpoints</h3>' + (T.length ? '<ul class="pt-feed">' + T.map(function (t) { return '<li><b>' + esc(cname[t.client_id] || "") + '</b><span>' + esc(t.title) + '</span><span class="pt-note">' + day(t.happened_on) + '</span></li>'; }).join("") + "</ul>" : "<p>None yet. Open Clients to add one.</p>") + '</section></div>' +
-            '<section class="pt-card pt-quick"><h3>Quick actions</h3><div class="pt-row"><button type="button" class="btn" data-q="students">Add a student</button><button type="button" class="btn" data-q="clients">Add a client</button><button type="button" class="btn" data-q="certs">Issue a certificate</button><a class="btn btn--ghost" href="/admin/">Edit website pages</a></div></section>';
+            '<section class="pt-card pt-quick"><h3>Quick actions</h3><div class="pt-row"><button type="button" class="btn" data-q="students">Add a student</button><button type="button" class="btn" data-q="clients">Add a client</button><button type="button" class="btn" data-q="certs">Issue a certificate</button></div></section>';
           var box = V.querySelector("[data-all]"), out = V.querySelector(".pt-results");
           box.oninput = function () {
             var q = box.value.trim().toLowerCase(); if (q.length < 2) { out.innerHTML = ""; return; }
