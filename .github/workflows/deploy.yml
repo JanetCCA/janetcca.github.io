@@ -41,3 +41,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Tell Bing (which also feeds ChatGPT search) and other IndexNow engines about every page.
+  # Runs only after an edit is saved, not on the hourly rebuild.
+  notify-search:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send the sitemap to IndexNow
+        run: |
+          sleep 30
+          urls=$(curl -fsS https://confidentcreatoracademy.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | head -n 1000 | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"confidentcreatoracademy.com\",\"key\":\"29de36f8fac8bb53356bab07a240675c\",\"keyLocation\":\"https://confidentcreatoracademy.com/29de36f8fac8bb53356bab07a240675c.txt\",\"urlList\":$urls}" -o /dev/null -w 'IndexNow answered %{http_code}\n' || echo "IndexNow did not answer; the site is still live."

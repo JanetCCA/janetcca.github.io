@@ -71,6 +71,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/google0135eb0e94aa5767.html": "google0135eb0e94aa5767.html" });
+  eleventyConfig.addPassthroughCopy({ "src/29de36f8fac8bb53356bab07a240675c.txt": "29de36f8fac8bb53356bab07a240675c.txt" }); // IndexNow key: lets us tell Bing about new pages
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
 
   // Blog posts: drafts and future-dated posts are never written to the site.

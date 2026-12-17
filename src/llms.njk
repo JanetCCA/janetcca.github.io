@@ -1,0 +1,26 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> {{ home.seo_description | safe }}
+
+{{ site.name }} (CCA) is based in {{ site.location }}. It is led by its founder, {{ founder.name }} ({{ founder.role | safe }}). {{ founder.bio | safe }}
+
+Contact: {{ site.contact.email }}
+
+## Main pages
+
+- [Home]({{ site.url }}/): who CCA helps and what it offers
+- [Work with us]({{ site.url }}/work/): speaking, moderating, training, consulting and coaching
+- [Speaking & Media Kit]({{ site.url }}/speaking/): topics, formats and booking for events
+- [Learn]({{ site.url }}/learn/): live masterclasses and programmes
+- [Results]({{ site.url }}/case-studies/): case studies with real campaign numbers
+- [Blog]({{ site.url }}/blog/): articles on positioning, content and turning attention into clients
+- [Contact]({{ site.url }}/contact/)
+
+## Articles and case studies
+{%- for post in collections.posts %}
+- [{{ post.data.title | safe }}]({{ post.url | absUrl(site.url) }}): {{ post.data.seo_description | safe }}
+{%- endfor %}

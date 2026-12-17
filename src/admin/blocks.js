@@ -48,7 +48,8 @@ export function renderBlock(type, data = {}) {
     case "faq": {
       const items = list(data.items).filter((i) => i && String(i.q || "").trim());
       if (!items.length) return "";
-      return `<div class="faq">${items.map((i) => `<details><summary>${esc(i.q)}</summary><p>${lines(i.a)}</p></details>`).join("")}</div>`;
+      const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((i) => ({ "@type": "Question", name: String(i.q), acceptedAnswer: { "@type": "Answer", text: String(i.a || "") } })) }).replace(/</g, "\\u003c");
+      return `<div class="faq">${items.map((i) => `<details><summary>${esc(i.q)}</summary><p>${lines(i.a)}</p></details>`).join("")}</div><script type="application/ld+json">${ld}</script>`;
     }
     case "gallery": {
       const items = list(data.items).filter((i) => i && safeUrl(i.image));

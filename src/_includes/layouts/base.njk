@@ -40,6 +40,23 @@
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
 <link rel="stylesheet" href="/assets/css/site.css?v=20261217u">
+{%- if page.url == "/" %}
+{%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": site.url ~ "/#org", "name": site.name, "alternateName": "CCA", "url": site.url ~ "/",
+      "logo": site.url ~ "/assets/img/cca-logo-light.png", "email": site.contact.email, "sameAs": chans,
+      "founder": { "@id": site.url ~ "/#founder" },
+      "address": { "@type": "PostalAddress", "streetAddress": "General Mathenge Drive, Westlands", "addressLocality": "Nairobi", "addressCountry": "KE" },
+      "description": home.seo_description },
+    { "@type": "Person", "@id": site.url ~ "/#founder", "name": founder.name, "jobTitle": founder.role ~ ", Confident Creator Academy",
+      "description": founder.bio, "knowsAbout": founder.expertise, "worksFor": { "@id": site.url ~ "/#org" },
+      "image": site.url ~ founder.photo, "url": site.url ~ "/#founder" },
+    { "@type": "WebSite", "@id": site.url ~ "/#site", "name": site.name, "url": site.url ~ "/", "publisher": { "@id": site.url ~ "/#org" }, "inLanguage": "en-KE" }
+  ]
+} | jsonld | safe }}</script>
+{%- endif %}
 {%- if jsonld %}
 <script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
 {%- endif %}
