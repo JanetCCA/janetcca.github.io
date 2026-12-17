@@ -13,6 +13,13 @@
   function kes(n) { return n == null || n === "" ? "—" : "KES " + Number(n).toLocaleString("en-KE"); }
   function day(d) { if (!d) return "—"; var x = new Date(d); return isNaN(x) ? esc(d) : x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
   function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+  function skillsBlock(c) {
+    var list = c.skills || [];
+    if (!list.length) return "";
+    return '<section class="pt-card cert-skills"><p class="pt-kick">What this person can do</p><h2>Skills covered</h2><ul>' +
+      list.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
+      '</ul><p class="pt-note">These are the skills covered in the ' + esc(c.programme || "programme") + '.</p></section>';
+  }
   function slugify(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60); }
   function say(msg, bad) { var n = root.querySelector(".pt-msg"); if (!n) { n = el('<p class="pt-msg" role="status"></p>'); root.prepend(n); } n.textContent = msg; n.classList.toggle("is-bad", !!bad); n.hidden = !msg; if (msg) setTimeout(function () { if (n.textContent === msg) n.hidden = true; }, 5000); }
   function formData(f) { var o = {}; new FormData(f).forEach(function (v, k) { o[k] = typeof v === "string" ? v.trim() : v; }); return o; }
@@ -73,6 +80,7 @@
           (sample ? '<p class="pt-note">This is a sample, so you can see how the design looks.</p>' :
           '<div class="pt-row cert-actions"><a class="btn" download="CCA-certificate-' + esc(c.code) + '.png" href="' + url + '">Download image</a><button type="button" class="btn btn--ghost" data-print>Save as PDF</button><a class="btn btn--ghost" href="' + li + '" target="_blank" rel="noopener">Add to LinkedIn</a></div>' +
           '<p class="pt-note">Anyone can check this certificate is genuine at <a href="/verify/?code=' + encodeURIComponent(c.code) + '">confidentcreatoracademy.com/verify</a> with code ' + esc(c.code) + '.</p>');
+        box.insertAdjacentHTML("beforeend", skillsBlock(c));
         var pb = box.querySelector("[data-print]"); if (pb) pb.onclick = function () { window.print(); };
       });
     }
@@ -106,6 +114,7 @@
         var c = r.data && r.data[0];
         if (r.error || !c) { out.innerHTML = '<div class="pt-card is-bad"><h2>No certificate found</h2><p>Check the code and try again. Codes look like CCA-2027-0001.</p></div>'; return; }
         out.innerHTML = '<div class="pt-card ' + (c.status === "valid" ? "is-ok" : "is-bad") + '"><p class="pt-kick">' + (c.status === "valid" ? "Valid certificate" : "This certificate has been revoked") + "</p><h2>" + esc(c.full_name) + "</h2><p>" + esc(c.programme || "") + "</p><p>Issued " + day(c.issued_on) + " · Code " + esc(c.code) + "</p>" + (c.status === "valid" ? '<a class="btn" href="/certificate/?code=' + encodeURIComponent(c.code) + '">View certificate</a>' : "") + "</div>";
+        if (c.status === "valid") out.insertAdjacentHTML("beforeend", skillsBlock(c));
       });
     }
     vf.addEventListener("submit", function (e) { e.preventDefault(); check(vf.code.value.trim()); });

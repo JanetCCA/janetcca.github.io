@@ -69,6 +69,7 @@
       {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
       <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
+      <a class="btn btn--ghost nav__verify" href="/verify/">Verify a certificate</a>
       <div class="nav__note">
         <p>{{ site.footer_text }}</p>
         {%- if site.contact.email %}<a class="nav__mail" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}
@@ -94,6 +95,7 @@
         <li><a href="{{ item.url }}">{{ item.label }}</a></li>
         {%- endif %}{% endfor %}
         <li><a href="/hub/">Student hub</a></li>
+        <li><a href="/verify/">Verify a certificate</a></li>
       </ul>
     </div>
     <div>
