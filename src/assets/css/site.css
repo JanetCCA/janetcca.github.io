@@ -1039,3 +1039,5 @@ html[data-theme="dark"] .rp__lbl { background: var(--c-peach); color: #2a1c13; }
   .nav a.nav__verify:hover { background: #fff !important; }
 }
 .menu-open .alive__ask { visibility: hidden !important; }
+.cs-shot img[src*="/img/blog/"] { border: 0; background: none; border-radius: 18px; }
+@media (min-width: 900px) { .cs-shot:has(img[src*="/img/blog/"]) { max-width: 620px; margin-left: auto; margin-right: auto; } }

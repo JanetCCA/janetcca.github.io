@@ -42,6 +42,8 @@ The question is not simply, "What should I post?" It is, "What are people trying
 
 Once you have collected real questions, AI can help you sort them into themes.
 
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/ai-questions.webp&quot;, &quot;alt&quot;: &quot;Five steps: collect real questions, remove private details, ask AI to group them, turn each group into content, review it yourself.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1467, &quot;caption&quot;: &quot;AI sorts. You decide.&quot;}"></div>
+
 Start by removing names, contact details and any information that could identify a customer. Do not paste confidential client information into an AI tool unless you have the appropriate permission and safeguards.
 
 Then group similar questions. You might find themes around suitability, pricing and scope, process, differentiation, timelines or expected outcomes.

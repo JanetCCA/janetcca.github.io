@@ -22,6 +22,8 @@ You may have topics assigned to every day, a collection of trending formats and 
 
 A useful way to plan is to start with the questions a buyer needs answered.
 
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/buyer-questions.webp&quot;, &quot;alt&quot;: &quot;Six buyer questions: what problem am I experiencing, why does it matter, what options do I have, how does your service work, why should I trust you, what should I do next.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1708, &quot;caption&quot;: &quot;The six questions at a glance. Each section below covers one.&quot;}"></div>
+
 ## 1. What problem am I experiencing?
 
 People need to recognise the problem before they can evaluate a solution.

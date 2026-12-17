@@ -26,6 +26,8 @@ For service-based businesses, this is an important part of client acquisition th
 
 <div class="cca-block" data-type="takeaways" data-json="{&quot;title&quot;: &quot;The six checks in this audit&quot;, &quot;items&quot;: [&quot;Offer: can they tell what you sell and who it is for?&quot;, &quot;Scope: what is included, and what is not?&quot;, &quot;Process: what happens after an enquiry?&quot;, &quot;Timelines: when does work begin and what do you need from them?&quot;, &quot;Payment: how do they confirm and pay?&quot;, &quot;Next step: is there one obvious thing to do?&quot;]}"></div>
 
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/buying-process.webp&quot;, &quot;alt&quot;: &quot;Six places a buyer can get stuck: the offer, the scope, what happens after an enquiry, timelines, payment and the next step.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1705, &quot;caption&quot;: &quot;The six points this article walks through, in order.&quot;}"></div>
+
 ## Start with the offer itself
 
 Can a potential client understand what you are selling, who it is for and what problem it is designed to address?
