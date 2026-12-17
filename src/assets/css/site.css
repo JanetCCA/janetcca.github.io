@@ -1002,3 +1002,6 @@ html[data-theme="dark"] .rp__tip { color: var(--c-peach); }
 html[data-theme="dark"] .rp__lbl { background: var(--c-peach); color: #2a1c13; }
 @media (prefers-reduced-motion: reduce) { .rp__tip, .rp__lbl { transition: none; } .rp__lbl.pop, .rp.is-done .rp__tip { animation: none; } }
 @media print { .rp { display: none; } }
+.rp.is-done .rp__lbl { pointer-events: auto; cursor: pointer; }
+.rp.is-done .rp__lbl:active { scale: .94; }
+.rp__boom { position: fixed; z-index: 200; pointer-events: none; line-height: 1; will-change: transform; }
