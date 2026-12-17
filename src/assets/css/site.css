@@ -968,3 +968,16 @@ html[data-theme="dark"] .svc__card:hover .svc__more, html[data-theme="dark"] .sv
 
 .proof-card .proof-card__go { align-self: flex-start; width: auto; opacity: 1; color: var(--c-peach); margin-top: auto; }
 .proof-card:hover .proof-card__go, .proof-card:focus-visible .proof-card__go { color: var(--c-espresso); }
+
+/* Every page: film tops on inner pages and article heads */
+.post-film { padding: clamp(56px, 10vh, 104px) 0 clamp(40px, 7vh, 72px); }
+.post-film .article__head { margin: 0 auto; }
+.post-film + .article { padding-top: 34px; }
+.page-top--film .meta, .page-top--film .meta span, .page-top--film .meta time { color: color-mix(in srgb, var(--c-peach) 82%, transparent); }
+.page-top--film .meta__tag { color: var(--c-peach) !important; border-color: var(--c-tan) !important; background: transparent !important; }
+.page-top--film .article__dek, .page-top--film .prog__sub { color: color-mix(in srgb, var(--c-peach) 88%, transparent); }
+.page-top--film .badge { color: var(--c-espresso); background: var(--c-peach); }
+.page-top--film .btn:not(.btn--ghost) { background: var(--c-peach); color: var(--c-espresso); border-color: var(--c-peach); }
+/* Start here: sun already up and rising through the middle of the banner */
+.bgvid--start .bgvid { object-position: 50% 78%; }
+@media print { .bgvid, .bgvid-shade { display: none !important; } }

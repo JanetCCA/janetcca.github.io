@@ -2,13 +2,17 @@
 layout: layouts/base.njk
 ---
 {%- set showLogo = logo and logo_permission %}
-<article class="article wrap">
+<section class="page-top page-top--film post-film" data-bgvid="speaking">
+  <div class="wrap">
   <header class="article__head">
     <p class="meta"><a href="/speaking/">Speaking &amp; Media Kit</a><span>{{ page.date | dateLong }}</span>{% if role %}<span>{{ role }}</span>{% endif %}</p>
     {%- if showLogo %}<img class="tl__logo" src="{{ logo }}" alt="{{ organisation }} logo" width="64" height="64" style="margin:10px 0 6px">{% endif %}
     <h1>{{ title }}</h1>
     <p class="article__dek">{{ organisation }}{% if chapter %}, {{ chapter }}{% endif %}{% if topic %}. Topic: {{ topic }}{% endif %}</p>
   </header>
+  </div>
+</section>
+<article class="article wrap">
   <div class="prose">
     {%- if summary %}<p>{{ summary }}</p>{% endif %}
 {{ content | safe }}

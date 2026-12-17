@@ -10,7 +10,7 @@ eleventyComputed:
   seo_title: "{{ p.title | safe }} | Confident Creator Academy"
   seo_description: "{{ p.summary | safe }}"
 ---
-<section class="page-top">
+<section class="page-top page-top--film" data-bgvid="masterclass">
   <div class="wrap">
     <p class="meta"><a href="/learn/">Learn</a>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}{% if p.status | statusLabel %}<span class="badge">{{ p.status | statusLabel }}</span>{% endif %}</p>
     <h1>{{ p.title }}</h1>

@@ -10,7 +10,7 @@ eleventyComputed:
   seo_description: "Articles on {{ cat.name | safe }} from {{ site.name | safe }}."
 ---
 {%- set posts = cat.posts %}
-<section class="page-top"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>{{ cat.name }}</h1></div></section>
+<section class="page-top page-top--film" data-bgvid="blog"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>{{ cat.name }}</h1></div></section>
 <div class="wrap" style="padding-bottom:64px">
   <nav class="filters" aria-label="Categories">
     <a class="pill" href="/blog/">All</a>

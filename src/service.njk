@@ -9,7 +9,7 @@ eleventyComputed:
   seo_title: "{{ svc.name | safe }} | Confident Creator Academy"
   seo_description: "{{ svc.seo | safe }}"
 ---
-<section class="page-top">
+<section class="page-top page-top--film" data-bgvid="{{ 'speaking' if svc.slug == 'speaking' else 'svc-' ~ svc.slug }}">
   <div class="wrap">
     <p class="meta"><a class="meta__tag" href="/work/">Work with us</a></p>
     <h1>{{ svc.name }}.</h1>
@@ -45,7 +45,7 @@ eleventyComputed:
 </section>
 
 {%- set items = svc.testimonials %}{% include "partials/testimonials.njk" %}
-<section class="band-dark section--tight" data-bgvid="{{ 'speaking' if svc.slug == 'speaking' else 'svc-' ~ svc.slug }}" aria-labelledby="go">
+<section class="band-dark section--tight" aria-labelledby="go">
   <div class="wrap">
     <h2 id="go" class="sec">Ready to talk about {{ svc.name | lower }}?</h2>
     <p style="max-width:52ch">Book a call now, or send a short brief and we will come back to you.</p>
