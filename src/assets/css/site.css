@@ -992,8 +992,7 @@ html[data-theme="dark"] .svc__card:hover .svc__more, html[data-theme="dark"] .sv
 .rp__track { position: absolute; inset: 0; background: color-mix(in srgb, var(--c-tan) 22%, transparent); }
 .rp__bar { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--c-peach), var(--c-tan) 40%, var(--c-brown)); border-radius: 0 4px 4px 0; }
 .rp__tip { position: absolute; left: -13px; top: -11px; width: 26px; height: 26px; color: var(--c-brown); transition: transform .12s linear; filter: drop-shadow(0 2px 3px rgba(35,24,16,.3)); }
-.rp__lbl { position: absolute; left: 0; top: 14px; white-space: nowrap; font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; line-height: 1; padding: 7px 14px; border-radius: 999px; background: var(--c-brown); color: #FEF2EA; box-shadow: 0 8px 20px -10px rgba(35,24,16,.7); transition: transform .12s linear; }
-.rp__lbl.pop { animation: rp-pop .45s cubic-bezier(.3,1.6,.5,1); }
+.rp__lbl { position: absolute; left: 0; top: 14px; white-space: nowrap; font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; line-height: 1; padding: 7px 14px; border-radius: 999px; background: var(--c-brown); color: #FEF2EA; box-shadow: 0 8px 20px -10px rgba(35,24,16,.7); transition: transform .12s linear, opacity .25s, scale .25s; transform-origin: 50% 0; }
 .rp.is-done .rp__lbl { background: var(--c-tan); color: #2a1c13; }
 .rp.is-done .rp__tip { animation: rp-loop .9s ease-in-out; }
 @keyframes rp-pop { 0% { scale: .7; } 100% { scale: 1; } }
