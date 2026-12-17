@@ -61,17 +61,7 @@ Reporting period: 3 to 16 April 2026 (14 days), across 3 separate lead-generatio
 
 <div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/001-ads.webp&quot;, &quot;alt&quot;: &quot;Meta Ads Manager showing three lead campaigns with 87, 24 and 31 leads and KSh 24,458 spent over 3 to 16 April 2026&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 788, &quot;caption&quot;: &quot;Meta Ads Manager, 3 to 16 April 2026. Client campaign names blurred at their request.&quot;}"></div>
 
-
 Total advertising expenditure during the reporting period was **KSh 24,458**.
-
-| Campaign | Amount spent | Leads | Cost per lead |
-| --- | --- | --- | --- |
-| Masterclass | KSh 15,000 | 87 | KSh 172.41 |
-| Webinar | KSh 3,836 | 24 | KSh 159.83 |
-| Coaching programme | KSh 5,622 | 31 | KSh 181.35 |
-| **Total** | **KSh 24,458** | **142** | KSh 172.24 |
-
-The campaign-level cost-per-lead figures are calculated from the reported spend for each offer divided by its reported leads.
 
 - The masterclass generated the highest lead volume, contributing 87 leads (approximately 61.3% of all leads).
 - The webinar campaign recorded the lowest cost per lead at KSh 159.83.

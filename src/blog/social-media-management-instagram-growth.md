@@ -60,17 +60,6 @@ Reporting period: 1 May to 29 July 2026 (90 days), on Instagram.
 
 <div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/003-dash.webp&quot;, &quot;alt&quot;: &quot;Instagram professional dashboard for 1 May to 29 July 2026 showing 126,400 accounts reached and 3,312 followers&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 708, &quot;caption&quot;: &quot;Instagram professional dashboard, 90 days.&quot;}"></div>
 
-
-| Metric | Result |
-| --- | --- |
-| Accounts reached | 126,400 |
-| Content interactions | 9,760 |
-| Profile visits | 8,420 |
-| Starting followers | 2,400 |
-| Ending followers | 3,312 |
-| Net audience growth | +912 |
-| Audience growth rate | +38.0% |
-
 <div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/003-growth.webp&quot;, &quot;alt&quot;: &quot;Instagram followers screen showing 3,312 followers, up 38 percent, with 912 net growth&quot;, &quot;w&quot;: 852, &quot;h&quot;: 1846, &quot;caption&quot;: &quot;Follower growth over the 90 days.&quot;}"></div>
 
 - **126,400 accounts reached:** The account achieved substantial visibility during the 90-day reporting period.
