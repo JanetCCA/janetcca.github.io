@@ -1,6 +1,7 @@
 (function(){
 'use strict';
 var top=document.querySelector('.page-top');
+if(document.querySelector('.article'))return;
 if(!top||(navigator.connection&&navigator.connection.saveData))return;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var P={
