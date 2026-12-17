@@ -981,3 +981,7 @@ html[data-theme="dark"] .svc__card:hover .svc__more, html[data-theme="dark"] .sv
 /* Start here: sun already up and rising through the middle of the banner */
 .bgvid--start .bgvid { object-position: 50% 78%; }
 @media print { .bgvid, .bgvid-shade { display: none !important; } }
+
+/* Dark footage (AI network, camera lens): lighter shade on the right so the movement reads */
+.bgvid--series-the-ai-marketing-brief .bgvid-shade, .bgvid--series-the-visibility-edit .bgvid-shade { background: linear-gradient(90deg, rgba(27,18,12,.82) 0%, rgba(27,18,12,.5) 45%, rgba(27,18,12,.12) 80%, rgba(27,18,12,.2) 100%); }
+@media (max-width: 700px) { .bgvid--series-the-ai-marketing-brief .bgvid-shade, .bgvid--series-the-visibility-edit .bgvid-shade { background: linear-gradient(180deg, rgba(27,18,12,.72) 0%, rgba(27,18,12,.5) 50%, rgba(27,18,12,.78) 100%); } }
