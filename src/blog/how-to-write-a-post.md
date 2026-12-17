@@ -5,7 +5,7 @@ date: 2026-12-14T09:00:00+03:00
 excerpt: A guide to every block in the editor. This post is a draft, so it never appears on the site. Keep it as a reference or delete it.
 category: Content to clients
 post_tags:
-  - guide
+  - "guide"
 ---
 This is a **draft**, so visitors never see it. Use it to see how each kind of block looks, then delete it or keep it as a reference.
 

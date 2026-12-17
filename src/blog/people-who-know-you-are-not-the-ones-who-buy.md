@@ -6,10 +6,10 @@ date: 2026-12-17T08:00:00+03:00
 excerpt: "You can be skilled, well liked and encouraged by everyone you know, and still have no new clients. Here is why, and what to do differently in 2027."
 category: Content to clients
 post_tags:
-  - content marketing
-  - client acquisition
-  - LinkedIn
-  - Meta ads
+  - "content strategy"
+  - "client acquisition"
+  - "social media"
+  - "paid advertising"
   - "positioning"
 featured: false
 show_toc: true

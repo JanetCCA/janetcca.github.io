@@ -7,9 +7,8 @@ excerpt: "Likes, saves and comments show that something resonated. They do not s
 category: Content to clients
 series: The Visibility Edit
 post_tags:
-  - The Visibility Edit
-  - visibility
-  - client acquisition
+  - "positioning"
+  - "client acquisition"
   - "content strategy"
   - "marketing strategy"
 featured: false

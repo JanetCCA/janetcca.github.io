@@ -7,9 +7,6 @@ excerpt: "A potential client finds you at 10:30 p.m. and you are offline. Can th
 category: Positioning and personal branding
 series: The Visibility Edit
 post_tags:
-  - The Visibility Edit
-  - online presence
-  - visibility
   - "positioning"
   - "client acquisition"
 featured: false

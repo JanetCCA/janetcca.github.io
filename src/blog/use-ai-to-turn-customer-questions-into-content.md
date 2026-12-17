@@ -7,11 +7,8 @@ excerpt: "Your enquiries already show what people need clarified before they buy
 category: AI in digital marketing
 series: The AI Marketing Brief
 post_tags:
-  - The AI Marketing Brief
-  - AI prompts
-  - customer questions
-  - "content strategy"
   - "AI in marketing"
+  - "content strategy"
 featured: false
 show_toc: true
 seo:

@@ -7,9 +7,7 @@ excerpt: A practical buying-process audit for service businesses. Review offer c
 category: Content to clients
 series: Inside the Growth System
 post_tags:
-  - Inside the Growth System
-  - client acquisition
-  - enquiries
+  - "client acquisition"
   - "client experience"
   - "marketing strategy"
 featured: false

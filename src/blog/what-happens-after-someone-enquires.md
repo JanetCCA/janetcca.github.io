@@ -7,9 +7,6 @@ excerpt: "An enquiry is the start of a conversation, not a completed sale. A sim
 category: Content to clients
 series: Inside the Growth System
 post_tags:
-  - Inside the Growth System
-  - enquiries
-  - follow-up
   - "client experience"
   - "client acquisition"
 featured: false

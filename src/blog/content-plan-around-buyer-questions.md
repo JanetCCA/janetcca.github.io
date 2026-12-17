@@ -7,9 +7,6 @@ excerpt: "A full content calendar can still leave key questions unanswered. Six 
 category: AI in digital marketing
 series: The AI Marketing Brief
 post_tags:
-  - The AI Marketing Brief
-  - content planning
-  - AI prompts
   - "content strategy"
   - "AI in marketing"
 featured: false

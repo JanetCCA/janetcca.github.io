@@ -4,11 +4,9 @@ kind: article
 status: published
 date: 2026-12-17T09:00:00+03:00
 post_tags:
-  - "80/20 rule"
-  - "productivity"
-  - "focus"
-  - "marketing strategy"
   - "simplicity"
+  - "productivity"
+  - "marketing strategy"
 ---
 
 One of the easiest ways to become busy without making meaningful progress is to give every task the same amount of attention.
@@ -22,6 +20,8 @@ This is where the 80/20 rule becomes useful.
 The principle is commonly associated with the Italian economist Vilfredo Pareto. It describes an uneven relationship between inputs and outcomes: in many situations, a relatively small number of causes account for a large share of the results.
 
 It is often expressed as 80% of outcomes coming from 20% of inputs.
+
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/pareto-bars.webp?v=2&quot;, &quot;alt&quot;: &quot;Two bars: 20 percent of what you put in shaded dark, and 80 percent of what you get out shaded dark.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1115, &quot;caption&quot;: &quot;An illustration of the idea, not a rule every business must fit.&quot;}"></div>
 
 The numbers are not a rule that every business must fit into. They are a way of noticing something important:
 
@@ -69,6 +69,8 @@ The point is not to cut everything else blindly. It is to understand where the g
 ## How to apply the 80/20 rule to your marketing
 
 You do not need complicated software to begin. You need to pay attention to what is happening in your business.
+
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/pareto-steps.webp?v=2&quot;, &quot;alt&quot;: &quot;Four steps: look at results not just activity, find what creates real progress, give more to what works, question what takes time without return.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1398, &quot;caption&quot;: &quot;The four steps at a glance. Each one is explained below.&quot;}"></div>
 
 ### 1. Look at the results, not just the activity
 

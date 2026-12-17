@@ -109,6 +109,41 @@ cms_entry: "#/collections/pages/entries/home"
 </section>
 {%- endif %}
 
+{%- set fresh = collections.posts.slice(0, 7) %}
+{%- if fresh.length %}
+<section class="fresh section" aria-labelledby="fresh-h">
+  <div class="wrap">
+    <div class="fresh__head">
+      <div>
+        <h2 id="fresh-h">Fresh from the desk</h2>
+        <p>The newest articles and case studies, in the order they were released.</p>
+      </div>
+      <div class="fresh__nav">
+        <button type="button" data-fresh="-1" aria-label="Previous">&#8592;</button>
+        <button type="button" data-fresh="1" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+  </div>
+  <ol class="fresh__rail" data-fresh-rail>
+    {%- for p in fresh %}
+    {%- set img = p | coverImg if loop.first else "" %}
+    {%- set kindLabel = "Case study" if p.data.kind == "case-study" else (p.data.series or "Article") %}
+    <li class="fresh__card fresh__card--{{ loop.index0 % 3 }}{% if img %} fresh__card--feature{% endif %}">
+      <a href="{{ p.url }}">
+        {%- if img %}<span class="fresh__img"><img src="{{ img }}" alt="" loading="lazy" decoding="async"></span>{% endif %}
+        <span class="fresh__meta">{% if p.date | isNew %}<span class="fresh__new">New</span>{% endif %}<span>{{ kindLabel }}</span></span>
+        <span class="fresh__title">{{ p.data.title }}</span>
+        <span class="fresh__ex">{{ p | excerpt }}</span>
+        <span class="fresh__foot"><time datetime="{{ p.date | isoDate }}">{{ p.date | dateLong }}</time><span class="fresh__go" aria-hidden="true">Read</span></span>
+      </a>
+    </li>
+    {%- endfor %}
+    <li class="fresh__card fresh__card--all"><a href="/blog/"><span class="fresh__title">See everything on the blog</span><span class="fresh__go" aria-hidden="true">Open</span></a></li>
+  </ol>
+</section>
+<script>(function(){var r=document.querySelector('[data-fresh-rail]');if(!r)return;var b=document.querySelectorAll('[data-fresh]');function st(){var m=r.scrollWidth-r.clientWidth-4;b[0].disabled=r.scrollLeft<=4;b[1].disabled=r.scrollLeft>=m}b.forEach(function(x){x.addEventListener('click',function(){var c=r.querySelector('.fresh__card');var w=c?c.getBoundingClientRect().width+20:320;r.scrollBy({left:w*+x.getAttribute('data-fresh'),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();</script>
+{%- endif %}
+
 {%- set desks = home.desks | liveLinks(collections.posts.length, resources.items.length, "title") %}
 <section class="section" aria-label="Explore">
   <div class="wrap">

@@ -6,12 +6,8 @@ date: 2026-11-22T09:00:00+03:00
 excerpt: "What Nehemiah's rebuilding of Jerusalem's wall teaches about focus, distraction and finishing what matters."
 series: The Biblical Blueprint
 post_tags:
-  - The Biblical Blueprint
-  - follow-through
-  - Nehemiah
   - "faith and business"
   - "productivity"
-  - "focus"
 featured: false
 show_toc: true
 seo:

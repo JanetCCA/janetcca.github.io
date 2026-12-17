@@ -300,6 +300,12 @@ export default function (eleventyConfig) {
         (_, code) => renderEmbedCode(code));
   });
 
+  // Homepage "Fresh from the desk": first in-article graphic of a post, and whether it is new.
+  eleventyConfig.addFilter("coverImg", (p) => {
+    const m = String((p && p.rawInput) || "").match(/(\/assets\/img\/(?:blog|proof)\/[a-z0-9-]+\.webp)/i);
+    return m ? m[1] : "";
+  });
+  eleventyConfig.addFilter("isNew", (d) => d && (BUILD_TIME - new Date(d)) < 14 * 864e5);
   eleventyConfig.addFilter("ogPath", ogPath);
   eleventyConfig.on("eleventy.after", async (data) => { try { await buildCards(data); } catch (e) { console.warn("[og] failed:", e.message); } });
 

@@ -6,9 +6,6 @@ date: 2026-11-15T09:00:00+03:00
 excerpt: "The parable of the talents and the difference between being busy and being intentional with what you have been entrusted."
 series: The Biblical Blueprint
 post_tags:
-  - The Biblical Blueprint
-  - stewardship
-  - intentionality
   - "faith and business"
   - "productivity"
 featured: false

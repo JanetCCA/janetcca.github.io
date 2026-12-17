@@ -6,9 +6,6 @@ date: 2026-04-16T09:00:00+03:00
 excerpt: "Three Meta ad campaigns, one for each offer, produced 142 leads in 14 days at a blended cost of KSh 172.24 per lead."
 show_toc: true
 post_tags:
-  - "Meta ads"
-  - "lead generation"
-  - "coaching"
   - "paid advertising"
   - "case study"
 case_study:

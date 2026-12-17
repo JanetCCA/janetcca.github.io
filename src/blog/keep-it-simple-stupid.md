@@ -4,12 +4,9 @@ kind: article
 status: published
 date: 2026-12-17T09:00:00+03:00
 post_tags:
-  - "KISS principle"
-  - "clarity"
   - "simplicity"
   - "positioning"
   - "marketing strategy"
-  - "digital marketing"
 ---
 
 There was a time in high school when mathematics started to intimidate me.
@@ -47,6 +44,8 @@ Keeping something simple does not mean making it shallow. It does not mean remov
 It means doing the work of understanding something well enough to explain it clearly.
 
 It means removing unnecessary complications so that the important thing can actually be seen.
+
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/kiss-simple.webp?v=2&quot;, &quot;alt&quot;: &quot;Comparison: simple does not mean making it shallow, removing important details, ignoring the work or pretending hard problems are easy; simple means understanding it well enough to explain it clearly and removing what gets in the way.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1346, &quot;caption&quot;: &quot;Simplicity is not the absence of depth.&quot;}"></div>
 
 That distinction has stayed with me.
 
