@@ -79,7 +79,14 @@ og_type: article
     </div>
   </aside>
   {%- endif %}{% endfor %}
+  <section class="cm" id="comments" data-comments="{{ page.url }}" aria-labelledby="cm-h">
+    <div class="cm__head"><h2 id="cm-h">Join the conversation</h2><span class="cm__count"></span></div>
+    <p class="cm__intro">Questions, thoughts or something you tried? Leave them here. Janet and the CCA team read every comment.</p>
+    <ol class="cm__list"><li class="cm__empty">Loading comments…</li></ol>
+    <div class="cm__form"></div>
+  </section>
 </article>
+<script src="/assets/js/comments.js?v=1" defer></script>
 {%- if series and not isCase %}
 {%- for sdef in collections.seriesList %}{% if sdef.name == series %}
 {%- set mates = sdef.posts | otherPosts(page.url, 3) %}
