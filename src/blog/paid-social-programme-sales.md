@@ -56,13 +56,13 @@ Reporting period: 1 to 14 June 2026 (14 days).
 
 Across the two weeks, the campaigns spent KSh 48,000 on advertising. The account dashboard below shows the overall picture.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/02-overview.webp&quot;, &quot;alt&quot;: &quot;Meta Ads Manager performance overview showing 24 purchases, KSh 288,000 conversion value and a 6.00 return on ad spend&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 788, &quot;caption&quot;: &quot;The overall picture across all three campaigns, 1 to 14 June 2026: spend, purchases and return.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/02-overview.webp?v=2&quot;, &quot;alt&quot;: &quot;Meta Ads Manager performance overview showing 24 purchases, KSh 288,000 conversion value and a 6.00 return on ad spend&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 788, &quot;caption&quot;: &quot;The overall picture across all three campaigns, 1 to 14 June 2026: spend, purchases and return.&quot;}"></div>
 
 In plain terms, for every KSh 1 spent on ads, KSh 6 came back in purchases. That is what a 6.00x ROAS means. ROAS stands for return on ad spend.
 
 Each of the three campaigns was measured separately, so we could see what each one brought in.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/02-ads.webp&quot;, &quot;alt&quot;: &quot;Meta Ads Manager showing campaign-level purchase results&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 697, &quot;caption&quot;: &quot;Campaign results in Meta Ads Manager, 1 to 14 June 2026.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/02-ads.webp?v=2&quot;, &quot;alt&quot;: &quot;Meta Ads Manager showing campaign-level purchase results&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 697, &quot;caption&quot;: &quot;Campaign results in Meta Ads Manager, 1 to 14 June 2026.&quot;}"></div>
 
 All three campaigns returned the same 6.00x. No single campaign carried the result on its own.
 

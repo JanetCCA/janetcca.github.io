@@ -28,7 +28,7 @@ That can feel confusing, even personal. But the reason is simpler than it looks,
 
 The people who already know you are cheering for you. That is a good thing. It is also not the same as demand.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/circle-strangers.webp&quot;, &quot;alt&quot;: &quot;Two circles: an inner circle of people who know you and are supportive, and a much larger outer circle of people who have never heard of you but have the problem you solve.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1590, &quot;caption&quot;: &quot;Your circle is small and supportive. The people who need you are mostly outside it.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/circle-strangers.webp?v=2&quot;, &quot;alt&quot;: &quot;Two circles: an inner circle of people who know you and are supportive, and a much larger outer circle of people who have never heard of you but have the problem you solve.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1649, &quot;caption&quot;: &quot;Your circle is small and supportive. The people who need you are mostly outside it.&quot;}"></div>
 
 They are cheering because they know *you*. Many of them do not have the problem you solve. Some of them have it, but they have never thought of you as the person to solve it, because to them you are simply the friend, the colleague or the familiar face.
 

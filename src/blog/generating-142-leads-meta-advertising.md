@@ -59,7 +59,7 @@ Our approach included:
 
 Reporting period: 3 to 16 April 2026 (14 days), across 3 separate lead-generation campaigns.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/001-ads.webp&quot;, &quot;alt&quot;: &quot;Meta Ads Manager showing three lead campaigns with 87, 24 and 31 leads and KSh 24,458 spent over 3 to 16 April 2026&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 788, &quot;caption&quot;: &quot;Meta Ads Manager, 3 to 16 April 2026. Client campaign names blurred at their request.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/proof/001-ads.webp?v=2&quot;, &quot;alt&quot;: &quot;Meta Ads Manager showing three lead campaigns with 87, 24 and 31 leads and KSh 24,458 spent over 3 to 16 April 2026&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 788, &quot;caption&quot;: &quot;Meta Ads Manager, 3 to 16 April 2026. Client campaign names blurred at their request.&quot;}"></div>
 
 Total advertising expenditure during the reporting period was **KSh 24,458**.
 

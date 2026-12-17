@@ -36,7 +36,7 @@ A person can enjoy your content for months and still be unable to explain what t
 
 That is the gap worth investigating.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/engagement-gap.webp&quot;, &quot;alt&quot;: &quot;Comparison: what engagement tells you (a like, a save, a comment) next to what a buyer still needs (the problem you solve, what changes, what you offer, why to trust you, what to do next).&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1154, &quot;caption&quot;: &quot;Engagement is a useful signal. It does not answer a buyer&#x27;s questions.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/engagement-gap.webp?v=2&quot;, &quot;alt&quot;: &quot;Comparison: what engagement tells you (a like, a save, a comment) next to what a buyer still needs (the problem you solve, what changes, what you offer, why to trust you, what to do next).&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1213, &quot;caption&quot;: &quot;Engagement is a useful signal. It does not answer a buyer&#x27;s questions.&quot;}"></div>
 
 ## Your content needs to make the value understandable
 

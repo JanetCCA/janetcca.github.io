@@ -26,7 +26,7 @@ This is a familiar experience for many service businesses. Marketing activity ma
 
 An enquiry is not a follow-up system. It is the beginning of a conversation that needs a clear next step.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/enquiry-flow.webp&quot;, &quot;alt&quot;: &quot;Five steps after an enquiry: understand the request, explain the offer in context, agree a next step, follow up respectfully, record the outcome.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1467, &quot;caption&quot;: &quot;A simple path for every enquiry. The sections below explain each step.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/enquiry-flow.webp?v=2&quot;, &quot;alt&quot;: &quot;Five steps after an enquiry: understand the request, explain the offer in context, agree a next step, follow up respectfully, record the outcome.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1526, &quot;caption&quot;: &quot;A simple path for every enquiry. The sections below explain each step.&quot;}"></div>
 
 ## First, understand what the person is asking for
 

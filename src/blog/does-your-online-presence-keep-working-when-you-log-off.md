@@ -72,7 +72,7 @@ This does not mean every platform needs the same call to action. It means the jo
 
 Your profile introduces the business. Your content helps people understand the problem and your perspective. Your proof builds confidence. Your service information explains the offer. Your contact route guides action.
 
-<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/after-hours.webp&quot;, &quot;alt&quot;: &quot;Five parts of an online presence: your profile, your content, your proof, your service information and your contact route, with the job each one does.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1525, &quot;caption&quot;: &quot;How the pieces of your online presence work together.&quot;}"></div>
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/after-hours.webp?v=2&quot;, &quot;alt&quot;: &quot;Five parts of an online presence: your profile, your content, your proof, your service information and your contact route, with the job each one does.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1584, &quot;caption&quot;: &quot;How the pieces of your online presence work together.&quot;}"></div>
 
 These elements work best when they reinforce one another.
 
