@@ -10,6 +10,8 @@ post_tags:
   - The Visibility Edit
   - online presence
   - visibility
+  - "positioning"
+  - "client acquisition"
 featured: false
 show_toc: true
 seo:

@@ -10,6 +10,8 @@ post_tags:
   - Inside the Growth System
   - client acquisition
   - enquiries
+  - "client experience"
+  - "marketing strategy"
 featured: false
 show_toc: true
 seo:

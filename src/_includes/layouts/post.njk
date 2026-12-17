@@ -18,6 +18,7 @@ og_type: article
       {%- if isCase %}{% if case_study.service %}<a class="meta__tag" href="/case-studies/?service={{ case_study.service | slug }}">{{ case_study.service }}</a>{% else %}<a href="/case-studies/">Case study</a>{% endif %}{% elif category %}<a class="meta__tag" href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
     </p>
     <h1>{{ title }}</h1>
+    <p class="byline">Written by <a href="#author">{{ author or founder.name }}</a></p>
     {%- if excerpt %}<p class="article__dek">{{ excerpt }}</p>{% endif %}
   </header>
   </div>
@@ -68,7 +69,7 @@ og_type: article
   {%- set who = author or founder.name %}
   {%- for a in authors.list %}{% if a.name == who %}
   {%- set isF = (a.name == founder.name) %}
-  <aside class="author" aria-label="About the author">
+  <aside class="author" id="author" aria-label="About the author">
     {%- if isF and founder.photo %}<img src="{{ founder.photo }}" alt="{{ founder.photo_alt }}" width="96" height="96" loading="lazy">{% endif %}
     <div>
       <p class="author__label">Written by</p>

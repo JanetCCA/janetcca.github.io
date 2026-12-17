@@ -9,6 +9,8 @@ post_tags:
   - "Instagram"
   - "social media management"
   - "personal branding"
+  - "content strategy"
+  - "case study"
 case_study:
   client: "Anonymous, at the client's request"
   industry: "Business consulting, brand strategy and entrepreneurship"

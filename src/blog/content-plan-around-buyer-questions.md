@@ -10,6 +10,8 @@ post_tags:
   - The AI Marketing Brief
   - content planning
   - AI prompts
+  - "content strategy"
+  - "AI in marketing"
 featured: false
 show_toc: true
 seo:

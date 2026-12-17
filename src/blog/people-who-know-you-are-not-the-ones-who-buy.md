@@ -10,6 +10,7 @@ post_tags:
   - client acquisition
   - LinkedIn
   - Meta ads
+  - "positioning"
 featured: false
 show_toc: true
 seo:

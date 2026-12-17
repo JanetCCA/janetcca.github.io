@@ -1041,3 +1041,9 @@ html[data-theme="dark"] .rp__lbl { background: var(--c-peach); color: #2a1c13; }
 .menu-open .alive__ask { visibility: hidden !important; }
 .cs-shot img[src*="/img/blog/"] { border: 0; background: none; border-radius: 18px; }
 @media (min-width: 900px) { .cs-shot:has(img[src*="/img/blog/"]) { max-width: 620px; margin-left: auto; margin-right: auto; } }
+/* Byline under the article title, linking to the author box */
+.byline { margin: 14px 0 0; font-size: 1.1rem; color: color-mix(in srgb, var(--c-peach) 85%, transparent); }
+.byline a { color: #FEF2EA; font-weight: 600; text-decoration: underline; text-decoration-color: var(--c-tan); text-underline-offset: 4px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#author { scroll-margin-top: 110px; }

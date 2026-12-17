@@ -9,6 +9,8 @@ post_tags:
   - "Meta ads"
   - "conversion"
   - "ROAS"
+  - "paid advertising"
+  - "case study"
 case_study:
   client: "Anonymous, at the client's request"
   industry: "Leadership development and corporate training"

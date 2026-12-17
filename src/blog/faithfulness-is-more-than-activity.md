@@ -9,6 +9,8 @@ post_tags:
   - The Biblical Blueprint
   - stewardship
   - intentionality
+  - "faith and business"
+  - "productivity"
 featured: false
 show_toc: true
 seo:

@@ -3,6 +3,12 @@ title: "The 80/20 Rule: Why a Few Things Often Drive Most of Your Results"
 kind: article
 status: published
 date: 2026-12-17T09:00:00+03:00
+post_tags:
+  - "80/20 rule"
+  - "productivity"
+  - "focus"
+  - "marketing strategy"
+  - "simplicity"
 ---
 
 One of the easiest ways to become busy without making meaningful progress is to give every task the same amount of attention.

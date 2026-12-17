@@ -3,6 +3,13 @@ title: "Keep It Simple, Stupid: The Marketing Lesson I Learned Before I Knew It 
 kind: article
 status: published
 date: 2026-12-17T09:00:00+03:00
+post_tags:
+  - "KISS principle"
+  - "clarity"
+  - "simplicity"
+  - "positioning"
+  - "marketing strategy"
+  - "digital marketing"
 ---
 
 There was a time in high school when mathematics started to intimidate me.

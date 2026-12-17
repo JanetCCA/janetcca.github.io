@@ -10,6 +10,8 @@ post_tags:
   - The Visibility Edit
   - visibility
   - client acquisition
+  - "content strategy"
+  - "marketing strategy"
 featured: false
 show_toc: true
 seo:

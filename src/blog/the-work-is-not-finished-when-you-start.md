@@ -9,6 +9,9 @@ post_tags:
   - The Biblical Blueprint
   - follow-through
   - Nehemiah
+  - "faith and business"
+  - "productivity"
+  - "focus"
 featured: false
 show_toc: true
 seo:
