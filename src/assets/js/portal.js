@@ -21,6 +21,81 @@
   var STATUS = { pending: "Awaiting payment", partial: "Part paid", paid: "Paid", refunded: "Refunded", rejected: "Not confirmed" };
   var KINDS = ["enquiry", "call", "meeting", "email", "proposal", "invoice", "payment", "delivery", "report", "result", "note"];
 
+
+  // ── certificate generator (public, by code) ──
+  function loadImg(src) { return new Promise(function (res, rej) { var i = new Image(); i.crossOrigin = "anonymous"; i.onload = function () { res(i); }; i.onerror = rej; i.src = src; }); }
+  function wrap(ctx, text, maxW) { var words = String(text || "").split(/\s+/), lines = [], line = ""; words.forEach(function (w) { var t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }); if (line) lines.push(line); return lines; }
+  function longDate(d) { var x = new Date(d); return isNaN(x) ? String(d || "") : x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
+  function drawCert(c, tplUrl) {
+    var W = 2000, Hh = 1414, cv = document.createElement("canvas"); cv.width = W; cv.height = Hh;
+    var x = cv.getContext("2d"), serif = '"Cormorant Garamond", Georgia, serif';
+    var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("600 120px " + serif), document.fonts.load("italic 500 120px " + serif)]).catch(function () {}) : Promise.resolve();
+    return fontsReady.then(function () {
+      if (tplUrl) return loadImg(tplUrl).then(function (img) { x.drawImage(img, 0, 0, W, Hh); return true; }).catch(function () { return false; });
+      return false;
+    }).then(function (hasTpl) {
+      x.textAlign = "center"; x.textBaseline = "alphabetic";
+      if (!hasTpl) {
+        x.fillStyle = "#FEF2EA"; x.fillRect(0, 0, W, Hh);
+        var g = x.createRadialGradient(W / 2, Hh * .45, 50, W / 2, Hh * .45, W * .7); g.addColorStop(0, "rgba(252,205,172,.55)"); g.addColorStop(1, "rgba(252,205,172,0)"); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
+        x.strokeStyle = "#231810"; x.lineWidth = 14; x.strokeRect(46, 46, W - 92, Hh - 92);
+        x.strokeStyle = "#AE7F62"; x.lineWidth = 3; x.strokeRect(84, 84, W - 168, Hh - 168);
+        return loadImg("/assets/img/cca-logo-light.png").then(function (logo) { var lw = 420, lh = logo.height * lw / logo.width; x.drawImage(logo, (W - lw) / 2, 150, lw, lh); }).catch(function () {}).then(function () {
+          x.fillStyle = "#AE7F62"; x.font = "600 40px " + serif; x.letterSpacing = "10px"; x.fillText("CERTIFICATE OF COMPLETION", W / 2, 400); x.letterSpacing = "0px";
+          x.fillStyle = "#613D28"; x.font = "italic 500 46px " + serif; x.fillText("This certifies that", W / 2, 500);
+          x.fillStyle = "#231810"; var fs = 150; x.font = "600 " + fs + "px " + serif; while (x.measureText(c.full_name).width > W - 400 && fs > 70) { fs -= 6; x.font = "600 " + fs + "px " + serif; } x.fillText(c.full_name, W / 2, 680);
+          x.strokeStyle = "#AE7F62"; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 420, 730); x.lineTo(W / 2 + 420, 730); x.stroke();
+          x.fillStyle = "#613D28"; x.font = "italic 500 46px " + serif; x.fillText("has successfully completed", W / 2, 820);
+          x.fillStyle = "#231810"; x.font = "600 62px " + serif; wrap(x, c.programme || "", W - 500).slice(0, 3).forEach(function (l, i) { x.fillText(l, W / 2, 910 + i * 74); });
+          x.fillStyle = "#613D28"; x.font = "500 40px " + serif; x.fillText("Awarded " + longDate(c.issued_on), W / 2, 1150);
+          x.textAlign = "left"; x.fillStyle = "#231810"; x.font = "italic 600 54px " + serif; x.fillText("Janet Gathuru", 230, 1225);
+          x.strokeStyle = "#231810"; x.lineWidth = 2; x.beginPath(); x.moveTo(230, 1250); x.lineTo(700, 1250); x.stroke();
+          x.fillStyle = "#613D28"; x.font = "500 32px " + serif; x.fillText("Founder & CEO, Confident Creator Academy", 230, 1295);
+          x.textAlign = "right"; x.fillStyle = "#613D28"; x.font = "500 32px " + serif; x.fillText("Certificate no. " + c.code, W - 230, 1250); x.fillText("Check it at confidentcreatoracademy.com/verify", W - 230, 1295);
+          return cv;
+        });
+      }
+      // On a Canva design: name, programme, date and code over the blank areas
+      x.fillStyle = "#231810"; var fs2 = 140; x.font = "600 " + fs2 + "px " + serif; while (x.measureText(c.full_name).width > W - 500 && fs2 > 70) { fs2 -= 6; x.font = "600 " + fs2 + "px " + serif; } x.fillText(c.full_name, W / 2, Hh * .5);
+      x.font = "600 56px " + serif; wrap(x, c.programme || "", W - 600).slice(0, 2).forEach(function (l, i) { x.fillText(l, W / 2, Hh * .62 + i * 66); });
+      x.font = "500 34px " + serif; x.fillStyle = "#613D28"; x.fillText("Awarded " + longDate(c.issued_on) + "  ·  Certificate no. " + c.code, W / 2, Hh * .86);
+      return cv;
+    });
+  }
+  if (page === "certificate") {
+    var qs = new URLSearchParams(location.search), code = qs.get("code"), sample = qs.get("sample");
+    var box = root;
+    function show(c) {
+      drawCert(c, c.template_url).then(function (cv) {
+        var url = cv.toDataURL("image/png"), y = new Date(c.issued_on);
+        var li = "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=" + encodeURIComponent(c.programme || "Certificate") + "&organizationName=" + encodeURIComponent("Confident Creator Academy") + "&issueYear=" + y.getFullYear() + "&issueMonth=" + (y.getMonth() + 1) + "&certUrl=" + encodeURIComponent(location.origin + "/verify/?code=" + c.code) + "&certId=" + encodeURIComponent(c.code);
+        box.innerHTML = '<figure class="cert-fig"><img class="cert-img cert-print" alt="Certificate for ' + esc(c.full_name) + '" src="' + url + '"></figure>' +
+          (sample ? '<p class="pt-note">This is a sample, so you can see how the design looks.</p>' :
+          '<div class="pt-row cert-actions"><a class="btn" download="CCA-certificate-' + esc(c.code) + '.png" href="' + url + '">Download image</a><button type="button" class="btn btn--ghost" data-print>Save as PDF</button><a class="btn btn--ghost" href="' + li + '" target="_blank" rel="noopener">Add to LinkedIn</a></div>' +
+          '<p class="pt-note">Anyone can check this certificate is genuine at <a href="/verify/?code=' + encodeURIComponent(c.code) + '">confidentcreatoracademy.com/verify</a> with code ' + esc(c.code) + '.</p>');
+        var pb = box.querySelector("[data-print]"); if (pb) pb.onclick = function () { window.print(); };
+      });
+    }
+    if (sample) {
+      var pid = qs.get("programme");
+      (pid ? sb.from("programmes").select("title,cert_template_url").eq("id", pid).single() : Promise.resolve({ data: null })).then(function (pr) {
+        sb.from("settings").select("value").eq("key", "default_cert_template").maybeSingle().then(function (st) {
+          var p = pr.data || {};
+          show({ code: "CCA-SAMPLE", full_name: "Wanjiru Kamau", programme: p.title || "From Expertise to Clients Masterclass", issued_on: new Date().toISOString().slice(0, 10), status: "valid", template_url: p.cert_template_url || (st.data && st.data.value) || null });
+        });
+      });
+      return;
+    }
+    if (!code) { box.innerHTML = '<div class="pt-card"><h2>Find your certificate</h2><p>Sign in to <a href="/account/">your account</a> to see and download your certificates.</p></div>'; return; }
+    sb.rpc("verify_certificate", { p_code: code }).then(function (r) {
+      var c = r.data && r.data[0];
+      if (r.error || !c) { box.innerHTML = '<div class="pt-card is-bad"><h2>Certificate not found</h2><p>Check the code, or sign in to <a href="/account/">your account</a>.</p></div>'; return; }
+      if (c.status !== "valid") { box.innerHTML = '<div class="pt-card is-bad"><h2>This certificate is no longer valid</h2><p>Contact us if you think this is a mistake.</p></div>'; return; }
+      show(c);
+    });
+    return;
+  }
+
   // ── certificate check (public) ──
   if (page === "verify") {
     var vf = root.querySelector("form"), out = root.querySelector(".pt-out");
@@ -30,7 +105,7 @@
       sb.rpc("verify_certificate", { p_code: code }).then(function (r) {
         var c = r.data && r.data[0];
         if (r.error || !c) { out.innerHTML = '<div class="pt-card is-bad"><h2>No certificate found</h2><p>Check the code and try again. Codes look like CCA-2027-0001.</p></div>'; return; }
-        out.innerHTML = '<div class="pt-card ' + (c.status === "valid" ? "is-ok" : "is-bad") + '"><p class="pt-kick">' + (c.status === "valid" ? "Valid certificate" : "This certificate has been revoked") + "</p><h2>" + esc(c.full_name) + "</h2><p>" + esc(c.programme || "") + "</p><p>Issued " + day(c.issued_on) + " · Code " + esc(c.code) + "</p></div>";
+        out.innerHTML = '<div class="pt-card ' + (c.status === "valid" ? "is-ok" : "is-bad") + '"><p class="pt-kick">' + (c.status === "valid" ? "Valid certificate" : "This certificate has been revoked") + "</p><h2>" + esc(c.full_name) + "</h2><p>" + esc(c.programme || "") + "</p><p>Issued " + day(c.issued_on) + " · Code " + esc(c.code) + "</p>" + (c.status === "valid" ? '<a class="btn" href="/certificate/?code=' + encodeURIComponent(c.code) + '">View certificate</a>' : "") + "</div>";
       });
     }
     vf.addEventListener("submit", function (e) { e.preventDefault(); check(vf.code.value.trim()); });
@@ -108,7 +183,7 @@
               (p.starts_on ? "<p>" + day(p.starts_on) + (p.ends_on ? " to " + day(p.ends_on) : "") + "</p>" : "") +
               (tot ? '<div class="pt-meter" aria-label="Paid ' + pct + '%"><span style="width:' + pct + '%"></span></div><p class="pt-note">' + kes(paid) + " of " + kes(tot) + " paid</p>" : "") + "</section>";
           }).join("") : '<section class="pt-card"><h2>No programmes yet</h2><p>When you join a CCA masterclass or programme with this email address, it appears here.</p><a class="btn" href="/learn/">See what you can join</a></section>';
-          if (ce.length) h += '<section class="pt-card"><h2>Your certificates</h2><ul class="pt-list">' + ce.map(function (c) { return "<li><b>" + esc(c.programmes ? c.programmes.title : "Certificate") + "</b> · " + day(c.issued_on) + ' · <a href="/verify/?code=' + encodeURIComponent(c.code) + '">' + esc(c.code) + "</a></li>"; }).join("") + "</ul></section>";
+          if (ce.length) h += '<section class="pt-card"><h2>Your certificates</h2><ul class="pt-list">' + ce.map(function (c) { return "<li><b>" + esc(c.programmes ? c.programmes.title : "Certificate") + "</b> · " + day(c.issued_on) + " · " + esc(c.code) + ' · <a href="/certificate/?code=' + encodeURIComponent(c.code) + '">View and download</a></li>'; }).join("") + "</ul></section>";
           v.innerHTML = h;
         }
       }
@@ -131,6 +206,11 @@
       function go(t) { mark(t); ({ overview: overview, programmes: progs, students: students, clients: clients, certs: certs })[t](); }
       root.querySelector(".pt-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { if (b.dataset.tab !== "clients") state.client = null; go(b.dataset.tab); } });
       function done(r, ok) { if (r.error) { say(r.error.message, true); return false; } if (ok) say(ok); return true; }
+      function uploadTpl(file, name) {
+        var ext = (file.name.split(".").pop() || "png").toLowerCase(), path = name + "-" + Date.now() + "." + ext;
+        return sb.storage.from("cert-templates").upload(path, file, { upsert: true, contentType: file.type || "image/png" }).then(function (r) { if (r.error) throw r.error; return sb.storage.from("cert-templates").getPublicUrl(path).data.publicUrl; });
+      }
+      var TPL_HELP = "In Canva, export your certificate as a PNG, A4 landscape, with the space for the name, masterclass and date left empty. The website writes those in for each student.";
 
       // Overview: the at-a-glance dashboard
       function overview() {
@@ -215,13 +295,21 @@
           '<div class="pt-two"><label>Starts<input type="date" name="starts_on" value="' + esc(p.starts_on) + '"></label><label>Ends<input type="date" name="ends_on" value="' + esc(p.ends_on) + '"></label></div>' +
           '<div class="pt-two"><label>Price (KES)<input type="number" min="0" name="price_kes" value="' + esc(p.price_kes) + '"></label><label>Status<select name="status">' + ["upcoming", "live", "completed", "recordings"].map(function (k) { return "<option" + (p.status === k ? " selected" : "") + ">" + k + "</option>"; }).join("") + "</select></label></div>" +
           '<label>Notes<textarea name="notes" rows="3">' + esc(p.notes) + "</textarea></label>" +
+          '<label>Certificate design for this masterclass (optional)<input type="file" name="tpl" accept="image/png,image/jpeg"></label><p class="pt-note">' + TPL_HELP + ' Leave it empty to use your main certificate design.</p>' +
+          (p.cert_template_url ? '<p class="pt-note"><img class="pt-tpl" alt="" src="' + esc(p.cert_template_url) + '"><br><label class="pt-check"><input type="checkbox" name="tpl_remove"> Remove this design</label></p>' : "") +
+          (p.id ? '<p><a class="pt-link" target="_blank" href="/certificate/?sample=1&programme=' + p.id + '">Preview a sample certificate</a></p>' : "") +
           '<div class="pt-row"><button class="btn" type="submit">Save</button><button type="button" class="pt-link" data-back>Cancel</button></div></form></div>';
         V.querySelector("[data-back]").onclick = progs;
         V.querySelector("form").onsubmit = function (e) {
           e.preventDefault(); var d = formData(e.target);
           var row = { title: d.title, kind: d.kind, starts_on: nz(d.starts_on), ends_on: nz(d.ends_on), price_kes: num(d.price_kes), status: d.status, notes: nz(d.notes) };
-          var q = p.id ? sb.from("programmes").update(row).eq("id", p.id) : sb.from("programmes").insert(Object.assign({ slug: slugify(d.title) + "-" + Date.now().toString(36) }, row));
-          q.then(function (r) { if (done(r, "Saved.")) progs(); });
+          var f = e.target.tpl.files && e.target.tpl.files[0], btn = e.target.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "Saving…";
+          var pre = f ? uploadTpl(f, slugify(d.title) || "programme").then(function (u) { row.cert_template_url = u; }) : Promise.resolve();
+          if (!f && e.target.tpl_remove && e.target.tpl_remove.checked) row.cert_template_url = null;
+          pre.then(function () {
+            var q = p.id ? sb.from("programmes").update(row).eq("id", p.id) : sb.from("programmes").insert(Object.assign({ slug: slugify(d.title) + "-" + Date.now().toString(36) }, row));
+            return q.then(function (r) { if (done(r, "Saved.")) progs(); });
+          }).catch(function (err) { say("Upload failed: " + (err.message || err), true); }).then(function () { btn.disabled = false; btn.textContent = "Save"; });
         };
       }
 
@@ -322,11 +410,16 @@
       // Certificates
       function certs() {
         V.innerHTML = "<p>Loading…</p>";
-        Promise.all([sb.from("certificates").select("*,programmes(title)").order("created_at", { ascending: false }), sb.from("enrolments").select("email,full_name,programme_id,programmes(title)").eq("status", "paid")]).then(function (res) {
-          var C = res[0].data || [], E = res[1].data || [];
-          V.innerHTML = '<div class="pt-card"><h2>Issue a certificate</h2><form class="pt-form"><label>Paid student<select name="pick" required><option value="">Choose a student</option>' + E.map(function (e, i) { return '<option value="' + i + '">' + esc((e.full_name || e.email) + " · " + (e.programmes ? e.programmes.title : "")) + "</option>"; }).join("") + '</select></label><label>Name as it should appear<input name="full_name" required></label><label>Issue date<input type="date" name="issued_on" value="' + new Date().toISOString().slice(0, 10) + '"></label><button class="btn" type="submit">Issue certificate</button></form></div>' +
-            '<div class="pt-card"><h2>Issued</h2>' + (C.length ? '<table class="pt-table"><thead><tr><th>Code</th><th>Name</th><th>Masterclass</th><th>Status</th><th></th></tr></thead><tbody>' + C.map(function (c) { return '<tr><td><a href="/verify/?code=' + encodeURIComponent(c.code) + '">' + esc(c.code) + "</a></td><td>" + esc(c.full_name) + "</td><td>" + esc(c.programmes ? c.programmes.title : "") + '</td><td><span class="pt-pill is-' + (c.status === "valid" ? "paid" : "rejected") + '">' + esc(c.status) + '</span></td><td><button type="button" class="pt-link" data-flip="' + c.id + '" data-to="' + (c.status === "valid" ? "revoked" : "valid") + '">' + (c.status === "valid" ? "Revoke" : "Restore") + "</button></td></tr>"; }).join("") + "</tbody></table>" : "<p>None yet.</p>") + "</div>";
-          var f = V.querySelector("form");
+        Promise.all([sb.from("certificates").select("*,programmes(title)").order("created_at", { ascending: false }), sb.from("enrolments").select("email,full_name,programme_id,programmes(title)").eq("status", "paid"), sb.from("settings").select("value").eq("key", "default_cert_template").maybeSingle()]).then(function (res) {
+          var C = res[0].data || [], E = res[1].data || [], DEF = res[2].data && res[2].data.value;
+          V.innerHTML = '<div class="pt-card"><h2>Your certificate design</h2><p>' + (DEF ? "Your Canva design is used for every masterclass, unless a masterclass has its own." : "Right now certificates use the built-in CCA design. Upload your Canva design to use it instead.") + '</p>' + (DEF ? '<img class="pt-tpl" alt="" src="' + esc(DEF) + '">' : "") +
+            '<form class="pt-form" data-def><label>Upload a design<input type="file" name="tpl" accept="image/png,image/jpeg" required></label><p class="pt-note">' + TPL_HELP + '</p><div class="pt-row"><button class="btn" type="submit">Use this design</button>' + (DEF ? '<button type="button" class="pt-link" data-def-off>Go back to the built-in design</button>' : "") + '<a class="pt-link" target="_blank" href="/certificate/?sample=1">Preview a sample</a></div></form></div>' + '<div class="pt-card"><h2>Issue a certificate</h2><form class="pt-form"><label>Paid student<select name="pick" required><option value="">Choose a student</option>' + E.map(function (e, i) { return '<option value="' + i + '">' + esc((e.full_name || e.email) + " · " + (e.programmes ? e.programmes.title : "")) + "</option>"; }).join("") + '</select></label><label>Name as it should appear<input name="full_name" required></label><label>Issue date<input type="date" name="issued_on" value="' + new Date().toISOString().slice(0, 10) + '"></label><button class="btn" type="submit">Issue certificate</button></form></div>' +
+            '<div class="pt-card"><h2>Issued</h2>' + (C.length ? '<table class="pt-table"><thead><tr><th>Code</th><th>Name</th><th>Masterclass</th><th>Status</th><th></th></tr></thead><tbody>' + C.map(function (c) { return '<tr><td><a href="/certificate/?code=' + encodeURIComponent(c.code) + '" target="_blank">' + esc(c.code) + "</a></td><td>" + esc(c.full_name) + "</td><td>" + esc(c.programmes ? c.programmes.title : "") + '</td><td><span class="pt-pill is-' + (c.status === "valid" ? "paid" : "rejected") + '">' + esc(c.status) + '</span></td><td><button type="button" class="pt-link" data-flip="' + c.id + '" data-to="' + (c.status === "valid" ? "revoked" : "valid") + '">' + (c.status === "valid" ? "Revoke" : "Restore") + "</button></td></tr>"; }).join("") + "</tbody></table>" : "<p>None yet.</p>") + "</div>";
+          var df = V.querySelector("[data-def]");
+          df.onsubmit = function (ev) { ev.preventDefault(); var file = df.tpl.files[0]; if (!file) return; var b = df.querySelector('[type="submit"]'); b.disabled = true; b.textContent = "Uploading…";
+            uploadTpl(file, "default").then(function (u) { return sb.from("settings").upsert({ key: "default_cert_template", value: u }); }).then(function (r) { if (done(r, "Design saved.")) certs(); }).catch(function (err) { say("Upload failed: " + (err.message || err), true); b.disabled = false; b.textContent = "Use this design"; }); };
+          var off = V.querySelector("[data-def-off]"); if (off) off.onclick = function () { sb.from("settings").delete().eq("key", "default_cert_template").then(function (r) { if (done(r, "Back to the built-in design.")) certs(); }); };
+          var f = V.querySelector("form:not([data-def])");
           f.pick.onchange = function () { var e = E[f.pick.value]; if (e) f.full_name.value = e.full_name || ""; };
           f.onsubmit = function (ev) {
             ev.preventDefault(); var e = E[f.pick.value]; if (!e) return;
