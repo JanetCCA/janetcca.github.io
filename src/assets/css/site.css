@@ -965,3 +965,6 @@ html[data-theme="dark"] .meta a.meta__tag:hover { background: var(--c-peach); co
 html[data-theme="dark"] .svc__more { color: var(--c-peach); background: transparent; border-color: var(--c-tan); }
 html[data-theme="dark"] .svc__card:hover .svc__more, html[data-theme="dark"] .svc__card:focus-within .svc__more { background: var(--c-peach); border-color: var(--c-peach); color: var(--c-espresso); }
 @media (prefers-reduced-motion: reduce) { .svc__more, .proof-card__go, .svc__more::after, .proof-card__go::after { transition: none; } }
+
+.proof-card .proof-card__go { align-self: flex-start; width: auto; opacity: 1; color: var(--c-peach); margin-top: auto; }
+.proof-card:hover .proof-card__go, .proof-card:focus-visible .proof-card__go { color: var(--c-espresso); }
