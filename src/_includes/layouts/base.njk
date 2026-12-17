@@ -8,6 +8,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDesc }}">
 {%- if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}

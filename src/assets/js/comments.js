@@ -119,7 +119,7 @@
   function fetchLib() {
     if (window.supabase) return boot();
     var s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js";
     s.onload = boot; s.onerror = function () { list.innerHTML = '<li class="cm__empty">Comments could not load. Please refresh the page.</li>'; };
     document.head.appendChild(s);
   }
