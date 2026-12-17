@@ -14,7 +14,7 @@ const safeUrl = (u) => {
 
 const KINDS = { note: "Note", tip: "Tip", warning: "Watch out", success: "Result" };
 
-export const BLOCK_TYPES = ["callout", "pullquote", "button", "takeaways", "stats", "faq", "gallery"];
+export const BLOCK_TYPES = ["callout", "pullquote", "button", "takeaways", "stats", "faq", "gallery", "shot"];
 
 export function renderBlock(type, data = {}) {
   switch (type) {
@@ -56,6 +56,14 @@ export function renderBlock(type, data = {}) {
       return `<ul class="gallery gallery--${Math.min(3, Math.max(2, items.length))}">${items
         .map((i) => `<li><img src="${esc(safeUrl(i.image))}" alt="${esc(i.alt || "")}" loading="lazy">${i.caption ? `<span>${esc(i.caption)}</span>` : ""}</li>`)
         .join("")}</ul>`;
+    }
+    case "shot": {
+      // A screenshot placed inside the story, right where it is discussed, with a plain caption.
+      const src = safeUrl(data.image);
+      if (!src) return "";
+      const size = Number(data.w) && Number(data.h) ? ` width="${Number(data.w)}" height="${Number(data.h)}"` : "";
+      const cap = data.caption ? `<figcaption>${esc(data.caption)}</figcaption>` : "";
+      return `<figure class="cs-shot"><img src="${esc(src)}" alt="${esc(data.alt || "")}" loading="lazy"${size}>${cap}</figure>`;
     }
     default:
       return "";

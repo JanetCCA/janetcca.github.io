@@ -7,10 +7,11 @@ r.innerHTML='<div class="rp__track"></div><div class="rp__bar"></div><div class=
 h.appendChild(r);var bar=r.querySelector('.rp__bar'),tip=r.querySelector('.rp__tip'),lbl=r.querySelector('.rp__lbl');
 
 lbl.addEventListener('click',function(){if(!r.classList.contains('is-done'))return;var b=lbl.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,E=['\uD83C\uDF89','\u2728','\uD83C\uDF8A','\u2B50','\uD83E\uDD73','\uD83D\uDCAB','\uD83E\uDDE1'];
-for(var i=0;i<22;i++){var s=document.createElement('span');s.className='rp__boom';s.textContent=E[i%E.length];s.style.left=cx+'px';s.style.top=cy+'px';s.style.fontSize=(16+Math.random()*16)+'px';document.body.appendChild(s);
-var dx=(Math.random()-.5)*innerWidth*1.1,up=-(60+Math.random()*160),fall=innerHeight-cy+60,rot=(Math.random()-.5)*720,d=2000+Math.random()*1200;
+for(var i=0;i<26;i++){var s=document.createElement('span');s.className='rp__boom';s.textContent=E[i%E.length];s.style.left=cx+'px';s.style.top=cy+'px';s.style.fontSize=(15+Math.random()*12)+'px';document.body.appendChild(s);
+/* Firework: a quick burst outward in a random direction, slowing as it spreads, then a slow fade while it drifts down. */
+var ang=(i/26)*Math.PI*2+(Math.random()-.5)*.35,dist=110+Math.random()*190,bx=Math.cos(ang)*dist,by=Math.sin(ang)*dist,d=1900+Math.random()*900;
 if(rm){s.remove();continue}
-var an=s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:'translate(calc(-50% + '+dx*.5+'px),'+up+'px) scale(1.1) rotate('+rot*.4+'deg)',opacity:1,offset:.25},{transform:'translate(calc(-50% + '+dx+'px),'+fall+'px) scale(1) rotate('+rot+'deg)',opacity:.2}],{duration:d,easing:'cubic-bezier(.2,.6,.4,1)'});
+var an=s.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(calc(-50% + '+bx+'px),calc(-50% + '+by+'px)) scale(1.05)',opacity:1,offset:.3},{transform:'translate(calc(-50% + '+(bx*1.04)+'px),calc(-50% + '+(by+70)+'px)) scale(.9)',opacity:.6,offset:.65},{transform:'translate(calc(-50% + '+(bx*1.06)+'px),calc(-50% + '+(by+130)+'px)) scale(.7)',opacity:0}],{duration:d,easing:'cubic-bezier(.15,.7,.3,1)'});
 an.onfinish=(function(el){return function(){el.remove()}})(s)}});
 var t=0,lastY=scrollY,last='',tilt=0,done=false;
 var W=[[0,.14,"Let's go! "+mins+' min read'],[.44,.56,'Halfway there! \u2728'],[.84,.95,'Almost there\u2026']];

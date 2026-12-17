@@ -35,11 +35,6 @@ og_type: article
     {%- if case_study.client %}<p class="cs-note">{{ case_study.client }}</p>{% endif %}
   </div>
   {%- endif %}
-  {%- if isCase and proof_images and proof_images.length %}
-  <div class="cs-proof">
-    {%- for im in proof_images %}<figure><img src="{{ im.image }}" alt="{{ im.alt }}" loading="lazy"{% if im.w %} width="{{ im.w }}" height="{{ im.h }}"{% endif %}>{% if im.caption %}<figcaption>{{ im.caption }}</figcaption>{% endif %}</figure>{% endfor %}
-  </div>
-  {%- endif %}
   {%- if show_toc != false and doc.toc.length >= 3 and not isCase %}
   <nav class="toc" aria-label="In this article">
     <p class="toc__t">In this article</p>

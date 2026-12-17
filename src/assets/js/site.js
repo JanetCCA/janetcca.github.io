@@ -6,15 +6,21 @@
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
-    nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.classList.contains("is-open")) { document.documentElement.classList.remove("menu-open"); } });
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
+    var setOpen = function (open) {
+      nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.textContent = open ? "Close" : "Menu";
       document.documentElement.classList.toggle("menu-open", open);
-    });
+    };
+    toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    var closeBtn = nav.querySelector("[data-nav-close]");
+    if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); toggle.focus(); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) { toggle.click(); toggle.focus(); }
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 820 && nav.classList.contains("is-open")) setOpen(false);
     });
   }
 

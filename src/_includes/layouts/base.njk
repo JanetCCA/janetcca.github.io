@@ -64,6 +64,10 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <span class="nav__glow" aria-hidden="true"></span>
+      <div class="nav__top">
+        <span>Navigate</span>
+        <button class="nav__close" type="button" data-nav-close>Close menu</button>
+      </div>
       <p class="nav__label" aria-hidden="true">Navigate</p>
       {%- for item in navItems %}
       {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
@@ -126,6 +130,7 @@
 <script src="/assets/js/read.js?v=4" defer></script>
 <script defer src="/assets/js/alive.js?v=15"></script>
 <script defer src="/assets/js/consent.js?v=1"></script>
+<script defer src="/assets/js/gloss.js?v=1"></script>
   <script defer src="/assets/js/reveal.js"></script>
 <script defer src="/assets/js/bgvid.js?v=8"></script>
 </body>
