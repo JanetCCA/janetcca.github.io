@@ -110,7 +110,9 @@
     ],
     "problem": "Most people know their marketing needs work, but not where to start. This session steps back, looks at your situation honestly and points to the one move that matters most.",
     "approach": "We start by understanding your business, not by recommending a service.",
-    "timeline": "60 minutes, online, at a time that suits you. Your notes follow within 1 to 2 business days."
+    "timeline": "60 minutes, online, at a time that suits you. Your notes follow within 1 to 2 business days.",
+    "price": "KES 5,000",
+    "price_note": "For a 60-minute consultation."
   },
   {
     "slug": "digital-marketing-audit",
@@ -144,7 +146,9 @@
     "link": {
       "label": "Want a plan, not just findings? See Digital marketing strategy development",
       "url": "/work/digital-marketing-strategy-development/"
-    }
+    },
+    "price": "KES 8,000 to 15,000",
+    "price_note": "The final price depends on how many platforms we review and how complex your presence is. We confirm the scope on a discovery call before any work starts."
   },
   {
     "slug": "digital-marketing-strategy-development",
@@ -179,7 +183,8 @@
     ],
     "problem": "Many businesses are busy online but have no clear direction, so time and money go into activities that do not bring results. The strategy tells you why you are marketing, who to reach and what to do next.",
     "approach": "Strategy starts with your business, not with channels. We work out who you help and what you offer before we choose where to show up.",
-    "timeline": "Most strategies are completed in 5 to 7 working days after we receive your completed intake form."
+    "timeline": "Most strategies are completed in 5 to 7 working days after we receive your completed intake form.",
+    "price": "KES 28,000"
   },
   {
     "slug": "coaching",
