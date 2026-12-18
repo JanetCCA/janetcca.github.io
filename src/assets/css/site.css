@@ -1139,3 +1139,8 @@ html { scroll-behavior: smooth; }
 .brand-card figcaption .btn { margin-top: 12px; }
 .svc-invest__price { font-family: var(--font-display, inherit); font-size: clamp(1.6rem, 4.5vw, 2.2rem); margin: 4px 0 8px; color: var(--c-brown); }
 [data-theme="dark"] .svc-invest__price { color: var(--c-peach); }
+/* Calm mode: hides the floating icons (the pop-up prompt too); words and images stay */
+.calm .alive, .calm .alive__ask { display: none !important; }
+.calm-toggle { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; opacity: .85; text-decoration: none; }
+.calm-toggle:hover, .calm-toggle:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+@media print { .calm-toggle { display: none; } }

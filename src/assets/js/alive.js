@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+if(document.documentElement.classList.contains('calm'))return;
 var top=document.querySelector('.page-top');
 if(document.querySelector('.article'))return;
 if(!top||(navigator.connection&&navigator.connection.saveData))return;
