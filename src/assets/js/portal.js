@@ -237,13 +237,13 @@
     root.dataset.ready = "1";
     sb.rpc("is_admin").then(function (r) {
       if (r.data !== true) { root.innerHTML = bar(email) + '<div class="pt-card"><h2>This page is private</h2><p>It opens only for Janet. Looking for your own account? <a href="/account/">Go to your account</a>.</p></div>'; return; }
-      var tabs = [["overview", "Overview"], ["programmes", "Masterclasses"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"]];
+      var tabs = [["overview", "Overview"], ["programmes", "Masterclasses"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"], ["cases", "Case studies"]];
       var cur = sessionStorage.getItem("stTab") || "overview", state = { prog: "", client: null };
       root.innerHTML = bar(email, '<a class="pt-link" href="/account/">My account view</a>') +
         '<div class="pt-switch pt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '<a class="pt-link" href="/admin/" style="margin-left:auto;align-self:center">Website admin &rarr;</a></div><div class="pt-view"></div>';
       var V = root.querySelector(".pt-view");
       function mark(t) { cur = t; sessionStorage.setItem("stTab", t); root.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); }); }
-      function go(t) { mark(t); ({ overview: overview, programmes: progs, students: students, clients: clients, certs: certs })[t](); }
+      function go(t) { mark(t); ({ overview: overview, programmes: progs, students: students, clients: clients, certs: certs, cases: cases })[t](); }
       root.querySelector(".pt-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { if (b.dataset.tab !== "clients") state.client = null; go(b.dataset.tab); } });
       function done(r, ok) { if (r.error) { say(r.error.message, true); return false; } if (ok) say(ok); return true; }
       function uploadTpl(file, name) {
@@ -350,6 +350,41 @@
             var q = p.id ? sb.from("programmes").update(row).eq("id", p.id) : sb.from("programmes").insert(Object.assign({ slug: slugify(d.title) + "-" + Date.now().toString(36) }, row));
             return q.then(function (r) { if (done(r, "Saved.")) progs(); });
           }).catch(function (err) { say("Upload failed: " + (err.message || err), true); }).then(function () { btn.disabled = false; btn.textContent = "Save"; });
+        };
+      }
+
+      // Case studies: one page per project, numbers kept up to date
+      function cases() {
+        V.innerHTML = "<p>Loading…</p>";
+        sb.from("case_studies").select("*").order("created_at", { ascending: false }).then(function (r) {
+          var C = r.data || [];
+          function sec(h, t) { return t ? "<h4>" + h + "</h4><p>" + esc(t).replace(/\n/g, "<br>") + "</p>" : "<h4>" + h + '</h4><p class="pt-note">Not written yet.</p>'; }
+          V.innerHTML = '<div class="pt-head"><h2>Case studies</h2></div><p class="pt-note">One page per project. The numbers update each week. Tap "How we got these numbers" to see why each one matters.</p>' +
+            (C.length ? C.map(function (c) {
+              var m = c.metrics || [], lg = (c.log || []).slice().reverse();
+              return '<article class="pt-card"><p class="pt-kick">' + esc(c.status) + "</p><h3>" + esc(c.title) + "</h3>" +
+                (c.metrics_updated_at ? '<p class="pt-note">Numbers updated ' + day(c.metrics_updated_at) + "</p>" : "") +
+                '<dl class="pt-stats">' + m.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + esc(x.value) + "</dd></div>"; }).join("") + "</dl>" +
+                '<details><summary>How we got these numbers</summary><ul>' + m.map(function (x) { return "<li><b>" + esc(x.label) + "</b> (" + esc(x.source) + "): " + esc(x.why) + "</li>"; }).join("") + "</ul></details>" +
+                sec("Goal", c.goal) + sec("What success meant", c.success) + sec("What we did", c.what_we_did) + sec("What I learned", c.learned) + sec("What I would change", c.change_next) +
+                (lg.length ? "<h4>Log</h4><ul>" + lg.map(function (l) { return "<li>" + esc(l.date) + ": " + esc(l.note) + "</li>"; }).join("") + "</ul>" : "") +
+                '<div class="pt-row"><button type="button" class="pt-link" data-cedit="' + c.id + '">Edit the story</button></div></article>';
+            }).join("") : "<p>No case studies yet.</p>");
+          V.onclick = function (e) { var b = e.target.closest("[data-cedit]"); if (b) caseForm(C.filter(function (c) { return c.id === b.dataset.cedit; })[0]); };
+        });
+      }
+      function caseForm(c) {
+        V.onclick = null;
+        function ta(n, l) { return "<label>" + l + '<textarea name="' + n + '" rows="4">' + esc(c[n]) + "</textarea></label>"; }
+        V.innerHTML = '<div class="pt-card"><h2>' + esc(c.title) + '</h2><form class="pt-form"><label>Status<select name="status">' + ["draft", "in-progress", "finished", "published"].map(function (k) { return "<option" + (c.status === k ? " selected" : "") + ">" + k + "</option>"; }).join("") + "</select></label>" +
+          ta("goal", "Goal") + ta("success", "What success meant") + ta("what_we_did", "What we did") + ta("learned", "What I learned") + ta("change_next", "What I would change") +
+          '<label>Add a line to the log (optional)<input name="newlog" placeholder="What happened today"></label>' +
+          '<div class="pt-row"><button class="btn" type="submit">Save</button><button type="button" class="pt-link" data-back>Cancel</button></div></form></div>';
+        V.querySelector("[data-back]").onclick = cases;
+        V.querySelector("form").onsubmit = function (e) {
+          e.preventDefault(); var d = formData(e.target), log = (c.log || []).slice();
+          if (nz(d.newlog)) log.push({ date: new Date().toISOString().slice(0, 10), note: d.newlog });
+          sb.from("case_studies").update({ status: d.status, goal: nz(d.goal), success: nz(d.success), what_we_did: nz(d.what_we_did), learned: nz(d.learned), change_next: nz(d.change_next), log: log, updated_at: new Date().toISOString() }).eq("id", c.id).then(function (r) { if (done(r, "Saved.")) cases(); });
         };
       }
 
