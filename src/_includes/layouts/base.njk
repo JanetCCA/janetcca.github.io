@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261218a">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261218b">
 {%- if page.url == "/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -138,7 +138,7 @@
     <address class="foot-address"><span>{{ parts[0] }}</span>{% if parts.length > 2 %}<span>{{ parts.slice(1, -1).join(", ") }}</span>{% endif %}{% if parts.length > 1 %}<span>{{ parts[parts.length - 1] }}</span>{% endif %}</address>
     {%- endif %}
     <p class="fine">&copy; {{ "" | year }} {{ site.name }}</p>
-    <ul class="foot-legal"><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="#" data-consent-open>Cookie settings</a></li><li><a href="/studio/" rel="nofollow">Studio</a></li></ul>
+    <ul class="foot-legal"><li><a href="/brand/">Logo</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="#" data-consent-open>Cookie settings</a></li><li><a href="/studio/" rel="nofollow">Studio</a></li></ul>
     <p class="foot-credit">Website by Confident Creator Academy</p>
   </div>
 </footer>
