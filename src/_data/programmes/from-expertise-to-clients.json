@@ -7,23 +7,32 @@
   "start_date": "2027-01-12",
   "kicker": "Starts Tuesday 12 January 2027",
   "summary": "For established coaches, consultants and educators who already have paying clients, mostly through referrals, and want a predictable way to attract more, using LinkedIn-first content and Meta ads.",
-  "audience": "Established coaches, consultants and educators who already have paying clients, mostly through referrals and word of mouth.",
-  "objectives": [],
-  "facts": [
-    "Google Meet",
-    "7:00–8:30 PM EAT",
-    "25 seats"
+  "audience": "Established coaches, consultants, educators, trainers and mentors who sell their expertise. You already have paying clients, mostly through referrals and word of mouth, and you want a clearer, more predictable way to turn visibility into qualified enquiries. Not designed for physical-product sellers.",
+  "objectives": [
+    "A clear ideal client and offer direction",
+    "Stronger positioning and value messaging",
+    "Content pillars and a bank of content ideas",
+    "A practical LinkedIn-first content plan",
+    "An AI-supported workflow (Claude and ChatGPT) for producing and organising content",
+    "A planned and set-up Meta ads campaign, and how to read its results"
   ],
-  "pricing": "Early bird KES 7,500: first 10 seats or until 21 December. Standard KES 9,500.",
-  "register_label": "Register",
-  "register_url": "https://expertisetoclients.lovable.app",
+  "facts": [
+    "Live on Google Meet",
+    "6 sessions",
+    "7:00–8:30 PM EAT",
+    "25 seats only",
+    "Workbook and templates"
+  ],
+  "pricing": "Early bird KES 7,500: first 10 seats or until 31 December, whichever comes first. Standard KES 9,500. Prefer to split it? Pay in two instalments (Lipa Mdogo Mdogo): early bird 2 × KES 4,000, standard 2 × KES 5,000, balance due Sunday 10 January 2027, 7:00 PM EAT.",
+  "register_label": "Register now",
+  "register_url": "https://expertise.confidentcreatoracademy.com",
   "image": "",
   "image_alt": "",
   "sessions": [
     {
       "number": 1,
-      "title": "",
-      "description": "",
+      "title": "Know Your Offer. Know Your Buyer.",
+      "description": "Part 1: Organic content. Set your business goals and get clear on your offer and your ideal client.",
       "objectives": [],
       "starts": "2027-01-12T19:00:00+03:00",
       "duration_minutes": 90,
@@ -31,8 +40,8 @@
     },
     {
       "number": 2,
-      "title": "",
-      "description": "",
+      "title": "Make Your Expertise Matter",
+      "description": "Part 1: Organic content. Positioning, value and messaging that help the right people see why you.",
       "objectives": [],
       "starts": "2027-01-13T19:00:00+03:00",
       "duration_minutes": 90,
@@ -40,8 +49,8 @@
     },
     {
       "number": 3,
-      "title": "",
-      "description": "",
+      "title": "Content That Moves People to Act",
+      "description": "Part 1: Organic content. Content pillars; attract, trust and convert content; how your marketing and sales funnel work together; creating LinkedIn-first content.",
       "objectives": [],
       "starts": "2027-01-14T19:00:00+03:00",
       "duration_minutes": 90,
@@ -49,8 +58,8 @@
     },
     {
       "number": 4,
-      "title": "",
-      "description": "",
+      "title": "From Content Ideas to a Consistent System",
+      "description": "Part 1: Organic content. AI-supported planning, a repeatable content workflow, and repurposing into the places your ideal client spends time.",
       "objectives": [],
       "starts": "2027-01-15T19:00:00+03:00",
       "duration_minutes": 90,
@@ -58,8 +67,8 @@
     },
     {
       "number": 5,
-      "title": "",
-      "description": "",
+      "title": "Build Meta Ads With a Clear Strategy",
+      "description": "Part 2: Meta ads. Campaign strategy, objectives, audiences and setup in Meta Ads Manager.",
       "objectives": [],
       "starts": "2027-01-20T19:00:00+03:00",
       "duration_minutes": 90,
@@ -67,12 +76,23 @@
     },
     {
       "number": 6,
-      "title": "",
-      "description": "",
+      "title": "Read the Results. Refine the Campaign.",
+      "description": "Part 2: Meta ads. Launch, measurement, evaluation and optimisation. No ad spend needed: we build and read the campaign using the worked example.",
       "objectives": [],
       "starts": "2027-01-21T19:00:00+03:00",
       "duration_minutes": 90,
       "status": "scheduled"
     }
-  ]
+  ],
+  "outcomes_note": "These are learning and implementation outcomes, not guarantees of leads, clients or revenue.",
+  "includes": [
+    "Six live, interactive sessions on Google Meet",
+    "One worked example business followed through every session, so you see both the template and the finished output",
+    "Workbook and practical templates",
+    "Session recordings sent to you by email",
+    "A private access page with your Meet link, workbook and recordings",
+    "A WhatsApp group for reminders, questions and post-session Q&As",
+    "A short implementation window between Part 1 and Part 2"
+  ],
+  "sessions_note": "Implementation window, 16–19 January: apply your content system at your own pace, with light WhatsApp check-ins."
 }

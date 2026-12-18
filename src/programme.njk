@@ -12,10 +12,11 @@ eleventyComputed:
 ---
 <section class="page-top page-top--film" data-bgvid="masterclass">
   <div class="wrap">
-    <p class="meta"><a href="/learn/">Learn</a>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}{% if p.status | statusLabel %}<span class="badge">{{ p.status | statusLabel }}</span>{% endif %}</p>
+    <p class="meta"><a href="/learn/">Learn</a>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}{% if p.status | statusLabel %}<span class="meta__status">{{ p.status | statusLabel }}</span>{% endif %}</p>
     <h1>{{ p.title }}</h1>
     {%- if p.subtitle %}<p class="prog__sub">{{ p.subtitle }}</p>{% endif %}
     <p class="lead">{{ p.summary }}</p>
+    {%- if p | canRegister %}<div class="btns" style="margin-top:22px"><a class="btn" href="{{ p.register_url }}" rel="noopener">{{ p.register_label or "Register" }}</a></div>{% endif %}
   </div>
 </section>
 <div class="wrap cols" style="padding-bottom:64px">
@@ -28,11 +29,17 @@ eleventyComputed:
     {%- if p.objectives and p.objectives.length %}
     <h2 class="sec" style="margin-top:36px">What you'll learn</h2>
     <ul>{% for o in p.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+    {%- if p.outcomes_note %}<p class="small">{{ p.outcomes_note }}</p>{% endif %}
+    {%- endif %}
+    {%- if p.includes and p.includes.length %}
+    <h2 class="sec" style="margin-top:36px">What's included</h2>
+    <ul>{% for o in p.includes %}<li>{{ o }}</li>{% endfor %}</ul>
     {%- endif %}
     {%- if p.sessions.length %}
     <h2 class="sec" style="margin-top:36px">{{ p.sessions.length }} live session{% if p.sessions.length != 1 %}s{% endif %}</h2>
     {%- set ss = p.sessions %}{% set compact = false %}
     {%- include "partials/sessions.njk" %}
+    {%- if p.sessions_note %}<p class="small">{{ p.sessions_note }}</p>{% endif %}
     {%- endif %}
   </div>
   <aside class="panel">
