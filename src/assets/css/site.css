@@ -1137,3 +1137,5 @@ html { scroll-behavior: smooth; }
 .brand-card--dark img { background-color: #2b1d15; background-image: none; }
 .brand-card figcaption { padding: 16px 18px 20px; font-size: 1rem; }
 .brand-card figcaption .btn { margin-top: 12px; }
+.svc-invest__price { font-family: var(--font-display, inherit); font-size: clamp(1.6rem, 4.5vw, 2.2rem); margin: 4px 0 8px; color: var(--c-brown); }
+[data-theme="dark"] .svc-invest__price { color: var(--c-peach); }

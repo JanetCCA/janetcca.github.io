@@ -2,7 +2,7 @@
   {
     "slug": "speaking",
     "name": "Speaking",
-    "lead": "Talks that educate and guide audiences on digital growth, visibility, content and positioning.",
+    "lead": "Talks that educate and guide audiences on digital growth, visibility, content and positioning, with ideas they can use the same week.",
     "seo": "Book Janet Gathuru and Confident Creator Academy to speak on digital growth, visibility, content and positioning.",
     "includes_h": "Topics we speak on",
     "includes": [
@@ -13,14 +13,24 @@
       "Trust and authenticity in the age of AI"
     ],
     "gets": [
-      "A talk that educates and guides your audience",
-      "Practical ideas on growth, visibility and content"
+      "A talk tailored to your audience and event goals",
+      "Practical ideas on growth, visibility and content",
+      "Audience Q&A where it suits your programme"
     ],
     "link": {
       "label": "See the speaker profile and media kit",
       "url": "/speaking/"
     },
-    "testimonials": []
+    "testimonials": [],
+    "for_who": [
+      "Conference and event organisers",
+      "Companies running internal or public events",
+      "Universities, colleges and training institutions",
+      "Business associations, accelerators, NGOs and professional networks"
+    ],
+    "problem": "Many events inspire people but leave them without direction. Janet's talks pair real experience with practical frameworks, so the audience knows what to do next.",
+    "approach": "We start with who will be in the room and what success looks like for you, then build the talk around that.",
+    "timeline": "Keynotes, talks, panels and guest sessions, online or in person. Travel and venue costs may apply for in-person events."
   },
   {
     "slug": "moderating",
@@ -42,77 +52,134 @@
   {
     "slug": "team-training-and-workshops",
     "name": "Team training and workshops",
-    "lead": "Corporate workshops, webinars and group training that help teams improve communication, visibility and their understanding of digital marketing.",
+    "lead": "Practical, interactive digital marketing training for your team, built around your goals so it gets used on Monday.",
     "seo": "Corporate workshops, webinars and group training in digital marketing from Confident Creator Academy.",
-    "includes_h": "Formats",
+    "includes_h": "What your training includes",
     "includes": [
-      "Corporate workshops",
-      "Webinars",
-      "Group training"
+      "A training plan designed around your team's goals and level",
+      "Live delivery, online or at your venue",
+      "Interactive discussion, exercises and Q&A",
+      "Digital training materials",
+      "Follow-up resources to keep the learning going"
     ],
     "gets": [
-      "Clearer communication",
-      "Better visibility",
-      "A stronger understanding of digital marketing"
+      "A team that shares one understanding of your marketing",
+      "Skills and templates they can use straight away",
+      "Training that fits your industry and your goals"
     ],
-    "testimonials": []
+    "testimonials": [],
+    "for_who": [
+      "Companies upskilling their marketing or communications teams",
+      "Organisations investing in staff development",
+      "NGOs, schools and institutions that need practical training",
+      "Business associations and professional networks"
+    ],
+    "problem": "Many teams get training that sounds good but is hard to apply. We build the session around your team's work, so people leave with skills and a shared way of marketing.",
+    "approach": "Before we design a session, we learn your team's goals, current knowledge and what success looks like.",
+    "timeline": "Scoped after a short discovery call. For in-person training, travel and venue costs may apply."
   },
   {
     "slug": "one-to-one-strategy-consultation",
     "name": "One-to-one strategy consultation",
     "book_label": "Book a consultation",
-    "lead": "A focused call where we work on your strategy together and agree what to do next, in a way that lines up with your goals.",
+    "lead": "A focused 60-minute session to find your biggest marketing opportunity and leave with a clear next step.",
     "seo": "A one-to-one strategy consultation with Janet Gathuru at Confident Creator Academy: a focused call to agree what to do next.",
-    "includes_h": "What it includes",
+    "includes_h": "What you get in the session",
     "includes": [
-      "A focused one-to-one call",
-      "Working on your strategy together"
+      "A 60-minute one-to-one session with a CCA strategist",
+      "A review of your business, goals and current marketing",
+      "Your biggest challenges and opportunities",
+      "Practical recommendations made for your business",
+      "A clear next step, and the right service if you need one",
+      "Follow-up notes sent within 1 to 2 business days"
     ],
     "gets": [
       "Clarity on what to do next",
-      "Next steps that line up with your goals"
+      "A confident decision before you spend more"
     ],
     "link": {
       "label": "Need a longer-term plan? See Digital marketing strategy development",
       "url": "/work/digital-marketing-strategy-development/"
     },
-    "testimonials": []
+    "testimonials": [],
+    "for_who": [
+      "Business owners unsure what their next marketing step should be",
+      "Founders getting ready to launch or grow",
+      "Professionals tired of conflicting marketing advice",
+      "Organisations that want direction before spending on marketing"
+    ],
+    "problem": "Most people know their marketing needs work, but not where to start. This session steps back, looks at your situation honestly and points to the one move that matters most.",
+    "approach": "We start by understanding your business, not by recommending a service.",
+    "timeline": "60 minutes, online, at a time that suits you. Your notes follow within 1 to 2 business days."
   },
   {
     "slug": "digital-marketing-audit",
     "name": "Digital marketing audit",
-    "lead": "A review of your digital presence that finds the gaps and sets clear next steps.",
+    "lead": "A review of your marketing that shows what is working, what is holding you back, and what to fix first.",
     "seo": "A digital marketing audit from Confident Creator Academy that finds the gaps in your digital presence and sets clear next steps.",
-    "includes_h": "What it includes",
+    "includes_h": "What the audit covers",
     "includes": [
-      "A review of your digital presence",
-      "The gaps identified"
+      "A short intake form about your business and goals",
+      "A review of your digital presence and channels within the agreed scope",
+      "Your positioning, messaging and customer journey",
+      "A written audit report: strengths, gaps, risks and opportunities",
+      "Prioritised recommendations made for your business",
+      "A live online walkthrough, with time for your questions"
     ],
     "gets": [
-      "The gaps in your digital presence, found",
-      "Clear next steps"
+      "The real reasons your marketing is under-performing",
+      "A clear, ordered list of what to fix",
+      "A report you can hand to your team or agency"
     ],
-    "testimonials": []
+    "testimonials": [],
+    "for_who": [
+      "Business owners spending on marketing without the results they expected",
+      "Teams that want an independent review of their marketing",
+      "Organisations preparing to grow or to hire an agency",
+      "Anyone whose website, social media and ads feel disconnected"
+    ],
+    "problem": "Many businesses know their marketing is not performing, but not why. The audit finds the root causes in your positioning, messaging, customer journey and channels, so you fix the right things first.",
+    "approach": "We do not just review platforms. We test whether your marketing makes sense for your business and your buyer.",
+    "timeline": "Most audits are done in 5 to 10 business days from your completed intake form, then we walk you through the findings online.",
+    "link": {
+      "label": "Want a plan, not just findings? See Digital marketing strategy development",
+      "url": "/work/digital-marketing-strategy-development/"
+    }
   },
   {
     "slug": "digital-marketing-strategy-development",
     "name": "Digital marketing strategy development",
-    "lead": "A fuller piece of work that builds your digital marketing strategy, including the longer-term plan.",
+    "lead": "A clear marketing roadmap built around your business, your goals and your customers.",
     "seo": "Digital marketing strategy development from Confident Creator Academy, including your longer-term marketing plan.",
-    "includes_h": "What it includes",
+    "includes_h": "What the strategy includes",
     "includes": [
-      "Your digital marketing strategy, developed",
-      "Long-term marketing planning"
+      "An intake form so we understand your business",
+      "Research on your business, audience and competitors",
+      "Clear marketing goals and priorities",
+      "The right channels, messages and content for you",
+      "A practical, step-by-step roadmap",
+      "A live online presentation of the strategy",
+      "Your strategy document and supporting resources, delivered digitally"
     ],
     "gets": [
-      "A strategy to work from over the longer term",
-      "Direction beyond the next step"
+      "Marketing that points in one direction",
+      "A roadmap you can follow yourself or hand to a team",
+      "Confidence about where to spend your time and money"
     ],
     "link": {
       "label": "Just need to decide what to do next? See One-to-one strategy consultation",
       "url": "/work/one-to-one-strategy-consultation/"
     },
-    "testimonials": []
+    "testimonials": [],
+    "for_who": [
+      "Business owners who want to grow with a plan, not guesswork",
+      "Founders launching a business, product or service",
+      "Organisations that want a plan before paying for execution",
+      "Businesses that have had an audit and are ready to act on it"
+    ],
+    "problem": "Many businesses are busy online but have no clear direction, so time and money go into activities that do not bring results. The strategy tells you why you are marketing, who to reach and what to do next.",
+    "approach": "Strategy starts with your business, not with channels. We work out who you help and what you offer before we choose where to show up.",
+    "timeline": "Most strategies are completed in 5 to 7 working days after we receive your completed intake form."
   },
   {
     "slug": "coaching",

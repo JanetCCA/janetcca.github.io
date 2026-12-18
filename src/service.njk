@@ -22,6 +22,21 @@ eleventyComputed:
   </div>
 </section>
 
+{%- if svc.for_who %}
+<section class="wrap section--tight" aria-labelledby="whofor">
+  <div class="cols svc-detail">
+    <div class="panel">
+      <h2 id="whofor">Who it's for</h2>
+      <ul class="pill-list">{% for w in svc.for_who %}<li>{{ w }}</li>{% endfor %}</ul>
+    </div>
+    <div class="panel">
+      <h2>What it solves</h2>
+      <p>{{ svc.problem }}</p>
+      {%- if svc.approach %}<p><b>Our approach.</b> {{ svc.approach }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 <section class="wrap section--tight" aria-label="{{ svc.name }} details">
   <div class="cols svc-detail">
     <div class="panel">
@@ -36,6 +51,14 @@ eleventyComputed:
   </div>
 </section>
 
+{%- if svc.price or svc.timeline %}
+<section class="wrap section--tight" aria-labelledby="invest">
+  <div class="panel svc-invest">
+    {%- if svc.price %}<h2 id="invest">Investment</h2><p class="svc-invest__price">{{ svc.price }}</p>{% if svc.price_note %}<p>{{ svc.price_note }}</p>{% endif %}{% endif %}
+    {%- if svc.timeline %}<h3 style="margin-top:14px">Timeline and delivery</h3><p>{{ svc.timeline }}</p>{% endif %}
+  </div>
+</section>
+{%- endif %}
 <section class="wrap section--tight" aria-labelledby="how">
   <h2 id="how" class="sec">How it works</h2>
   <ol class="steps">
