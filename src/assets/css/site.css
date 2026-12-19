@@ -1144,3 +1144,7 @@ html { scroll-behavior: smooth; }
 .calm-toggle { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; opacity: .85; text-decoration: none; }
 .calm-toggle:hover, .calm-toggle:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 @media print { .calm-toggle { display: none; } }
+
+/* Home hero is always a dark film: keep "Work with us" light in light mode too */
+.hero--video .btn--ghost, html[data-theme="light"] .hero--video .btn.btn--ghost { color: #FEF2EA !important; border-color: rgba(254,242,234,.85) !important; background: transparent !important; }
+.hero--video .btn--ghost:hover, .hero--video .btn--ghost:focus-visible { background: #FEF2EA !important; color: var(--c-brown) !important; border-color: #FEF2EA !important; }
