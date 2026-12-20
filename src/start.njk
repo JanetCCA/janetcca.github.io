@@ -22,7 +22,7 @@ cms_entry: "#/singletons/offers"
       {%- if isLive -%}{%- set href = o.learn_url or (site.contact.booking_link if o.use_booking else o.cta_url) -%}{%- else -%}{%- set href = "/waitlist/?offer=" ~ (o.id | urlencode) -%}{%- endif %}
       <li class="smap__item{% if not isLive %} smap__item--soon{% endif %}">
         <a href="{{ href }}"{% if href and href.startsWith("http") %} rel="noopener"{% endif %}>
-          <span class="smap__t"><b>{{ o.name }}</b>{% if not isLive %}<em>Soon</em>{% endif %}</span>
+          <span class="smap__t"><b>{{ o.name }}</b>{% if not isLive %}<em>Coming soon</em>{% endif %}</span>
           <span class="smap__d">{{ o.text }}</span>
           <span class="smap__go" aria-hidden="true">{% if isLive %}&rarr;{% else %}Waitlist &rarr;{% endif %}</span>
         </a>
