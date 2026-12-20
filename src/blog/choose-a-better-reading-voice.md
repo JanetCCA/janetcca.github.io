@@ -20,7 +20,7 @@ If the voice you hear is too robotic, too fast, or simply not pleasant to listen
 
 > **Start here:** Open Amara's settings using the gear icon, then check the English voices in the Voice list. If you see a voice you prefer, select it. If you do not, follow the instructions for your device below.
 
-## iPhone and iPad
+## How to choose a better reading voice on your iPhone or iPad
 
 1. Open **Settings**.
 2. Tap **Accessibility**.
@@ -33,7 +33,7 @@ Apple's guide: [Change the voices and speaking settings on iPhone](https://suppo
 
 > **If you have an older iOS version:** The menu may be called **Spoken Content** instead of **Read & Speak**. You can also search for “Voices” in Settings.
 
-## Android phones
+## How to choose a better reading voice on your Android phone
 
 The exact menu can vary by phone brand.
 
@@ -48,7 +48,7 @@ Google's guide: [Change text-to-speech settings on Android](https://support.goog
 
 **Samsung Galaxy:** Try **Settings → General management → Text-to-speech**. You can choose between Samsung and Google speech engines and install additional voice data. See [Samsung's instructions](https://www.samsung.com/us/support/answer/ANS10003701/).
 
-## Mac
+## How to choose a better reading voice on your Mac
 
 1. Open the **Apple menu**.
 2. Choose **System Settings → Accessibility → Read & Speak**.
@@ -59,7 +59,7 @@ Google's guide: [Change text-to-speech settings on Android](https://support.goog
 
 Apple's guide: [Change the voice your Mac uses to speak text](https://support.apple.com/guide/mac-help/mchlp2290/mac).
 
-## Windows
+## How to choose a better reading voice on your Windows PC
 
 1. Open **Settings**.
 2. Go to **Time & language → Speech**.

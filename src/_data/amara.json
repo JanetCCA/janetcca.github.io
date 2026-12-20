@@ -1,4 +1,6 @@
 {
-  "all": false,
-  "posts": ["the-80-20-rule"]
+  "all": true,
+  "posts": [
+    "the-80-20-rule"
+  ]
 }
