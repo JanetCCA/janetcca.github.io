@@ -1222,3 +1222,23 @@ html { scroll-behavior: smooth; }
   .smap__card--done-for-you { grid-column: 5 / span 2; grid-row: 2; }
 }
 @media (min-width: 981px) { .smap__card--work-with-us .smap__item:nth-child(2) { border-top: 0; } .smap__item a { padding: 9px 6px; } }
+
+/* ── Start here: quiet motion (CSS only, off for reduced motion and Calm mode) ── */
+.smap__card { position: relative; overflow: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease, border-color .45s ease; animation: smap-in .8s cubic-bezier(.2,.7,.2,1) both; }
+.smap__card--start-free { animation-delay: .05s; } .smap__card--learn-with-us { animation-delay: .15s; } .smap__card--stay-with-us { animation-delay: .25s; }
+.smap__card--work-with-us { animation-delay: .35s; } .smap__card--done-for-you { animation-delay: .45s; }
+.smap__item { animation: smap-in .7s cubic-bezier(.2,.7,.2,1) both; }
+.smap__item:nth-child(1) { animation-delay: .3s; } .smap__item:nth-child(2) { animation-delay: .4s; } .smap__item:nth-child(3) { animation-delay: .5s; }
+.smap__item:nth-child(4) { animation-delay: .6s; } .smap__item:nth-child(n+5) { animation-delay: .7s; }
+.smap__name { border-bottom: 0; position: relative; }
+.smap__name::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--c-tan); transform-origin: left; animation: smap-line 1s cubic-bezier(.65,0,.35,1) .45s both; }
+.smap__card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--c-peach) 55%, transparent) 50%, transparent 65%); transform: translateX(-120%); animation: smap-sheen 1.6s ease 1s 1 both; opacity: .6; }
+[data-theme="dark"] .smap__card::before { opacity: .22; }
+.smap__go { transition: transform .3s ease; }
+.smap__item a:hover .smap__go, .smap__item a:focus-visible .smap__go { transform: translateX(5px); }
+@media (hover: hover) { .smap__card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--c-brown) 55%, transparent); border-color: var(--c-brown); } [data-theme="dark"] .smap__card:hover { border-color: var(--c-peach); box-shadow: 0 18px 40px -22px rgba(252,205,172,.35); } }
+@keyframes smap-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes smap-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes smap-sheen { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .smap__card, .smap__item, .smap__name::after, .smap__card::before { animation: none !important; transition: none !important; } .smap__card::before { display: none; } }
+html.calm .smap__card, html.calm .smap__item, html.calm .smap__name::after { animation: none !important; } html.calm .smap__card::before { display: none; }
