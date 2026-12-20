@@ -1242,3 +1242,23 @@ html { scroll-behavior: smooth; }
 @keyframes smap-sheen { to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .smap__card, .smap__item, .smap__name::after, .smap__card::before { animation: none !important; transition: none !important; } .smap__card::before { display: none; } }
 html.calm .smap__card, html.calm .smap__item, html.calm .smap__name::after { animation: none !important; } html.calm .smap__card::before { display: none; }
+
+/* ── Site-wide polish: the Start here feel on every card (CSS only; off for reduced motion and Calm mode) ── */
+.panel, .svc__card, .series-card, .proof-card, .ltile, .embed-card, .founder__call { position: relative; transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease, border-color .45s ease; }
+.panel::before, .svc__card::before, .series-card::before, .proof-card::before, .ltile::before, .embed-card::before, .founder__call::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .5;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--c-peach) 55%, transparent) 50%, transparent 65%) 130% 0 / 250% 100% no-repeat;
+}
+[data-theme="dark"] .panel::before, [data-theme="dark"] .svc__card::before, [data-theme="dark"] .series-card::before, [data-theme="dark"] .proof-card::before, [data-theme="dark"] .ltile::before, [data-theme="dark"] .embed-card::before, [data-theme="dark"] .founder__call::before { opacity: .2; }
+@media (hover: hover) {
+  .svc__card:hover, .series-card:hover, .proof-card:hover, .ltile:hover, .embed-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--c-brown) 55%, transparent); border-color: var(--c-brown); }
+  [data-theme="dark"] .svc__card:hover, [data-theme="dark"] .series-card:hover, [data-theme="dark"] .proof-card:hover, [data-theme="dark"] .ltile:hover, [data-theme="dark"] .embed-card:hover { border-color: var(--c-peach); box-shadow: 0 18px 40px -22px rgba(252,205,172,.35); }
+}
+@supports (animation-timeline: view()) {
+  .panel, .svc__card, .series-card, .proof-card, .ltile, .embed-card, .founder__call { animation: zh-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .panel::before, .svc__card::before, .series-card::before, .proof-card::before, .ltile::before, .embed-card::before, .founder__call::before { animation: zh-sheen linear backwards; animation-timeline: view(); animation-range: entry 25% cover 55%; }
+}
+@keyframes zh-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes zh-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@media (prefers-reduced-motion: reduce) { .panel, .svc__card, .series-card, .proof-card, .ltile, .embed-card, .founder__call { animation: none !important; transition: none !important; } .panel::before, .svc__card::before, .series-card::before, .proof-card::before, .ltile::before, .embed-card::before, .founder__call::before { display: none; } }
+html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof-card, html.calm .ltile, html.calm .embed-card, html.calm .founder__call { animation: none !important; } html.calm .panel::before, html.calm .svc__card::before, html.calm .series-card::before, html.calm .proof-card::before, html.calm .ltile::before, html.calm .embed-card::before, html.calm .founder__call::before { display: none; }
