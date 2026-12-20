@@ -210,7 +210,7 @@
   /* state */
   var chunks = [], total = 0, idx = 0;
   var state = "idle";            // idle | playing | paused | done
-  var token = 0, utter = null, startTimer = null, watchdog = null, wordsTotal = 0;
+  var fast = 0, token = 0, utter = null, startTimer = null, watchdog = null, wordsTotal = 0;
   var voices = [];
   var speed = 1;
   try { var sv = parseFloat(localStorage.getItem(KEY_SPEED)); if (SPEEDS.indexOf(sv) > -1) speed = sv; } catch (e) {}
@@ -318,8 +318,12 @@
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
       u.rate = speed; u.pitch = 1; u.volume = 1;
       u.onstart = function () { if (mine === token) clearTimeout(watchdog); };
+      var began = Date.now();
       u.onend = function () {
         if (mine !== token || state !== "playing") return;
+        // a sentence that "finishes" almost instantly means the device is not really speaking (muted or no voice)
+        if (chunks[idx].text.length > 40 && Date.now() - began < 200) fast++; else fast = 0;
+        if (fast >= 3) { fast = 0; state = "paused"; paint(); say("No sound. Check your volume or try another voice"); return; }
         idx++;
         paint();
         if (idx >= chunks.length) finish(); else speakFrom(idx);
