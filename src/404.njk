@@ -2,10 +2,25 @@
 layout: layouts/base.njk
 permalink: /404.html
 title: Page not found
+noindex: true
 eleventyExcludeFromCollections: true
 ---
-<section class="page-top page-top--film" data-bgvid="start"><div class="wrap">
-  <h1>That page isn't here.</h1>
-  <p class="lead">It may have moved. Try the <a href="/">home page</a>, or email <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
-</div></section>
-<div style="height:80px"></div>
+<section class="lost">
+  <div class="wrap lost__wrap">
+    <p class="lost__eyebrow">Error 404</p>
+    <div class="lost__num" aria-hidden="true">
+      <span>4</span>
+      <span class="lost__orbit"><i></i></span>
+      <span>4</span>
+    </div>
+    <h1>This page has wandered off.</h1>
+    <p class="lead lost__lead">The link may be old, or the address may have a small typo. Nothing is broken on your side.</p>
+    <p class="lost__path" data-lost-path hidden></p>
+    <div class="lost__btns">
+      <a class="btn" href="/">Back to the home page</a>
+      <a class="btn btn--ghost" href="/blog/">Read the blog</a>
+    </div>
+    <p class="lost__more">Or try: <a href="/work/">Work with us</a> <span aria-hidden="true">·</span> <a href="/learn/">Learn with us</a> <span aria-hidden="true">·</span> <a href="/contact/">Contact</a></p>
+  </div>
+</section>
+<script>(function(){var e=document.querySelector("[data-lost-path]");if(!e)return;var p=location.pathname+location.search;if(p.length>1&&p.length<90){e.textContent=location.host+p;e.hidden=false}})();</script>

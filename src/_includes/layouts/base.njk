@@ -34,13 +34,32 @@
 <meta name="theme-color" content="#1B130E" media="(prefers-color-scheme: dark)">
 <script>(function(){try{if(localStorage.getItem("cca-calm")==="1")document.documentElement.classList.add("calm")}catch(e){}})();</script>
 <script>(function(){try{var t=localStorage.getItem("cca-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+<style id="cca-loader-css">
+.ld{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#FEF2EA;color:#231810;--ld-fill:#231810;--ld-ghost:rgba(174,127,98,.28);--ld-glint:#FCCDAC;--ld-t:1.5s;border-radius:0;transition:transform .85s cubic-bezier(.76,0,.24,1),border-radius .85s cubic-bezier(.76,0,.24,1);will-change:transform;animation:ld-failsafe 0s 4.5s forwards}
+[data-theme="dark"] .ld{background:#1B130E;color:#FCCDAC;--ld-fill:#FCCDAC;--ld-ghost:rgba(174,127,98,.34);--ld-glint:#fff}
+.ld__in{width:min(78vw,420px);transition:transform .85s cubic-bezier(.76,0,.24,1),opacity .5s ease;text-align:center}
+.ld__logo{position:relative;aspect-ratio:459/164;width:100%;-webkit-mask:url(/assets/img/cca-logo-light.png) center/contain no-repeat;mask:url(/assets/img/cca-logo-light.png) center/contain no-repeat;background:var(--ld-ghost)}
+.ld__logo::before,.ld__logo::after{content:"";position:absolute;inset:0;-webkit-mask:inherit;mask:inherit}
+.ld__logo::before{background:linear-gradient(90deg,var(--ld-fill) 0 46%,transparent 54%) 100% 0/230% 100% no-repeat;animation:ld-fill var(--ld-t) cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld__logo::after{background:linear-gradient(90deg,transparent 40%,var(--ld-glint) 50%,transparent 60%) 100% 0/230% 100% no-repeat;mix-blend-mode:normal;opacity:.9;animation:ld-fill var(--ld-t) cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld__line{display:block;height:1px;margin:22px auto 0;width:56%;background:linear-gradient(90deg,transparent,#AE7F62,transparent);transform:scaleX(0);transform-origin:center;animation:ld-line var(--ld-t) cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld.ld--out{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 120px 120px;pointer-events:none}
+.ld.ld--out .ld__in{transform:translateY(-14vh);opacity:0}
+.ld.ld--gone{display:none}
+@keyframes ld-fill{to{background-position:0 0}}
+@keyframes ld-line{to{transform:scaleX(1)}}
+@keyframes ld-failsafe{to{visibility:hidden;pointer-events:none}}
+html.ld-lock{overflow:hidden}
+html.calm .ld,.ld-skip .ld{display:none}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
+</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23231810'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FCCDAC' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261218d">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261220a">
 {%- if page.url == "/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -68,6 +87,17 @@
 <script src="https://t.contentsquare.net/uxa/852959493bb30.js" defer></script>
 </head>
 <body>
+<div class="ld" id="ld" aria-hidden="true"><div class="ld__in"><div class="ld__logo"></div><span class="ld__line"></span></div></div>
+<script>(function(){var d=document,h=d.documentElement,l=d.getElementById("ld");if(!l)return;var seen=0;try{seen=sessionStorage.getItem("cca-ld")==="1";sessionStorage.setItem("cca-ld","1")}catch(e){}
+if(h.classList.contains("calm")||matchMedia("(prefers-reduced-motion: reduce)").matches){l.className+=" ld--gone";return}
+var t=seen?0.7:1.5;l.style.setProperty("--ld-t",t+"s");h.classList.add("ld-lock");
+var t0=Date.now(),loaded=d.readyState==="complete",done=0;
+function out(){if(done)return;done=1;l.classList.add("ld--out");h.classList.remove("ld-lock");setTimeout(function(){l.classList.add("ld--gone")},1000)}
+function check(){var wait=t*1000+250-(Date.now()-t0);if(wait>0)setTimeout(check,wait);else out()}
+if(loaded)check();else addEventListener("load",function(){loaded=true;check()});
+setTimeout(out,3600);
+addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gone");h.classList.remove("ld-lock")}});
+})();</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
