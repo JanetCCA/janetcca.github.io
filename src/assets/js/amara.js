@@ -198,7 +198,7 @@
       '<div class="amara__set" id="amara-set" hidden>' +
         '<div><label class="amara__lab" for="amara-voice">Voice</label><select id="amara-voice" class="amara__sel"><option>Loading voices\u2026</option></select></div>' +
         '<div><span class="amara__lab" id="amara-sp-l">Reading speed</span><div class="amara__speeds" role="radiogroup" aria-labelledby="amara-sp-l"></div></div>' +
-        '<p class="amara__note">Amara uses the voice built into your device, so voices differ between phones and computers. Your choices are saved on this device only.</p>' +
+        '<p class="amara__note">Amara uses the voice built into your device, so voices differ between phones and computers. Your choices are saved on this device only. <a href=\"/blog/choose-a-better-reading-voice/\">Need help choosing a voice?</a></p>' +
       '</div>' +
     '</section>';
 
