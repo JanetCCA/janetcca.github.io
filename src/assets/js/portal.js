@@ -206,7 +206,10 @@
       if (!views.some(function (v) { return v[0] === cur; })) cur = views[0][0];
       var sw = views.length > 1 ? '<div class="pt-switch" role="tablist">' + views.map(function (v) { return '<button type="button" role="tab" data-view="' + v[0] + '" aria-selected="' + (v[0] === cur) + '">' + v[1] + "</button>"; }).join("") + "</div>" : "";
       root.innerHTML = bar(email, admin ? '<a class="pt-link" href="/studio/">Open my studio</a>' : "") + sw + '<div class="pt-view"></div>';
+      var T = document.querySelector("[data-portal-title]"), L = document.querySelector(".page-top .lead");
+      function retitle() { if (!T) return; T.textContent = cur === "client" ? "Client dashboard" : "Student dashboard"; if (L) L.textContent = cur === "client" ? "Your project record with CCA, all in one place." : "Your programmes, certificates and updates, all in one place."; }
       function render() {
+        retitle();
         var v = root.querySelector(".pt-view");
         if (cur === "client") {
           v.innerHTML = cl.map(function (c) {

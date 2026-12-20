@@ -59,7 +59,7 @@ html.calm .ld,.ld-skip .ld{display:none}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261220a">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261220b">
 {%- if page.url == "/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -123,7 +123,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
       {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
       <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
-      <a href="/dashboard/">My dashboard</a>
+      <a href="/account/">Sign in</a>
       <a class="btn btn--ghost nav__verify" href="/verify/">Verify a certificate</a>
       <div class="nav__note">
         <p>{{ site.footer_text }}</p>
@@ -150,7 +150,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
         <li><a href="{{ item.url }}">{{ item.label }}</a></li>
         {%- endif %}{% endfor %}
         <li><a href="/hub/">Student hub</a></li>
-        <li><a href="/dashboard/">My dashboard</a></li>
+        <li><a href="/account/">Sign in</a></li>
         <li><a href="/verify/">Verify a certificate</a></li>
       </ul>
     </div>

@@ -1170,3 +1170,20 @@ html { scroll-behavior: smooth; }
 .lost__more a { margin: 0 .35em; }
 @keyframes lost-in { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes lost-spin { to { transform: rotate(360deg); } }
+
+/* ── Header on laptops and desktops: use the full width, keep every label on one line ── */
+@media (min-width: 861px) {
+  .site-head .wrap { max-width: 1600px; padding: 0 clamp(24px, 4vw, 64px); gap: 14px; min-height: 84px; }
+  .brand .logo { height: 58px; }
+  .nav { gap: 2px; align-items: center; }
+  .nav a { white-space: nowrap; font-size: 1.05rem; padding: 9px 11px; }
+  .nav a.nav__verify { margin-left: 10px; padding: 10px 18px; font-size: 1rem; border-radius: 999px; }
+  .site-head .theme-toggle { margin-left: 4px; }
+}
+@media (min-width: 861px) { .nav { overflow: visible; } }
+@media (min-width: 861px) and (max-width: 1180px) {
+  .site-head .wrap { gap: 8px; padding: 0 16px; }
+  .brand .logo { height: 46px; }
+  .nav a { font-size: .92rem; padding: 8px 5px; }
+  .nav a.nav__verify { margin-left: 2px; padding: 8px 11px; }
+}
