@@ -6,20 +6,30 @@ eleventyComputed:
   seo_description: "Every way to learn, work and grow with Confident Creator Academy, from free resources to live programmes, consulting and done-for-you delivery."
 cms_entry: "#/singletons/offers"
 ---
-<section class="page-top page-top--film" data-bgvid="start">
+<section class="page-top page-top--film start-top" data-bgvid="start">
   <div class="wrap">
     <h1>{{ offers.start_heading }}</h1>
     <p class="lead">{{ offers.start_intro }}</p>
   </div>
 </section>
-<div class="wrap ladder">
+<div class="wrap smap">
 {%- for group in offers.tiers | offerStages %}
-  <section class="ladder__stage" aria-labelledby="stage-{{ loop.index }}">
-    <h2 class="ladder__name" id="stage-{{ loop.index }}">{{ group.stage }}</h2>
-    <ul class="lrows">
-      {%- for o in group.tiers %}{% include "partials/offer-card.njk" %}{% endfor %}
+  <section class="smap__card smap__card--{{ group.stage | slugify }}" aria-labelledby="stage-{{ loop.index }}">
+    <h2 class="smap__name" id="stage-{{ loop.index }}">{{ group.stage }}</h2>
+    <ul class="smap__list">
+      {%- for o in group.tiers %}
+      {%- set isLive = (o.status == "live") -%}
+      {%- if isLive -%}{%- set href = o.learn_url or (site.contact.booking_link if o.use_booking else o.cta_url) -%}{%- else -%}{%- set href = "/waitlist/?offer=" ~ (o.id | urlencode) -%}{%- endif %}
+      <li class="smap__item{% if not isLive %} smap__item--soon{% endif %}">
+        <a href="{{ href }}"{% if href and href.startsWith("http") %} rel="noopener"{% endif %}>
+          <span class="smap__t"><b>{{ o.name }}</b>{% if not isLive %}<em>Soon</em>{% endif %}</span>
+          <span class="smap__d">{{ o.text }}</span>
+          <span class="smap__go" aria-hidden="true">{% if isLive %}&rarr;{% else %}Waitlist &rarr;{% endif %}</span>
+        </a>
+      </li>
+      {%- endfor %}
     </ul>
   </section>
 {%- endfor %}
-  <p class="ladder__help">{{ offers.start_help_text }} <a href="/contact/">{{ offers.start_help_label }}</a></p>
 </div>
+<p class="smap__help wrap">{{ offers.start_help_text }} <a href="/contact/">{{ offers.start_help_label }}</a></p>
