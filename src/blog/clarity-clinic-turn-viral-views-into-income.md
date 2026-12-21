@@ -80,7 +80,7 @@ That is what can happen when a creator goes viral without a commercial pathway.
 Your content brings people in. But what happens after they arrive?
 
 <figure class="cca-editorial-figure">
-  <img src="/assets/img/blog/clarity-clinic-viral-station.svg" alt="An editorial route map showing attention moving through audience, intent and offer before reaching a revenue destination." loading="lazy" width="1600" height="1000">
+  <img src="/assets/img/blog/clarity-clinic-viral-station.svg" alt="The Viral Express editorial illustration: attention arrives at a platform, travels through audience, intent and offer, and reaches a revenue destination labelled enquiries and sales. The CCA logo sits in the illustration’s lower-left footer." loading="lazy" width="1600" height="1000">
   <figcaption>THE VIRAL EXPRESS · Views are arrivals. Revenue needs a route.</figcaption>
 </figure>
 
