@@ -69,8 +69,8 @@ eleventyComputed:
           {%- if s.part == "organic_content" %}
           <article class="programme-session-card">
             <div class="programme-session-card__meta"><span>Part 1{{ s.part_letter }}</span><span>Session {{ s.number }}</span></div>
-            <h4>{{ s.title }}</h4>
             <p class="programme-session-card__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time> · {{ s | sessionTime }}</p>
+            <h4>{{ s.title }}</h4>
             <p>{{ s.description }}</p>
             {%- if s.objectives and s.objectives.length %}<ul>{% for o in s.objectives %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
           </article>
@@ -94,8 +94,8 @@ eleventyComputed:
           {%- if s.part == "meta_ads" %}
           <article class="programme-session-card">
             <div class="programme-session-card__meta"><span>Part 2{{ s.part_letter }}</span><span>Session {{ s.number }}</span></div>
-            <h4>{{ s.title }}</h4>
             <p class="programme-session-card__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time> · {{ s | sessionTime }}</p>
+            <h4>{{ s.title }}</h4>
             <p>{{ s.description }}</p>
             {%- if s.objectives and s.objectives.length %}<ul>{% for o in s.objectives %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
           </article>
