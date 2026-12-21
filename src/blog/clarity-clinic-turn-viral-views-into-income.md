@@ -23,19 +23,22 @@ seo:
   seo_title: "How to Turn Viral Views Into Income | The Clarity Clinic"
   seo_description: "Getting viral views but not earning from them? Learn how to turn attention into income through brand partnerships, UGC, owned offers and affiliate revenue."
 ---
-**Hey The Clarity Clinic,**
-
-I've been posting consistently, and a few of my posts have reached far more people than I expected. The views are real, the engagement is strong, and people are discovering me.
-
-But I keep asking myself: what am I supposed to do with all this attention?
-
-I want to start earning from my online presence. I'm interested in working with brands and exploring other ways to make money from the audience I'm building. I also have ideas and skills of my own that I would love to develop.
-
-The problem is that I don't know where to start. How do I turn views into actual income without making random moves or trying to become a completely different person online?
-
-*— A creator looking for a clearer way to make the numbers work.*
+<aside class="clinic-letter" aria-labelledby="clinic-letter-title">
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
+  <h2 id="clinic-letter-title">“My posts are reaching people. How do I turn that attention into income?”</h2>
+  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
+  <blockquote>
+    <p>I've been posting consistently, and a few of my posts have reached far more people than I expected. The views are real, the engagement is strong, and people are discovering me.</p>
+    <p>But I keep asking myself: what am I supposed to do with all this attention?</p>
+    <p>I want to start earning from my online presence. I'm interested in working with brands and exploring other ways to make money from the audience I'm building. I also have ideas and skills of my own that I would love to develop.</p>
+    <p>The problem is that I don't know where to start. How do I turn views into actual income without making random moves or trying to become a completely different person online?</p>
+  </blockquote>
+  <p class="clinic-letter__signature">— A creator looking for a clearer way to make the numbers work.</p>
+</aside>
 
 ---
+
+## Janet says
 
 First, I want you to stop treating your views as the business.
 
@@ -353,7 +356,7 @@ If you want help identifying which revenue route makes sense for your current po
 
 ---
 
-## Have a question for the The Clarity Clinic?
+## Have a question for The Clarity Clinic?
 
 The next question could be yours.
 
@@ -367,7 +370,7 @@ You can submit a question even if you don't want your name or personal circumsta
 
 To protect your privacy, leave out sensitive identifying details. Your email address will be visible to the CCA team, but it will never be published with your question.
 
-<a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=The%20Clarity%20Clinic%20submission">Send your question to the The Clarity Clinic &rarr;</a>
+<a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=The%20Clarity%20Clinic%20submission">Send your question to The Clarity Clinic &rarr;</a>
 
 *Start your message with: "Hey The Clarity Clinic..."*
 
