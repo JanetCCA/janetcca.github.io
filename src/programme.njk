@@ -10,48 +10,124 @@ eleventyComputed:
   seo_title: "{{ p.title | safe }} | Confident Creator Academy"
   seo_description: "{{ p.summary | safe }}"
 ---
-<section class="page-top page-top--film" data-bgvid="masterclass">
+<section class="page-top page-top--film programme-hero" data-bgvid="masterclass">
   <div class="wrap">
-    <p class="meta"><a href="/learn/">Learn</a>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}{% if p.status | statusLabel %}<span class="meta__status">{{ p.status | statusLabel }}</span>{% endif %}</p>
+    <p class="meta"><a href="/learn/">Learn</a>{% if p.kind %}<span>{{ p.kind }}</span>{% endif %}{% if p.status | statusLabel %}<span class="registration-pill">{{ p.status | statusLabel }}</span>{% endif %}</p>
     <h1>{{ p.title }}</h1>
     {%- if p.subtitle %}<p class="prog__sub">{{ p.subtitle }}</p>{% endif %}
     <p class="lead">{{ p.summary }}</p>
+    <div class="programme-hero__urgency">
+      {%- if p.capacity_note %}<p>{{ p.capacity_note }}</p>{% endif %}
+      {%- if p.earlybird_note %}<p>{{ p.earlybird_note }}</p>{% endif %}
+    </div>
     {%- if p | canRegister %}<div class="btns" style="margin-top:22px"><a class="btn" href="{{ p.register_url }}" rel="noopener">{{ p.register_label or "Register" }}</a></div>{% endif %}
   </div>
 </section>
-<div class="wrap cols" style="padding-bottom:64px">
-  <div>
-    {%- if p.image %}<img class="prog__img" src="{{ p.image }}" alt="{{ p.image_alt }}" loading="lazy">{% endif %}
+
+<main class="wrap programme-body">
+  <div class="programme-info-grid">
     {%- if p.audience %}
-    <h2 class="sec">Who it's for</h2>
-    <p>{{ p.audience }}</p>
+    <section class="programme-info-card" aria-labelledby="programme-audience">
+      <p class="programme-info-card__eyebrow">The right fit</p>
+      <h2 id="programme-audience">Who it's for</h2>
+      <p>{{ p.audience }}</p>
+    </section>
     {%- endif %}
     {%- if p.objectives and p.objectives.length %}
-    <h2 class="sec" style="margin-top:36px">What you'll learn</h2>
-    <ul>{% for o in p.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
-    {%- if p.outcomes_note %}<p class="small">{{ p.outcomes_note }}</p>{% endif %}
+    <section class="programme-info-card" aria-labelledby="programme-objectives">
+      <p class="programme-info-card__eyebrow">What you'll work on</p>
+      <h2 id="programme-objectives">What you'll learn</h2>
+      <ul>{% for o in p.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+      {%- if p.outcomes_note %}<p class="small programme-info-card__note">{{ p.outcomes_note }}</p>{% endif %}
+    </section>
     {%- endif %}
     {%- if p.includes and p.includes.length %}
-    <h2 class="sec" style="margin-top:36px">What's included</h2>
-    <ul>{% for o in p.includes %}<li>{{ o }}</li>{% endfor %}</ul>
-    {%- endif %}
-    {%- if p.sessions.length %}
-    <h2 class="sec" style="margin-top:36px">{{ p.sessions.length }} live session{% if p.sessions.length != 1 %}s{% endif %}</h2>
-    {%- set ss = p.sessions %}{% set compact = false %}
-    {%- include "partials/sessions.njk" %}
-    {%- if p.sessions_note %}<p class="small">{{ p.sessions_note }}</p>{% endif %}
+    <section class="programme-info-card programme-info-card--wide" aria-labelledby="programme-includes">
+      <p class="programme-info-card__eyebrow">A practical learning experience</p>
+      <h2 id="programme-includes">What's included</h2>
+      <ul class="programme-includes-grid">{% for o in p.includes %}<li>{{ o }}</li>{% endfor %}</ul>
+    </section>
     {%- endif %}
   </div>
-  <aside class="panel">
-    {%- if p.facts and p.facts.length %}<ul class="pill-list" aria-label="Format">{% for f in p.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
-    {%- if p.start_date %}<h3 style="margin-top:18px">Starts</h3><p>{{ p.start_date | dateLong }}</p>{% endif %}
-    {%- if p.pricing %}<h3 style="margin-top:18px">Price</h3><p>{{ p.pricing }}</p>{% endif %}
-    <div class="btns" style="margin-top:18px">
-      {%- if p | canRegister %}<a class="btn" href="{{ p.register_url }}" rel="noopener">{{ p.register_label or "Register" }}</a>{% endif %}
-      <a class="btn btn--ghost" href="/contact/?type=programme">Ask a question</a>
+
+  {%- if p.sessions.length %}
+  <section class="programme-schedule" aria-labelledby="programme-schedule-title">
+    <div class="programme-schedule__heading">
+      <p class="programme-info-card__eyebrow">The learning journey</p>
+      <h2 id="programme-schedule-title">{{ p.sessions.length }} live sessions. Two focused parts.</h2>
+      <p>Build your organic content system first. Put it into practice before moving on to Meta Ads.</p>
     </div>
-  </aside>
-</div>
+    {%- if p.sessions[0].part %}
+    <div class="programme-roadmap">
+      <section class="programme-part" aria-labelledby="programme-part-one">
+        <div class="programme-part__heading">
+          <div><p class="programme-part__eyebrow">PART 1</p><h3 id="programme-part-one">Organic content</h3></div>
+          <p>Four sessions · 12–15 January 2027</p>
+        </div>
+        <div class="programme-session-grid">
+          {%- for s in p.sessions %}
+          {%- if s.part == "organic_content" %}
+          <article class="programme-session-card">
+            <div class="programme-session-card__meta"><span>Part 1{{ s.part_letter }}</span><span>Session {{ s.number }}</span></div>
+            <h4>{{ s.title }}</h4>
+            <p class="programme-session-card__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time> · {{ s | sessionTime }}</p>
+            <p>{{ s.description }}</p>
+            {%- if s.objectives and s.objectives.length %}<ul>{% for o in s.objectives %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+          </article>
+          {%- endif %}
+          {%- endfor %}
+        </div>
+      </section>
+
+      <aside class="programme-implementation" aria-label="Implementation window between Part 1 and Part 2">
+        <div class="programme-implementation__date"><p class="programme-part__eyebrow">BETWEEN THE TWO PARTS</p><p>16–19 January 2027</p></div>
+        <div><h3>Implementation window</h3><p>{{ p.sessions_note }}</p></div>
+      </aside>
+
+      <section class="programme-part programme-part--second" aria-labelledby="programme-part-two">
+        <div class="programme-part__heading">
+          <div><p class="programme-part__eyebrow">PART 2</p><h3 id="programme-part-two">Meta Ads</h3></div>
+          <p>Two sessions · 20–21 January 2027</p>
+        </div>
+        <div class="programme-session-grid programme-session-grid--two">
+          {%- for s in p.sessions %}
+          {%- if s.part == "meta_ads" %}
+          <article class="programme-session-card">
+            <div class="programme-session-card__meta"><span>Part 2{{ s.part_letter }}</span><span>Session {{ s.number }}</span></div>
+            <h4>{{ s.title }}</h4>
+            <p class="programme-session-card__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time> · {{ s | sessionTime }}</p>
+            <p>{{ s.description }}</p>
+            {%- if s.objectives and s.objectives.length %}<ul>{% for o in s.objectives %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+          </article>
+          {%- endif %}
+          {%- endfor %}
+        </div>
+      </section>
+    </div>
+    {%- else %}
+      {%- set ss = p.sessions %}{% set compact = false %}
+      {%- include "partials/sessions.njk" %}
+      {%- if p.sessions_note %}<p class="small">{{ p.sessions_note }}</p>{% endif %}
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  <section class="programme-purchase" aria-labelledby="programme-purchase-title">
+    <div>
+      <p class="programme-info-card__eyebrow">Ready to put this into practice?</p>
+      <h2 id="programme-purchase-title">Join From Expertise to Clients</h2>
+      {%- if p.facts and p.facts.length %}<ul class="pill-list" aria-label="Programme format">{% for f in p.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="programme-purchase__details">
+      {%- if p.start_date %}<h3>Starts</h3><p>{{ p.start_date | dateLong }}</p>{% endif %}
+      {%- if p.pricing %}<h3>Investment</h3><p>{{ p.pricing }}</p>{% endif %}
+      <div class="btns">
+        {%- if p | canRegister %}<a class="btn" href="{{ p.register_url }}" rel="noopener">{{ p.register_label or "Register" }}</a>{% endif %}
+        <a class="btn btn--ghost" href="/contact/?type=programme">Ask a question</a>
+      </div>
+    </div>
+  </section>
+</main>
 {%- if p.status != "completed" and p.status != "archived" %}
 {%- set place = "programme" %}{% include "partials/offers.njk" %}
 {%- endif %}

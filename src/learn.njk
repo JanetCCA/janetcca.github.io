@@ -13,26 +13,41 @@ cms_entry: "#/collections/programmes"
   </div>
 </section>
 
-<div class="wrap section">
-  <section id="live" class="ltile" aria-labelledby="live-h">
+<div class="wrap section learn-hub">
+  <section id="live" class="learn-live-intro" aria-labelledby="live-h">
     <h2 id="live-h">{{ learn.live_heading }}</h2>
     <p>{{ learn.live_text }}</p>
-    {%- set mc = programmes | featuredProgramme %}
-    {%- if mc %}
-    <div class="ltile__feature">
-      {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
-      <h3>{{ mc.title }}</h3>
-      {%- if mc.subtitle %}<p>{{ mc.subtitle }}</p>{% endif %}
-      <ul class="pill-list" aria-label="Format">
+  </section>
+
+  {%- set mc = programmes | featuredProgramme %}
+  {%- if mc %}
+  <article class="learn-feature-callout" aria-labelledby="learn-feature-title">
+    <div class="learn-feature-callout__main">
+      <div class="learn-feature-callout__top">
+        <span class="registration-pill">Registration open</span>
+        {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
+      </div>
+      <h3 id="learn-feature-title">{{ mc.title }}</h3>
+      {%- if mc.subtitle %}<p class="learn-feature-callout__subtitle">{{ mc.subtitle }}</p>{% endif %}
+      <p class="learn-feature-callout__summary">{{ mc.summary }}</p>
+    </div>
+    <div class="learn-feature-callout__side">
+      <ul class="pill-list" aria-label="Masterclass format">
         {%- for f in mc.facts or [] %}<li>{{ f }}</li>{% endfor %}
         {%- if mc.start_date %}<li>Starts {{ mc.start_date | dateLong }}</li>{% endif %}
         {%- if mc.sessions.length %}<li>{{ mc.sessions.length }} live sessions</li>{% endif %}
       </ul>
-      <div class="btns" style="margin-top:16px"><a class="btn" href="/learn/{{ mc.slug }}/">See details and register</a></div>
+      <div class="learn-feature-callout__urgency">
+        {%- if mc.capacity_note %}<p>{{ mc.capacity_note }}</p>{% endif %}
+        {%- if mc.earlybird_note %}<p>{{ mc.earlybird_note }}</p>{% endif %}
+      </div>
+      <div class="btns learn-feature-callout__actions">
+        <a class="btn" href="/learn/{{ mc.slug }}/">See details and register</a>
+      </div>
     </div>
-    {%- endif %}
-    <p><a href="/learn/live-masterclasses/">Learn more about live masterclasses and programmes</a></p>
-  </section>
+  </article>
+  <p class="learn-live-more"><a href="/learn/live-masterclasses/">Learn more about live masterclasses and programmes</a></p>
+  {%- endif %}
 
   <section id="recorded" class="ltile" aria-labelledby="rec-h">
     <h2 id="rec-h">{{ recorded.heading }}</h2>
@@ -43,7 +58,7 @@ cms_entry: "#/collections/programmes"
     </div>
   </section>
 
-  <div class="panel" style="max-width:720px">
+  <div class="panel learn-teams-panel">
     <h2>{{ learn.teams_heading }}</h2>
     <p>{{ learn.teams_text }}</p>
     <a class="btn btn--ghost" href="/work/team-training-and-workshops/">Team training and workshops</a>

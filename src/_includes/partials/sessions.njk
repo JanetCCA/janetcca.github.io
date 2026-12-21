@@ -4,6 +4,7 @@
   <li class="session" data-starts="{{ s.starts }}">
     {%- if compact %}
     <div class="session__body">
+      <p class="session__part">{% if s.part == "organic_content" %}Part 1{% elif s.part == "meta_ads" %}Part 2{% endif %}{% if s.part_letter %}{{ s.part_letter }}{% endif %}</p>
       <h4>Session {{ n }}{% if s.title %}: {{ s.title }}{% endif %}</h4>
       <p class="session__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time>, {{ s | sessionTime }}{% if s.status | sessionStatus %} <span class="badge">{{ s.status | sessionStatus }}</span>{% endif %}</p>
     </div>
@@ -17,5 +18,11 @@
     </div>
     {%- endif %}
   </li>
+  {%- if compact and n == 4 and mc.sessions_note %}
+  <li class="session-implementation">
+    <p class="session-implementation__eyebrow">Implementation window · 16–19 January 2027</p>
+    <p>{{ mc.sessions_note }}</p>
+  </li>
+  {%- endif %}
 {%- endfor %}
 </ol>

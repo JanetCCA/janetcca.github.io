@@ -88,10 +88,15 @@ cms_entry: "#/collections/pages/entries/home"
 <section class="band-dark mc" aria-labelledby="mc-h">
   <div class="wrap mc__grid">
     <div>
+      <p class="registration-pill">Registration open</p>
       {%- if mc.kicker %}<p class="mc__kicker">{{ mc.kicker }}</p>{% endif %}
       <h2 id="mc-h">{{ mc.title }}</h2>
       {%- if mc.subtitle %}<p class="mc__sub">{{ mc.subtitle }}</p>{% endif %}
       <p>{{ mc.summary }}</p>
+      <div class="mc__urgency">
+        {%- if mc.capacity_note %}<p>{{ mc.capacity_note }}</p>{% endif %}
+        {%- if mc.earlybird_note %}<p>{{ mc.earlybird_note }}</p>{% endif %}
+      </div>
       {%- if mc.facts and mc.facts.length %}<ul class="mc__facts" aria-label="Format">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
     </div>
     <div class="mc__panel">

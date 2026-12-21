@@ -32,56 +32,68 @@
     {
       "number": 1,
       "title": "Know Your Offer. Know Your Buyer.",
-      "description": "Part 1: Organic content. Set your business goals and get clear on your offer and your ideal client.",
+      "description": "Set your business goals and get clear on your offer and your ideal client.",
       "objectives": [],
       "starts": "2027-01-12T19:00:00+03:00",
       "duration_minutes": 90,
-      "status": "scheduled"
+      "status": "scheduled",
+      "part": "organic_content",
+      "part_letter": "A"
     },
     {
       "number": 2,
       "title": "Make Your Expertise Matter",
-      "description": "Part 1: Organic content. Positioning, value and messaging that help the right people see why you.",
+      "description": "Positioning, value and messaging that help the right people understand why your expertise matters.",
       "objectives": [],
       "starts": "2027-01-13T19:00:00+03:00",
       "duration_minutes": 90,
-      "status": "scheduled"
+      "status": "scheduled",
+      "part": "organic_content",
+      "part_letter": "B"
     },
     {
       "number": 3,
       "title": "Content That Moves People to Act",
-      "description": "Part 1: Organic content. Content pillars; attract, trust and convert content; how your marketing and sales funnel work together; creating LinkedIn-first content.",
+      "description": "Content pillars; attract, trust and convert content; how your marketing and sales funnel work together; creating LinkedIn-first content.",
       "objectives": [],
       "starts": "2027-01-14T19:00:00+03:00",
       "duration_minutes": 90,
-      "status": "scheduled"
+      "status": "scheduled",
+      "part": "organic_content",
+      "part_letter": "C"
     },
     {
       "number": 4,
       "title": "From Content Ideas to a Consistent System",
-      "description": "Part 1: Organic content. AI-supported planning, a repeatable content workflow, and repurposing into the places your ideal client spends time.",
+      "description": "AI-supported planning, a repeatable content workflow, and repurposing into the places your ideal client spends time.",
       "objectives": [],
       "starts": "2027-01-15T19:00:00+03:00",
       "duration_minutes": 90,
-      "status": "scheduled"
+      "status": "scheduled",
+      "part": "organic_content",
+      "part_letter": "D"
     },
     {
       "number": 5,
       "title": "Build Meta Ads With a Clear Strategy",
-      "description": "Part 2: Meta ads. Campaign strategy, objectives, audiences and setup in Meta Ads Manager.",
+      "description": "Campaign strategy, objectives, audiences and setup in Meta Ads Manager.",
       "objectives": [],
       "starts": "2027-01-20T19:00:00+03:00",
       "duration_minutes": 90,
-      "status": "scheduled"
+      "status": "scheduled",
+      "part": "meta_ads",
+      "part_letter": "A"
     },
     {
       "number": 6,
       "title": "Read the Results. Refine the Campaign.",
-      "description": "Part 2: Meta ads. Launch, measurement, evaluation and optimisation. No ad spend needed: we build and read the campaign using the worked example.",
+      "description": "Launch, measurement, evaluation and optimisation. No ad spend needed: we build and read the campaign using the worked example.",
       "objectives": [],
       "starts": "2027-01-21T19:00:00+03:00",
       "duration_minutes": 90,
-      "status": "scheduled"
+      "status": "scheduled",
+      "part": "meta_ads",
+      "part_letter": "B"
     }
   ],
   "outcomes_note": "These are learning and implementation outcomes, not guarantees of leads, clients or revenue.",
@@ -94,5 +106,7 @@
     "A WhatsApp group for reminders, questions and post-session Q&As",
     "A short implementation window between Part 1 and Part 2"
   ],
-  "sessions_note": "Implementation window, 16–19 January: apply your content system at your own pace, with light WhatsApp check-ins."
+  "sessions_note": "Use this window to apply your Part 1 content system at your own pace, with light WhatsApp check-ins, before moving into Meta Ads.",
+  "capacity_note": "A small cohort, capped at 25 seats.",
+  "earlybird_note": "Early-bird price: KES 7,500 for the first 10 seats or until 31 December 2026, whichever comes first. Standard price: KES 9,500."
 }
