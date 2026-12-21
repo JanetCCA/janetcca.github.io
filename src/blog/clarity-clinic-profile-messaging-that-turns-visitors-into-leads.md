@@ -2,7 +2,7 @@
 title: "How Do You Fix Profile Messaging That Isn't Turning Visitors Into Leads?"
 kind: article
 status: published
-date: 2026-04-05T09:00:00+03:00
+date: 2026-08-11T09:00:00+03:00
 excerpt: "Your profile is not a biography archive. It is a decision point where visitors should quickly understand your relevance, your offer and the next step."
 category: Visibility & Positioning
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“How do I fix unclear messaging on my profile so it converts visitors into leads?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says

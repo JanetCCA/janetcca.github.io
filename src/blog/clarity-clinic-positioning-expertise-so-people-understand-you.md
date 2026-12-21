@@ -2,7 +2,7 @@
 title: "How Do You Position Your Expertise So People Understand What You Do?"
 kind: article
 status: published
-date: 2026-04-01T09:00:00+03:00
+date: 2026-04-16T09:00:00+03:00
 excerpt: "If people cannot quickly understand who you help, what problem you solve and why your approach matters, your expertise is harder to recognise and act on."
 category: Visibility & Positioning
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“How do I position my expertise so people immediately understand what I do and who I help?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says

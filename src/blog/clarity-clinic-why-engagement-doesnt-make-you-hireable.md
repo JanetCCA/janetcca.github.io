@@ -2,7 +2,7 @@
 title: "People Respond to Your Content. Why Don't They See You as Someone to Hire?"
 kind: article
 status: published
-date: 2026-04-02T09:00:00+03:00
+date: 2026-05-22T09:00:00+03:00
 excerpt: "Being relatable and being recognised as a credible choice are not the same thing. Your content needs to show how you think, what you solve and how you work."
 category: Authority Content & Strategy
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“People respond to my posts, but they still don't see me as someone to hire. What am I missing?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says

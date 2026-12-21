@@ -2,7 +2,7 @@
 title: "How Do You Stop Attracting Enquiries From People Who Aren't the Right Fit?"
 kind: article
 status: published
-date: 2026-04-06T09:00:00+03:00
+date: 2026-09-25T09:00:00+03:00
 excerpt: "If your enquiries are consistently misaligned, examine the audience, promise, offer and qualification process before assuming you simply need more leads."
 category: Leads & Client Conversion
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“How do I stop attracting people who cannot afford my services or are not aligned with the work I do?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says

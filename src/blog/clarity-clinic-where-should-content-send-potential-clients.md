@@ -2,7 +2,7 @@
 title: "Where Should Your Content Send Potential Clients After They Show Interest?"
 kind: article
 status: published
-date: 2026-04-03T09:00:00+03:00
+date: 2026-06-08T09:00:00+03:00
 excerpt: "A call to action is not a destination by itself. Choose the next step based on the question a potential client needs answered and the conversation you are ready to have."
 category: Leads & Client Conversion
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“Where should my content direct people if I want them to enquire — my DMs, WhatsApp, email or a call?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says

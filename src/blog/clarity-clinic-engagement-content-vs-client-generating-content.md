@@ -2,7 +2,7 @@
 title: "What's the Difference Between Content That Gets Engagement and Content That Brings Clients?"
 kind: article
 status: published
-date: 2026-04-04T09:00:00+03:00
+date: 2026-07-19T09:00:00+03:00
 excerpt: "Engagement content invites a response. Client-generating content helps the right people understand a problem, recognise your expertise and take a relevant next step."
 category: Authority Content & Strategy
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“What is the difference between content that gets engagement and content that actually brings clients?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says

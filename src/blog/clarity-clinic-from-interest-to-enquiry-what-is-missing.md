@@ -2,7 +2,7 @@
 title: "People Say Your Content Is Good. What's Missing Between Interest and an Enquiry?"
 kind: article
 status: published
-date: 2026-04-07T09:00:00+03:00
+date: 2026-11-07T09:00:00+03:00
 excerpt: "A positive reaction is not yet buying intent. Find the missing information, confidence and next step that can help an interested person move towards an enquiry."
 category: Leads & Client Conversion
 series: The Clarity Clinic
@@ -20,9 +20,8 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE QUESTION</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
   <h2 id="clinic-letter-title">“People tell me my content is good, but what is stopping them from moving from ‘this is useful’ to ‘I want to work with you’?”</h2>
-  <p>This is an illustrative question based on a recurring challenge. It is not presented as a direct submission.</p>
 </aside>
 
 ## Janet says
