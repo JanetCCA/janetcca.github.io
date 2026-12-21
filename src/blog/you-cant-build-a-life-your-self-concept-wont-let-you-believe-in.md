@@ -47,7 +47,7 @@ This is why confidence is not just about feeling good. It can influence whether 
 
 There is a moment in the Bible that captures this beautifully.
 
-In Numbers 13, twelve men are sent to explore Canaan. When they return, ten focus on the strength of the people living there and the scale of the challenge. In Numbers 13:33, they say: “We seemed like grasshoppers in our own eyes, and we looked the same to them” (NIV).
+In Numbers 13, twelve men are sent to explore Canaan. When they return, ten focus on the strength of the people living there and the scale of the challenge. In Numbers 13:33, they describe how small they feel beside the people they have seen. The passage captures how their view of themselves shapes the way they interpret the challenge.
 
 That phrase is striking: **in our own eyes**.
 
@@ -113,7 +113,7 @@ This is where the idea of **self-concept** comes in. It simply means the picture
 
 Romans 12:2 speaks about being transformed through the renewing of the mind. It invites us to examine our thinking rather than automatically accepting every old belief as truth. And Ephesians 2:10 reminds us that our worth is not something we earn through business success or public recognition; our work flows from a deeper sense of identity and purpose.
 
-You can read each verse in context without leaving this page: <details class="cca-inline-note cca-scripture"><summary>Numbers 13:33 <small>NIV</small></summary><span>“We seemed like grasshoppers in our own eyes, and we looked the same to them.”</span></details> <details class="cca-inline-note cca-scripture"><summary>Romans 12:2 <small>NIV</small></summary><span>“Do not conform to the pattern of this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what God’s will is—his good, pleasing and perfect will.”</span></details> <details class="cca-inline-note cca-scripture"><summary>Ephesians 2:10 <small>NIV</small></summary><span>“For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.”</span></details>
+You can read each verse in context without leaving this page: <details class="cca-inline-note cca-scripture"><summary>Numbers 13:33 <small>NIV</small></summary><span>“We seemed like grasshoppers in our own eyes, and we looked the same to them.”</span></details> <details class="cca-inline-note cca-scripture"><summary>Romans 12:2 <small>NIV</small></summary><span>“Be transformed by the renewing of your mind.” The verse calls us to examine the thinking we have absorbed instead of accepting every old belief as truth.</span></details> <details class="cca-inline-note cca-scripture"><summary>Ephesians 2:10 <small>NIV</small></summary><span>“For we are God’s handiwork.” The verse goes on to connect that identity with the good work we are created to do.</span></details>
 
 ## A small reset for the next time you hold back
 
