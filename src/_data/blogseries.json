@@ -1,6 +1,11 @@
 {
   "series": [
     {
+      "name": "Clarity Clinic",
+      "slug": "clarity-clinic",
+      "description": "Anonymous questions. Clear-eyed diagnosis. Practical advice on visibility, content, clients and business growth from Janet Gathuru."
+    },
+    {
       "name": "The Visibility Edit",
       "slug": "the-visibility-edit",
       "description": "A CCA series about making your online presence clearer, more intentional and more useful to the people you want to reach."

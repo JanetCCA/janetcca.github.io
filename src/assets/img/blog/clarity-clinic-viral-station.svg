@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
+<title id="t">The Viral Express: from attention to revenue</title><desc id="d">An imaginative editorial illustration of a grand station where a viral-content train arrives and a clearly marked route leads through audience, intent and offer to a revenue destination.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#231810"/><stop offset="1" stop-color="#080808"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FCCDAC"/><stop offset="1" stop-color="#AE7F62"/></linearGradient><linearGradient id="rail" x2="1" y2="0"><stop stop-color="#AE7F62"/><stop offset=".5" stop-color="#FCCDAC"/><stop offset="1" stop-color="#AE7F62"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<path d="M0 0H1600V400Q800 250 0 400Z" fill="#382519"/>
+<path d="M0 0Q800 -220 1600 0M70 0Q800 -140 1530 0M160 0Q800 -70 1440 0" fill="none" stroke="#AE7F62" stroke-width="7" opacity=".65"/>
+<g stroke="#AE7F62" fill="none" opacity=".55"><path d="M150 0V430M350 0V430M550 0V430M750 0V430M950 0V430M1150 0V430M1350 0V430"/><path d="M0 180Q800 30 1600 180M0 300Q800 150 1600 300"/></g>
+<text x="90" y="95" fill="#FCCDAC" font-family="Arial,sans-serif" font-size="24" letter-spacing="9">THE CLARITY CLINIC · EDITION 01</text>
+<text x="90" y="190" fill="#FFF6EF" font-family="Georgia,serif" font-size="75">The Viral Express</text>
+<text x="92" y="245" fill="#E8D2C2" font-family="Georgia,serif" font-size="31" font-style="italic">Attention has arrived. Where does it go next?</text>
+<!-- arrival train -->
+<g transform="translate(70 350)">
+<path d="M0 90Q0 0 100 0H670Q760 0 760 90V300H0Z" fill="#F3E2D6" stroke="#AE7F62" stroke-width="8"/>
+<path d="M0 85Q0 15 85 15H675Q745 15 745 85V115H0Z" fill="#613D28"/>
+<g fill="#231810"><rect x="40" y="150" width="150" height="105" rx="12"/><rect x="215" y="150" width="150" height="105" rx="12"/><rect x="390" y="150" width="150" height="105" rx="12"/><rect x="565" y="150" width="150" height="105" rx="12"/></g>
+<g fill="#FCCDAC" font-family="Arial,sans-serif" font-size="18" text-anchor="middle"><text x="115" y="207">VIEWS</text><text x="290" y="207">LIKES</text><text x="465" y="207">SHARES</text><text x="640" y="207">FOLLOWS</text></g>
+<text x="380" y="65" text-anchor="middle" fill="#FFF6EF" font-family="Arial,sans-serif" font-size="25" letter-spacing="5">VIRAL CONTENT</text>
+<circle cx="150" cy="305" r="32" fill="#080808" stroke="#AE7F62" stroke-width="8"/><circle cx="620" cy="305" r="32" fill="#080808" stroke="#AE7F62" stroke-width="8"/>
+</g>
+<!-- platform crowd silhouettes -->
+<g fill="#AE7F62"><circle cx="150" cy="700" r="18"/><path d="M130 725h40l18 90h-76z"/><circle cx="260" cy="680" r="16"/><path d="M243 700h34l18 100h-70z"/><circle cx="390" cy="710" r="17"/><path d="M370 730h40l15 90h-70z"/><circle cx="520" cy="690" r="18"/><path d="M500 712h40l18 110h-76z"/></g>
+<g fill="#FCCDAC"><circle cx="650" cy="720" r="16"/><path d="M632 740h36l14 80h-64z"/><circle cx="760" cy="700" r="17"/><path d="M742 720h36l14 100h-64z"/></g>
+<!-- glowing route -->
+<path d="M500 875C650 810 680 920 850 845S1060 790 1190 740" stroke="#613D28" stroke-width="35" fill="none"/>
+<path d="M500 875C650 810 680 920 850 845S1060 790 1190 740" stroke="url(#rail)" stroke-width="8" fill="none" filter="url(#glow)"/>
+<g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+<g><circle cx="630" cy="835" r="44" fill="#AE7F62"/><text x="630" y="846" font-size="28" fill="#231810">01</text><text x="630" y="920" font-size="22" fill="#FCCDAC">AUDIENCE</text></g>
+<g><circle cx="850" cy="845" r="44" fill="#AE7F62"/><text x="850" y="856" font-size="28" fill="#231810">02</text><text x="850" y="930" font-size="22" fill="#FCCDAC">INTENT</text></g>
+<g><circle cx="1060" cy="790" r="44" fill="#AE7F62"/><text x="1060" y="801" font-size="28" fill="#231810">03</text><text x="1060" y="875" font-size="22" fill="#FCCDAC">OFFER</text></g>
+</g>
+<!-- destination -->
+<g transform="translate(1160 330)">
+<path d="M0 370V150Q0 0 170 0H280Q450 0 450 150V370Z" fill="#613D28" stroke="#FCCDAC" stroke-width="8"/>
+<path d="M35 370V165Q35 40 170 40H280Q415 40 415 165V370" fill="none" stroke="#AE7F62" stroke-width="4"/>
+<rect x="65" y="200" width="320" height="120" rx="10" fill="#231810" stroke="#FCCDAC" stroke-width="4"/>
+<text x="225" y="248" text-anchor="middle" fill="#FCCDAC" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">DESTINATION</text>
+<text x="225" y="292" text-anchor="middle" fill="#FFF6EF" font-family="Georgia,serif" font-size="42">REVENUE</text>
+<g fill="none" stroke="#FCCDAC" stroke-width="5"><circle cx="120" cy="120" r="35"/><circle cx="225" cy="120" r="35"/><circle cx="330" cy="120" r="35"/><path d="M105 120h30m-15 -15v30M210 120h30m-15 -15v30M315 120h30m-15 -15v30"/></g>
+</g>
+<text x="90" y="965" fill="#E8D2C2" font-family="Georgia,serif" font-size="28" font-style="italic">Views are arrivals. Revenue needs a route.</text>
+<image href="/assets/img/cca-logo-light.png" x="1310" y="910" width="210" height="77" preserveAspectRatio="xMidYMid meet"/>
+</svg>

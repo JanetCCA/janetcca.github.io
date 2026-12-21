@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" role="img" aria-labelledby="t d">
+<title id="t">Four routes from attention to income</title><desc id="d">A screenshot-worthy monetisation map showing brand partnerships, UGC, owned offers and affiliate revenue, with each route's best use and next step.</desc>
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#FFF8F2"/><stop offset="1" stop-color="#F3E2D6"/></linearGradient></defs>
+<rect width="1600" height="1040" rx="26" fill="url(#paper)"/>
+<text x="90" y="100" fill="#AE7F62" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">THE CLARITY CLINIC · SAVE THIS MAP</text>
+<text x="90" y="180" fill="#231810" font-family="Georgia,serif" font-size="68">Four routes from attention to income.</text>
+<text x="90" y="235" fill="#625F5D" font-family="Georgia,serif" font-size="28" font-style="italic">You do not need to take every route. Choose the one that fits your audience and your strengths.</text>
+<g transform="translate(80 300)">
+<rect width="1440" height="120" rx="16" fill="#231810"/>
+<text x="65" y="48" fill="#FCCDAC" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">START HERE</text>
+<text x="65" y="92" fill="#FFF8F2" font-family="Georgia,serif" font-size="38">What do people already come to you for?</text>
+<path d="M720 120V160M180 160H1260M180 160V190M540 160V190M900 160V190M1260 160V190" fill="none" stroke="#AE7F62" stroke-width="5"/>
+</g>
+<g font-family="Arial,sans-serif">
+<!-- brand partnerships -->
+<g transform="translate(80 500)"><rect width="330" height="390" rx="18" fill="#613D28"/><circle cx="165" cy="70" r="42" fill="#FCCDAC"/><path d="M143 70h44m-22 -22v44" stroke="#613D28" stroke-width="6"/><text x="30" y="150" fill="#FCCDAC" font-size="19" letter-spacing="3">ROUTE 01</text><text x="30" y="195" fill="#FFF8F2" font-family="Georgia,serif" font-size="34">Brand deals</text><text x="30" y="242" fill="#F3E2D6" font-size="21">A brand pays to reach</text><text x="30" y="270" fill="#F3E2D6" font-size="21">your relevant audience.</text><path d="M30 295H300" stroke="#AE7F62" stroke-width="2"/><text x="30" y="335" fill="#FCCDAC" font-size="18">BUILD</text><text x="30" y="365" fill="#FFF8F2" font-size="18">Media kit + clear fit</text></g>
+<!-- UGC -->
+<g transform="translate(450 500)"><rect width="330" height="390" rx="18" fill="#AE7F62"/><circle cx="165" cy="70" r="42" fill="#FFF8F2"/><rect x="145" y="48" width="40" height="44" rx="8" fill="none" stroke="#613D28" stroke-width="5"/><path d="M158 60l17 10-17 10z" fill="#613D28"/><text x="30" y="150" fill="#FFF8F2" font-size="19" letter-spacing="3">ROUTE 02</text><text x="30" y="195" fill="#231810" font-family="Georgia,serif" font-size="34">UGC creation</text><text x="30" y="242" fill="#231810" font-size="21">A brand pays for content</text><text x="30" y="270" fill="#231810" font-size="21">it can use in its marketing.</text><path d="M30 295H300" stroke="#613D28" stroke-width="2"/><text x="30" y="335" fill="#FFF8F2" font-size="18">BUILD</text><text x="30" y="365" fill="#231810" font-size="18">Portfolio + packages</text></g>
+<!-- owned offers -->
+<g transform="translate(820 500)"><rect width="330" height="390" rx="18" fill="#E8D2C2" stroke="#AE7F62" stroke-width="2"/><circle cx="165" cy="70" r="42" fill="#613D28"/><path d="M143 50h44v40h-44zM151 62h28m-28 10h28m-28 10h18" fill="none" stroke="#FCCDAC" stroke-width="4"/><text x="30" y="150" fill="#AE7F62" font-size="19" letter-spacing="3">ROUTE 03</text><text x="30" y="195" fill="#231810" font-family="Georgia,serif" font-size="34">Your offers</text><text x="30" y="242" fill="#231810" font-size="21">Sell your own products,</text><text x="30" y="270" fill="#231810" font-size="21">services, books or learning.</text><path d="M30 295H300" stroke="#AE7F62" stroke-width="2"/><text x="30" y="335" fill="#AE7F62" font-size="18">BUILD</text><text x="30" y="365" fill="#231810" font-size="18">Offer + buying journey</text></g>
+<!-- affiliate -->
+<g transform="translate(1190 500)"><rect width="330" height="390" rx="18" fill="#FFF8F2" stroke="#AE7F62" stroke-width="2"/><circle cx="165" cy="70" r="42" fill="#F3E2D6"/><path d="M146 73l14 14 28 -34" fill="none" stroke="#613D28" stroke-width="7" stroke-linecap="round"/><text x="30" y="150" fill="#AE7F62" font-size="19" letter-spacing="3">ROUTE 04</text><text x="30" y="195" fill="#231810" font-family="Georgia,serif" font-size="34">Affiliate income</text><text x="30" y="242" fill="#231810" font-size="21">Earn commission when</text><text x="30" y="270" fill="#231810" font-size="21">people buy through you.</text><path d="M30 295H300" stroke="#AE7F62" stroke-width="2"/><text x="30" y="335" fill="#AE7F62" font-size="18">BUILD</text><text x="30" y="365" fill="#231810" font-size="18">Trust + relevant picks</text></g>
+</g>
+<rect x="80" y="930" width="1440" height="2" fill="#AE7F62"/>
+<text x="90" y="985" fill="#613D28" font-family="Georgia,serif" font-size="26" font-style="italic">Attention is the beginning of the business model, not the business model itself.</text>
+<image href="/assets/img/cca-logo-dark.png" x="1320" y="950" width="200" height="73" preserveAspectRatio="xMidYMid meet"/>
+</svg>
