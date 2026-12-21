@@ -23,6 +23,17 @@ seo:
   seo_title: "How to Turn Viral Views Into Income | The Clarity Clinic"
   seo_description: "Getting viral views but not earning from them? Learn how to turn attention into income through brand partnerships, UGC, owned offers and affiliate revenue."
 ---
+<style>
+.article .prose .cca-clinic-sprint{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid rgba(174,127,98,.42);border-radius:14px;background:rgba(174,127,98,.35);margin:2rem 0;}
+.article .prose .cca-clinic-sprint__week{padding:clamp(1.1rem,3vw,1.7rem);background:#f8f1eb;color:#241a14;}
+.article .prose .cca-clinic-sprint__week span{display:block;margin:0 0 .65rem;color:#805b42;font:700 .72rem/1.4 Arial,sans-serif;letter-spacing:.15em;}
+.article .prose .cca-clinic-sprint__week b{display:block;margin:0 0 .6rem;color:#241a14;font:600 clamp(1.35rem,2.5vw,1.7rem)/1.2 Georgia,serif;}
+.article .prose .cca-clinic-sprint__week p{margin:0;color:#49382d;font-size:.96rem;line-height:1.6;}
+html[data-theme="dark"] .article .prose .cca-clinic-sprint__week{background:#2b2019;color:#f8eee5;}
+html[data-theme="dark"] .article .prose .cca-clinic-sprint__week span{color:#e4b992;}
+html[data-theme="dark"] .article .prose .cca-clinic-sprint__week b,html[data-theme="dark"] .article .prose .cca-clinic-sprint__week p{color:#f8eee5;}
+@media(max-width:620px){.article .prose .cca-clinic-sprint{grid-template-columns:1fr;}}
+</style>
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
   <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
   <h2 id="clinic-letter-title">“My posts are reaching people. How do I turn that attention into income?”</h2>
@@ -69,8 +80,11 @@ That is what can happen when a creator goes viral without a commercial pathway.
 Your content brings people in. But what happens after they arrive?
 
 <figure class="cca-editorial-figure">
-  <img src="/assets/img/blog/clarity-clinic-viral-station.svg" alt="The Viral Express illustration: a train carrying views and engagement arrives at a station, with a route leading through audience, intent and offer towards a revenue destination." loading="lazy" width="1600" height="1000">
-  <figcaption>THE VIRAL EXPRESS · Views are arrivals. Revenue needs a route. Original CCA illustration.</figcaption>
+  <div class="cca-editorial-art">
+    <img src="/assets/img/blog/clarity-clinic-viral-station.svg" alt="An editorial route map showing attention moving through audience, intent and offer before reaching a revenue destination." loading="lazy" width="1600" height="1000">
+    <span class="cca-editorial-art__brand"><img src="/assets/img/cca-logo-dark.png" alt="Confident Creator Academy" width="150" height="54" loading="lazy"></span>
+  </div>
+  <figcaption>THE VIRAL EXPRESS · Views are arrivals. Revenue needs a route.</figcaption>
 </figure>
 
 The first thing I would change is the question you're asking.
@@ -306,7 +320,6 @@ I would approach the next month as a structured experiment.
     <div class="cca-clinic-sprint__week"><span>WEEK 02</span><b>Choose</b><p>Select one revenue route and define one offer or partnership direction.</p></div>
     <div class="cca-clinic-sprint__week"><span>WEEK 03</span><b>Build</b><p>Create your portfolio or offer page, a clear CTA and a destination for interested people.</p></div>
     <div class="cca-clinic-sprint__week"><span>WEEK 04</span><b>Test</b><p>Publish bridge content, make relevant pitches or invite people to explore your offer. Measure real responses.</p></div>
-    <div class="cca-clinic-sprint__brand"><img src="/assets/img/cca-logo-dark.png" alt="Confident Creator Academy logo" width="150" height="55"><span>THE CLARITY CLINIC</span></div>
   </div>
   <figcaption>A practical first-month experiment. The objective is to gather commercial evidence, not manufacture overnight success.</figcaption>
 </figure>
@@ -364,7 +377,7 @@ Maybe you're struggling with positioning. Perhaps your content gets attention bu
 
 Whatever the question, you can bring it here.
 
-**The Clarity Clinic is CCA's anonymous advice and coaching feature.** Janet answers real audience questions through practical articles and video breakdowns, identifying the underlying problem and explaining what to do next.
+**The Clarity Clinic is CCA's anonymous advice and coaching feature.** Submit a question for a future edition, or explore the [Clarity Clinic overview](/clarity-clinic/) and [read every published edition](/blog/series/clarity-clinic/).
 
 You can submit a question even if you don't want your name or personal circumstances shared. Selected questions are edited and anonymised before publication. Some editions may also use illustrative or composite questions based on recurring audience challenges.
 

@@ -16,7 +16,10 @@ cms_entry: "#/collections/pages/entries/blogseries"
     <h1>The Clarity Clinic</h1>
     <p class="lead">Real questions about visibility, content, clients and business growth. Clear answers from Janet Gathuru.</p>
     <p class="meta">{% if posts.length %}{{ posts.length }} edition{% if posts.length != 1 %}s{% endif %}{% else %}New editions added as questions are answered{% endif %}</p>
-    <p><a class="btn" href="/clarity-clinic/">Submit a question &rarr;</a></p>
+    <div class="clinic-archive-actions">
+      <a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=The%20Clarity%20Clinic%20submission">Submit a question &rarr;</a>
+      <a class="btn btn--ghost" href="/clarity-clinic/">Learn more about The Clarity Clinic</a>
+    </div>
   </div>
 </section>
 <div class="wrap" style="padding-bottom:64px">
@@ -44,3 +47,12 @@ cms_entry: "#/collections/pages/entries/blogseries"
   </ul>
 </div>
 {% endif %}
+
+<style>
+.clinic-archive-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin:1.4rem 0 0;}
+.clinic-archive-actions .btn{margin:0;}
+.page-top--film .eyebrow{color:#f4c8a5!important;opacity:1!important;text-shadow:0 1px 8px rgba(0,0,0,.35);}
+.clinic-hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.25rem;}
+.clinic-hero-actions .btn{margin:0;}
+@media(max-width:600px){.clinic-archive-actions,.clinic-hero-actions{align-items:stretch;flex-direction:column}.clinic-archive-actions .btn,.clinic-hero-actions .btn{width:100%;text-align:center}}
+</style>
