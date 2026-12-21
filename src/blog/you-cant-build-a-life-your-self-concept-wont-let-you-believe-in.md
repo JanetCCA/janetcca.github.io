@@ -150,3 +150,21 @@ Be. Do. Have.
 *The Biblical Blueprint is a CCA editorial series exploring faith, life, leadership and growth through thoughtful reflections grounded in Scripture. Explore the [CCA Scripture Guide](/scripture-guide/) to find verses by topic and revisit passages featured across the series.*
 
 *Further reflection: [Hayley Mulenda on awareness and focus](https://youtu.be/W_lsJIuLwdc?si=jLYa8-3u8SMYPdYn).*
+
+<script>
+(() => {
+  const notes = document.querySelectorAll('.prose details.cca-inline-note');
+  if (!notes.length) return;
+  let pending = false;
+  const closeNotes = () => {
+    notes.forEach((note) => { note.open = false; });
+    pending = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(closeNotes);
+  }, { passive: true });
+  window.addEventListener('touchmove', closeNotes, { passive: true });
+})();
+</script>
