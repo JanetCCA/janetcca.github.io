@@ -107,6 +107,9 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
       <img class="logo logo--for-dark" src="{{ site.logo_dark or site.logo_light }}" alt="{{ site.logo_alt or site.name }}" width="459" height="164">
       {%- else %}<span class="brand__name">{{ site.name }}</span>{% endif %}
     </a>
+    <button class="site-search-trigger" type="button" data-search-open aria-label="Search the CCA website" title="Search the website">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
       <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -132,6 +135,21 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
     </nav>
   </div>
 </header>
+
+<div class="search-overlay" data-search-overlay hidden>
+  <button class="search-overlay__backdrop" type="button" data-search-close aria-label="Close search"></button>
+  <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-dialog__top"><p id="search-dialog-title">Search Confident Creator Academy</p><button type="button" class="search-dialog__close" data-search-close aria-label="Close search">&times;</button></div>
+    <form class="search-box" action="/search/" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" name="q" data-search-input placeholder="What would you like to know?" autocomplete="off" aria-label="Search the CCA website">
+      <button type="submit" aria-label="Submit search">Search</button>
+    </form>
+    <div class="search-dialog__suggestions" data-search-suggestions><p class="search-dialog__label">You could explore</p><div class="search-chips"><button type="button" data-search-prompt="How do I improve my online visibility?">Online visibility</button><button type="button" data-search-prompt="How can I attract more clients?">Getting clients</button><button type="button" data-search-prompt="How do I create a content strategy?">Content strategy</button></div></div>
+    <div class="search-dialog__matches" data-search-matches hidden></div>
+    <p class="search-dialog__foot">Search articles, resources, programmes and more.</p>
+  </section>
+</div>
 
 <main id="main">
 {{ content | safe }}
@@ -177,7 +195,8 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
 <a class="edit-fab" href="/admin/{{ cms_entry or '' }}" hidden data-edit-link>Edit this page</a>
 <a class="to-top" href="#main" data-to-top aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script>(function(){var b=document.querySelector("[data-calm-toggle]");if(!b)return;var h=document.documentElement;function sync(){var on=h.classList.contains("calm");b.setAttribute("aria-pressed",on?"true":"false");b.textContent="Calm mode: "+(on?"on":"off")}sync();b.addEventListener("click",function(){var on=h.classList.toggle("calm");try{localStorage.setItem("cca-calm",on?"1":"0")}catch(e){}sync()})})();</script>
-<script src="/assets/js/site.js?v=3" defer></script>
+<script src="/assets/js/site.js?v=4" defer></script>
+<script src="/assets/js/search.js?v=1" defer></script>
 <script src="/assets/js/read.js?v=5" defer></script>
 <script defer src="/assets/js/alive.js?v=18"></script>
 <script defer src="/assets/js/consent.js?v=1"></script>

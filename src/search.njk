@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Search
+seo_title: Search | Confident Creator Academy
+seo_description: Search Confident Creator Academy articles, resources, programmes and insights.
+noindex: true
+permalink: /search/index.html
+eleventyExcludeFromCollections: true
+---
+<section class="search-page section">
+  <div class="wrap search-page__wrap">
+    <p class="search-page__eyebrow">CCA Discovery</p>
+    <h1>What are you looking for?</h1>
+    <p class="search-page__intro">Explore ideas, practical guidance and resources from Confident Creator Academy.</p>
+    <form class="search-box search-box--page" action="/search/" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" name="q" data-search-page-input placeholder="Try ‘getting more clients’ or ‘content strategy’" autocomplete="off" aria-label="Search CCA content">
+      <button type="submit">Search</button>
+    </form>
+    <div class="search-page__status" data-search-status aria-live="polite">Loading the CCA library…</div>
+    <ol class="search-results" data-search-results></ol>
+    <section class="search-empty" data-search-empty hidden aria-labelledby="search-empty-title">
+      <span class="search-empty__mark" aria-hidden="true">?</span>
+      <p class="search-page__eyebrow">A new question for CCA</p>
+      <h2 id="search-empty-title">We haven't covered this one yet.</h2>
+      <p>We couldn't find a published page that answers your search right now. We've recorded this as an unanswered search so we can understand what visitors are looking for and consider creating something useful.</p>
+      <a class="btn" data-search-suggest href="mailto:hello@confidentcreatoracademy.com?subject=Suggest%20a%20CCA%20topic">Suggest this topic</a>
+      <p class="search-empty__note">In the meantime, try a different phrase or explore the <a href="/blog/">CCA blog</a> and <a href="/resources/">resources</a>.</p>
+    </section>
+    <section class="search-page__popular" data-search-popular>
+      <p class="search-dialog__label">Popular starting points</p>
+      <div class="search-chips"><a href="/search/?q=online%20visibility">Online visibility</a><a href="/search/?q=content%20strategy">Content strategy</a><a href="/search/?q=client%20conversion">Client conversion</a><a href="/search/?q=personal%20branding">Personal branding</a></div>
+    </section>
+  </div>
+</section>
+<script src="/assets/js/search.js?v=1" defer></script>
