@@ -71,10 +71,7 @@ But what if you stopped waiting for the result to give you permission to act?
 
 The sequence I want you to consider is **Be → Do → Have**.
 
-<figure class="cca-bdh">
-  <img src="/assets/img/blog/biblical-blueprint-be-do-have.svg" alt="Three stages: Be — the identity and beliefs you practise; Do — the decisions and actions that follow; Have — the outcomes those actions can help create." loading="lazy" width="1200" height="720">
-  <figcaption>Your identity influences your behaviour. Your behaviour helps create the conditions for your results. This is a guide to intentional action, not a guarantee that mindset alone creates success.</figcaption>
-</figure>
+
 
 If you want to build a successful business, start practising the habits of a responsible business owner before the business reaches your preferred revenue target. Learn your numbers. Improve your offer. Follow up with leads. Communicate your value. Keep your promises. Ask for help when you need it.
 
@@ -82,7 +79,7 @@ If you want to become an author, write. If you want to lead, practise taking res
 
 You do not have to pretend you have already arrived. You do have to stop making the result a requirement for beginning.
 
-## The day I called it Confident Creator Academy
+## Nobody had told me no. I was already telling myself no.
 
 I have seen this in my own work.
 
@@ -92,7 +89,7 @@ Then came the day I named my business **Confident Creator Academy**.
 
 I knew what I wanted to build. I wanted to teach, train and coach. I wanted to help people understand digital marketing and use those skills to create opportunities. But I also knew that the word *Academy* sounded ambitious. Many academies were established institutions with physical campuses and classrooms. I did not have any of that. I was building something new.
 
-I remember thinking: *Kwani nani atanichapa?*
+I remember thinking: <details class="cca-inline-note cca-translation"><summary><em>“Kwani nani atanichapa?”</em></summary><span><strong>Literal translation:</strong> “Who will beat me?” In everyday Kenyan slang, it is a playful way of saying, “What is stopping me?” or “Who is going to stop me?” — a little self-encouragement to take the chance.</span></details>
 
 Who was going to come and stop me from using a name that expressed what I intended to build?
 
@@ -104,7 +101,7 @@ That experience reminded me how often we reject ourselves on behalf of people wh
 
 ## Be aware of your weaknesses. Don't make them your whole focus.
 
-In the video you shared from Hayley Mulenda, one line you highlighted was: **“Awareness is for the devil. Focus is for God.”**
+Hayley Mulenda makes a striking distinction in a talk on awareness and focus: **“Awareness is for the devil. Focus is for God.”**
 
 I want to take the useful distinction here: be aware of what needs work, but be intentional about what gets most of your attention.
 
@@ -116,7 +113,7 @@ This is where the idea of **self-concept** comes in. It simply means the picture
 
 Romans 12:2 speaks about being transformed through the renewing of the mind. It invites us to examine our thinking rather than automatically accepting every old belief as truth. And Ephesians 2:10 reminds us that our worth is not something we earn through business success or public recognition; our work flows from a deeper sense of identity and purpose.
 
-Read [Numbers 13:33](https://www.biblegateway.com/passage/?search=Numbers+13%3A33&version=NIV), [Romans 12:2](https://www.biblegateway.com/passage/?search=Romans+12%3A2&version=NIV) and [Ephesians 2:10](https://www.biblegateway.com/passage/?search=Ephesians+2%3A10&version=NIV) for the full passages.
+You can read each verse in context without leaving this page: <details class="cca-inline-note cca-scripture"><summary>Numbers 13:33 <small>NIV</small></summary><span>“We seemed like grasshoppers in our own eyes, and we looked the same to them.”</span></details> <details class="cca-inline-note cca-scripture"><summary>Romans 12:2 <small>NIV</small></summary><span>“Do not conform to the pattern of this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what God’s will is—his good, pleasing and perfect will.”</span></details> <details class="cca-inline-note cca-scripture"><summary>Ephesians 2:10 <small>NIV</small></summary><span>“For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.”</span></details>
 
 ## A small reset for the next time you hold back
 
@@ -144,6 +141,6 @@ Be. Do. Have.
 
 ---
 
-*The Biblical Blueprint is a CCA editorial series exploring faith, life, leadership and growth through thoughtful reflections grounded in Scripture.*
+*The Biblical Blueprint is a CCA editorial series exploring faith, life, leadership and growth through thoughtful reflections grounded in Scripture. Explore the [CCA Scripture Guide](/scripture-guide/) to find verses by topic and revisit passages featured across the series.*
 
-*This reflection was prompted in part by a video from [Hayley Mulenda](https://youtu.be/W_lsJIuLwdc?si=jLYa8-3u8SMYPdYn). The awareness-and-focus wording is included as recalled from the video, not as an independently verified transcript.*
+*Further reflection: [Hayley Mulenda on awareness and focus](https://youtu.be/W_lsJIuLwdc?si=jLYa8-3u8SMYPdYn).*

@@ -1330,3 +1330,20 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
   [data-theme="dark"] .clinic-edition-card:hover { border-color: var(--c-peach); box-shadow: 0 0 0 1px var(--c-peach), 0 0 30px 2px rgba(252,205,172,.22), 0 16px 32px -16px rgba(0,0,0,.7); }
 }
 @media (prefers-reduced-motion: reduce) { .clinic-edition-card { transition: none !important; } }
+
+/* CCA inline Scripture and language notes */
+.cca-inline-note{display:inline-block;position:relative;vertical-align:baseline;margin:.08em .12em;color:var(--c-brown,#70452f)}
+.cca-inline-note>summary{display:inline;cursor:pointer;list-style:none;border-bottom:1px dotted currentColor;font-weight:600;text-underline-offset:.2em}
+.cca-inline-note>summary::-webkit-details-marker{display:none}
+.cca-inline-note>summary::after{content:" ⓘ";font-size:.68em;vertical-align:super;opacity:.68}
+.cca-inline-note>span{display:none;position:absolute;z-index:40;left:0;bottom:calc(100% + .65rem);width:min(420px,calc(100vw - 3rem));padding:1rem 1.1rem;border:1px solid var(--line-strong,#b78d70);border-radius:10px;background:var(--surface,#fffaf6);color:var(--text,#2a1d16);box-shadow:0 12px 32px rgba(45,25,14,.14);font-size:.92rem;line-height:1.55}
+.cca-inline-note[open]>span,.cca-inline-note:hover>span,.cca-inline-note:focus-within>span{display:block}
+.cca-inline-note small{margin-left:.3em;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.cca-translation{white-space:normal}
+.cca-scripture{margin:.3em .15em}
+.cca-guide-group{padding:1.5rem 0 1.7rem;border-bottom:1px solid var(--line,#d8c4b5)}
+.cca-guide-group h2{margin:.25rem 0 .5rem}
+.cca-guide-verse{margin-top:.55rem}
+.cca-guide-intro,.cca-guide-foot{max-width:68ch}
+.cca-resource-feature{margin-top:2.2rem;padding:1.5rem;border:1px solid var(--line-strong,#b78d70);border-radius:12px;background:var(--surface,#fffaf6)}
+.cca-resource-feature h2{margin:.25rem 0 .5rem}
