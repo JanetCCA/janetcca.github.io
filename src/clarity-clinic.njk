@@ -1,0 +1,168 @@
+---
+layout: layouts/base.njk
+permalink: /clarity-clinic/
+eleventyComputed:
+  seo_title: "The Clarity Clinic | Anonymous Business & Marketing Advice | CCA"
+  seo_description: "Have a question about visibility, content, clients, positioning or business growth? Submit it for anonymous publication and receive practical advice from Janet Gathuru."
+---
+<section class="page-top page-top--film" data-bgvid="clarity-clinic">
+  <div class="wrap">
+    <p class="meta">CONFIDENT CREATOR ACADEMY PRESENTS</p>
+    <h1>The Clarity Clinic.</h1>
+    <p class="lead">Bring the question you've been sitting with. Leave with a clearer way forward.</p>
+    <p class="meta">ANONYMOUS PUBLICATION · PRACTICAL STRATEGY · REAL ANSWERS</p>
+    <div class="clinic-hero-actions"><a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=The%20Clarity%20Clinic%20submission">Submit your question &rarr;</a><a class="btn btn--ghost" href="#clinic-latest-title">Explore recent answers</a></div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="prose">
+    <p class="eyebrow">A CCA ADVICE & COACHING FEATURE</p>
+    <h2>Sometimes you don't need another motivational post. You need someone to help you see the real problem.</h2>
+    <p>The Clarity Clinic is where Janet answers questions from professionals, creators, founders and business owners navigating the realities of building visibility, communicating value and growing a business.</p>
+    <p>We look beyond the surface-level question. We identify the underlying challenge, explain what's getting in the way and offer practical next steps.</p>
+    <h2>What can you ask about?</h2>
+    <ul>
+      <li>Positioning, personal branding and online visibility.</li>
+      <li>Content strategy, audience growth and engagement.</li>
+      <li>Turning attention into enquiries, sales and income.</li>
+      <li>Offers, client conversion and marketing systems.</li>
+      <li>Business decisions, professional opportunities and growth.</li>
+    </ul>
+    <h2>How it works</h2>
+    <ol>
+      <li>Send your question by email, beginning with <strong>Hey The Clarity Clinic...</strong></li>
+      <li>CCA reviews submissions and selects questions that can help the wider community.</li>
+      <li>Janet responds through an editorial article, a video breakdown or both.</li>
+      <li>We publish the question without identifying the person who sent it.</li>
+    </ol>
+    <div class="callout">
+      <h2>Your question. Your privacy.</h2>
+      <p>Questions are anonymised before publication. We may edit wording to remove identifying details while preserving the actual problem. Some editions may also be illustrative or composite questions based on recurring challenges; these will not be represented as direct submissions.</p>
+      <p>Your email address is visible to the CCA team when you write to us, but it will not be published. Please leave out private client information, confidential business details and anything you do not want us to see.</p>
+    </div>
+    <h2>Ask away.</h2>
+    <p>You don't need to have the perfect question. Tell us what's happening, what you've tried and what you are trying to achieve. The clearer the context, the more useful the answer can be.</p>
+    <p><a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=The%20Clarity%20Clinic%20submission">Email hello@confidentcreatoracademy.com &rarr;</a></p>
+    <p><em>Start your email with "Hey The Clarity Clinic..."</em></p>
+  </div>
+</section>
+<section class="wrap section clinic-latest" aria-labelledby="clinic-latest-title">
+  <div class="clinic-latest__heading">
+    <div><p class="eyebrow">FROM THE CLINIC</p><h2 id="clinic-latest-title">Recent questions. Clearer next steps.</h2><p>Explore practical answers to the questions professionals and creators are asking.</p></div>
+    <a class="btn btn--ghost" href="/blog/series/clarity-clinic/">View all editions &rarr;</a>
+  </div>
+  {%- for seriesItem in collections.seriesList %}{% if seriesItem.slug == "clarity-clinic" and seriesItem.posts.length %}
+  <div class="clinic-carousel" aria-label="Recent Clarity Clinic editions">
+    <div class="clinic-carousel__track">
+      {%- for p in seriesItem.posts %}
+      <article class="clinic-edition-card">
+        {%- if p.data.featured_image %}<img class="clinic-edition-card__image" src="{{ p.data.featured_image }}" alt="{{ p.data.featured_alt or p.data.title }}" loading="lazy">{% endif %}
+        <p class="eyebrow">THE CLARITY CLINIC · EDITION {{ loop.index }}</p>
+        <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+        <p>{{ p.data.excerpt or (p | excerpt) }}</p>
+        <a class="clinic-edition-card__link" href="{{ p.url }}">Read the answer &rarr;</a>
+      </article>
+      {%- endfor %}
+      {%- for p in seriesItem.posts %}
+      <article class="clinic-edition-card" aria-hidden="true">
+        {%- if p.data.featured_image %}<img class="clinic-edition-card__image" src="{{ p.data.featured_image }}" alt="" loading="lazy">{% endif %}
+        <p class="eyebrow">THE CLARITY CLINIC · EDITION {{ loop.index }}</p>
+        <h3>{{ p.data.title }}</h3>
+        <p>{{ p.data.excerpt or (p | excerpt) }}</p>
+        <span class="clinic-edition-card__link">Explore the edition</span>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}{% endfor %}
+</section>
+<style>
+/* The Clarity Clinic page: tighter editorial rhythm, without changing the house style. */
+.clinic-hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:1rem;margin-top:1.5rem;}
+.clinic-hero-actions .btn{margin:0;}
+.page-top--film + section.wrap.section{padding-top:2.25rem;padding-bottom:1.25rem;}
+.page-top--film + section.wrap.section .prose>.eyebrow{margin:0 0 .9rem;}
+.page-top--film + section.wrap.section .prose>.eyebrow + h2{margin-top:0;margin-bottom:1.15rem;}
+.page-top--film + section.wrap.section .prose>h2{margin-top:2.1rem;margin-bottom:.9rem;}
+.page-top--film + section.wrap.section .prose>.eyebrow + h2{margin-top:0;}
+.page-top--film + section.wrap.section .prose>.callout{margin:1.5rem 0 2rem;padding:2rem clamp(1.35rem,4vw,2.5rem);}
+.page-top--film + section.wrap.section .prose>.callout h2{margin:0 0 .8rem;}
+.page-top--film + section.wrap.section .prose>.callout p{margin:.75rem 0 0;}
+.page-top--film + section.wrap.section .prose>.callout p+p{margin-top:1rem;}
+.page-top--film + section.wrap.section .prose>h2:has(+p em){margin-top:1.7rem;}
+.page-top--film + section.wrap.section .prose>p:has(+p em){margin-bottom:.45rem;}
+.page-top--film + section.wrap.section .prose>p:has(+p em)+p{margin-top:.45rem;}
+.clinic-latest{overflow:hidden;border-top:1px solid rgba(174,127,98,.28);padding-top:2rem;padding-bottom:2.5rem;}
+.clinic-latest__heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.5rem;}
+.clinic-latest__heading>div{max-width:680px;}
+.clinic-latest__heading h2{margin:.25rem 0 .75rem;}
+.clinic-latest__heading p{margin:0;}
+.clinic-carousel{overflow-x:auto;overflow-y:hidden;position:relative;padding:8px 0 20px;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;}
+.clinic-carousel::-webkit-scrollbar{display:none;}
+.clinic-carousel.is-dragging{cursor:grabbing;user-select:none;}
+.clinic-carousel__track{display:flex;align-items:stretch;gap:1.25rem;width:max-content;will-change:scroll-position;}
+.clinic-edition-card__image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;margin:0 0 1rem;border:1px solid rgba(244,200,165,.28);}
+.clinic-edition-card{flex:0 0 min(78vw,430px);min-height:260px;padding:clamp(1.35rem,3vw,2rem);border:1px solid rgba(174,127,98,.42);border-radius:12px;background:#211711;color:#fff4e8;display:flex;flex-direction:column;align-items:flex-start;}
+.clinic-edition-card .eyebrow{color:#f4c8a5!important;font-size:.7rem;letter-spacing:.13em;}
+.clinic-edition-card h3{margin:.5rem 0 .8rem;color:#fff4e8;font-size:clamp(1.35rem,2.5vw,1.8rem);line-height:1.2;}
+.clinic-edition-card h3 a{color:inherit;text-decoration:none;}
+.clinic-edition-card h3 a:hover{text-decoration:underline;text-underline-offset:4px;}
+.clinic-edition-card p:not(.eyebrow){color:#e7d4c5;line-height:1.6;}
+.clinic-edition-card__link{margin-top:auto;padding-top:1rem;color:#f4c8a5;font-weight:600;}
+@media(max-width:700px){
+  .clinic-hero-actions{gap:.85rem;margin-top:1.35rem;}
+  .clinic-hero-actions .btn{width:auto;max-width:100%;}
+  .page-top--film + section.wrap.section{padding-top:1.5rem;padding-bottom:1rem;}
+  .page-top--film + section.wrap.section .prose>.callout{margin:1.25rem 0 1.5rem;padding:1.6rem 1.25rem;}
+  .clinic-latest{padding-top:1.5rem;padding-bottom:2rem;}
+  .clinic-latest__heading{display:block;margin-bottom:1rem;}
+  .clinic-latest__heading .btn{margin-top:1rem;}
+  .clinic-edition-card{flex-basis:84vw;min-height:285px;}
+}
+@media(prefers-reduced-motion:reduce){.clinic-carousel{scroll-behavior:auto;}}
+</style>
+<script>
+(() => {
+  const carousel = document.querySelector('.clinic-carousel');
+  const track = carousel?.querySelector('.clinic-carousel__track');
+  if (!carousel || !track || carousel.dataset.ready === 'true') return;
+  carousel.dataset.ready = 'true';
+  let frame = 0, previous = 0, interactionUntil = 0, dragging = false, startX = 0, startScroll = 0, moved = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const halfWidth = () => track.scrollWidth / 2;
+  const tick = (now) => {
+    if (!previous) previous = now;
+    const elapsed = Math.min(40, now - previous);
+    previous = now;
+    if (!reduceMotion && !dragging && now > interactionUntil && !document.hidden) {
+      carousel.scrollLeft += elapsed * 0.065;
+      const loopWidth = halfWidth();
+      if (loopWidth > 0 && carousel.scrollLeft >= loopWidth) carousel.scrollLeft -= loopWidth;
+    }
+    frame = window.requestAnimationFrame(tick);
+  };
+  frame = window.requestAnimationFrame(tick);
+  const stopBriefly = () => { interactionUntil = performance.now() + 1800; };
+  carousel.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragging = true; moved = false; startX = event.clientX; startScroll = carousel.scrollLeft;
+    carousel.classList.add('is-dragging'); stopBriefly();
+    if (event.pointerType === 'mouse') carousel.setPointerCapture(event.pointerId);
+  });
+  carousel.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    if (moved) { carousel.scrollLeft = startScroll - dx; stopBriefly(); }
+  });
+  const endDrag = () => { dragging = false; carousel.classList.remove('is-dragging'); stopBriefly(); };
+  carousel.addEventListener('pointerup', endDrag);
+  carousel.addEventListener('pointercancel', endDrag);
+  carousel.addEventListener('lostpointercapture', endDrag);
+  carousel.addEventListener('click', (event) => {
+    if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
+  }, true);
+  carousel.addEventListener('wheel', stopBriefly, {passive:true});
+  document.addEventListener('visibilitychange', () => { previous = 0; });
+})();
+</script>
