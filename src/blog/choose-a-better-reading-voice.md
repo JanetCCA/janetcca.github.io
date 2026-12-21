@@ -3,7 +3,7 @@ title: "How to Choose a Better Reading Voice on Your Device"
 kind: article
 status: published
 date: 2026-12-21T00:01:00+03:00
-category: "Using CCA"
+category: "Inside CCA"
 excerpt: "Amara uses the voices available on your device. Learn how to find, install and choose a clearer English voice on iPhone, Android, Mac and Windows."
 seo_title: "How to Choose a Better Reading Voice on Your Device | CCA"
 seo_description: "A simple guide to finding and changing text-to-speech voices on iPhone, Android, Mac and Windows so you can enjoy listening to CCA articles with Amara."

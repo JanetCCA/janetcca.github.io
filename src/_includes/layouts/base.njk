@@ -92,7 +92,7 @@ html.calm .ld,.ld-skip .ld{display:none}
 if(h.classList.contains("calm")||matchMedia("(prefers-reduced-motion: reduce)").matches){l.className+=" ld--gone";return}
 var t=seen?0.7:1.5;l.style.setProperty("--ld-t",t+"s");h.classList.add("ld-lock");
 var t0=Date.now(),loaded=d.readyState==="complete",done=0;
-function out(){if(done)return;done=1;l.classList.add("ld--out");h.classList.remove("ld-lock");setTimeout(function(){l.classList.add("ld--gone")},1000)}
+function out(){if(done)return;done=1;l.classList.add("ld--out");h.classList.remove("ld-lock");setTimeout(function(){l.classList.add("ld--gone");window.dispatchEvent(new Event("cca:loader-finished"))},1000)}
 function check(){var wait=t*1000+250-(Date.now()-t0);if(wait>0)setTimeout(check,wait);else out()}
 if(loaded)check();else addEventListener("load",function(){loaded=true;check()});
 setTimeout(out,3600);
@@ -179,7 +179,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
 <script>(function(){var b=document.querySelector("[data-calm-toggle]");if(!b)return;var h=document.documentElement;function sync(){var on=h.classList.contains("calm");b.setAttribute("aria-pressed",on?"true":"false");b.textContent="Calm mode: "+(on?"on":"off")}sync();b.addEventListener("click",function(){var on=h.classList.toggle("calm");try{localStorage.setItem("cca-calm",on?"1":"0")}catch(e){}sync()})})();</script>
 <script src="/assets/js/site.js?v=3" defer></script>
 <script src="/assets/js/read.js?v=5" defer></script>
-<script defer src="/assets/js/alive.js?v=17"></script>
+<script defer src="/assets/js/alive.js?v=18"></script>
 <script defer src="/assets/js/consent.js?v=1"></script>
 <script defer src="/assets/js/gloss.js?v=2"></script>
   <script defer src="/assets/js/reveal.js"></script>
