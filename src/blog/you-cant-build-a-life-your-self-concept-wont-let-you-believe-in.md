@@ -1,9 +1,9 @@
 ---
-title: "Why You Keep Holding Back in Your Business, Even When You Know What to Do"
+title: "Why Coaches and Consultants Hold Back in Business, Even When They Know What to Do"
 kind: article
 status: published
 date: 2026-12-21T09:00:00+03:00
-excerpt: "You have the skills, the ideas and the business knowledge. So why do you still hesitate to put yourself out there? The answer may begin with how you see yourself."
+excerpt: "For coaches, consultants, trainers and service-based business owners who have the expertise to grow but still struggle with self-doubt, visibility and putting themselves out there."
 category: Personal growth & faith
 series: The Biblical Blueprint
 post_tags:
@@ -19,8 +19,8 @@ featured_alt: "The Be, Do, Have framework showing how identity shapes action and
 featured_caption: "Be. Do. Have. The order matters."
 show_toc: true
 seo:
-  seo_title: "Why You Keep Holding Back in Business | CCA"
-  seo_description: "Have the skills to grow your business but keep doubting yourself? Explore how self-belief shapes your decisions, confidence and actions through faith and the Be, Do, Have framework."
+  seo_title: "Why Coaches and Consultants Hold Back in Business | CCA"
+  seo_description: "Why do coaches, consultants, trainers and service-based business owners hold back despite having the skills to grow? Explore self-doubt, confidence and practical action through faith and the Be, Do, Have framework."
 ---
 
 You know you should put your business out there, but you keep postponing it.
