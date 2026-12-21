@@ -16,15 +16,23 @@ eleventyComputed:
     <h1>{{ p.title }}</h1>
     {%- if p.subtitle %}<p class="prog__sub">{{ p.subtitle }}</p>{% endif %}
     <p class="lead">{{ p.summary }}</p>
+    {%- if p.title != "From Expertise to Clients" %}
     <div class="programme-hero__urgency">
       {%- if p.capacity_note %}<p>{{ p.capacity_note }}</p>{% endif %}
       {%- if p.earlybird_note %}<p>{{ p.earlybird_note }}</p>{% endif %}
     </div>
+    {%- endif %}
     {%- if p | canRegister %}<div class="btns" style="margin-top:22px"><a class="btn" href="{{ p.register_url }}" rel="noopener">{{ p.register_label or "Register" }}</a></div>{% endif %}
   </div>
 </section>
 
 <main class="wrap programme-body">
+  {%- if p.title == "From Expertise to Clients" %}
+  <aside class="programme-offer-note" aria-label="Cohort and pricing">
+    {%- if p.capacity_note %}<p class="programme-offer-note__capacity">{{ p.capacity_note }}</p>{% endif %}
+    {%- if p.earlybird_note %}<p class="programme-offer-note__pricing">{{ p.earlybird_note }}</p>{% endif %}
+  </aside>
+  {%- endif %}
   <div class="programme-info-grid">
     {%- if p.audience %}
     <section class="programme-info-card" aria-labelledby="programme-audience">
@@ -58,7 +66,7 @@ eleventyComputed:
       <p>Build your organic content system first. Put it into practice before moving on to Meta Ads.</p>
     </div>
     {%- if p.sessions[0].part %}
-    <div class="programme-roadmap">
+    <div class="programme-roadmap programme-roadmap--sequential">
       <section class="programme-part" aria-labelledby="programme-part-one">
         <div class="programme-part__heading">
           <div><p class="programme-part__eyebrow">PART 1</p><h3 id="programme-part-one">Organic content</h3></div>

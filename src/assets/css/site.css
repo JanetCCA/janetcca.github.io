@@ -1722,3 +1722,77 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
   .mc__panel .btns { align-items: stretch; }
   .mc__panel .btns .btn { min-width: 0; }
 }
+
+
+/* 2027 From Expertise to Clients — requested final, page-scoped refinements */
+.programme-roadmap--sequential .programme-session-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.programme-roadmap--sequential .programme-session-card {
+  padding: 22px 24px;
+}
+.programme-roadmap--sequential .programme-session-card__meta {
+  top: 22px;
+  right: 24px;
+  color: var(--text-2);
+  font-family: var(--f-heading);
+  font-size: .88rem;
+  font-weight: 500;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.programme-roadmap--sequential .programme-session-card__when {
+  margin-right: 170px !important;
+}
+.programme-offer-note {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--c-tan);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.programme-offer-note p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.programme-offer-note__capacity {
+  color: var(--heading);
+  font-weight: 650;
+}
+.programme-offer-note__pricing {
+  color: var(--text);
+  white-space: pre-line;
+}
+[data-theme="dark"] .programme-info-card__eyebrow,
+[data-theme="dark"] .programme-part__eyebrow {
+  color: #e7bd9b;
+}
+.mc .registration-pill {
+  background: #e8f4e7;
+  border-color: #6f9e73;
+  color: #174b2b;
+  font-weight: 750;
+}
+.mc .registration-pill::before { background: #28733b; }
+.mc__facts { margin-top: 14px; }
+[data-theme="dark"] .mc .registration-pill {
+  background: #203b2a;
+  border-color: #83b58b;
+  color: #eff9ef;
+}
+[data-theme="dark"] .mc .registration-pill::before { background: #a5e0ae; }
+@media (max-width: 700px) {
+  .programme-roadmap--sequential .programme-session-card__meta {
+    position: static;
+    justify-content: flex-end;
+    margin: 0 0 10px;
+  }
+  .programme-roadmap--sequential .programme-session-card__when {
+    margin: 0 0 8px !important;
+  }
+}
