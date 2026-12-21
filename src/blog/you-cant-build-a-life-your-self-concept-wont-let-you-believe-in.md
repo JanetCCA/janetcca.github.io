@@ -2,7 +2,7 @@
 title: "Why Coaches and Consultants Hold Back in Business, Even When They Know What to Do"
 kind: article
 status: published
-date: 2026-09-14T09:00:00+03:000
+date: 2026-09-14T09:00:00+03:00
 excerpt: "For coaches, consultants, trainers and service-based business owners who have the expertise to grow but still struggle with self-doubt, visibility and putting themselves out there."
 category: Personal growth & faith
 series: The Biblical Blueprint
