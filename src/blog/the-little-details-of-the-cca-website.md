@@ -2,7 +2,7 @@
 title: "The Little Details That Make the CCA Website Different"
 kind: article
 status: published
-date: 2026-12-21T09:00:00+03:00
+date: 2026-12-21T02:00:00+03:00
 category: "Inside CCA"
 excerpt: "Those little floating icons on the CCA website are intentional. Here is the thinking behind the playful details and how to explore them."
 seo_title: "The Little Details That Make the CCA Website Different | CCA"
