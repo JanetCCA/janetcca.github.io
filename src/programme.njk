@@ -120,7 +120,7 @@ eleventyComputed:
     </div>
     <div class="programme-purchase__details">
       {%- if p.start_date %}<h3>Starts</h3><p>{{ p.start_date | dateLong }}</p>{% endif %}
-      {%- if p.pricing %}<h3>Investment</h3><p>{{ p.pricing }}</p>{% endif %}
+      {%- if p.pricing_lines and p.pricing_lines.length %}<h3>Investment</h3><ul class="programme-pricing-lines">{% for line in p.pricing_lines %}<li{% if line.class %} class="{{ line.class }}"{% endif %}><strong>{{ line.label }}:</strong> {{ line.text }}</li>{% endfor %}</ul>{% elif p.pricing %}<h3>Investment</h3><p>{{ p.pricing }}</p>{% endif %}
       <div class="btns">
         {%- if p | canRegister %}<a class="btn" href="{{ p.register_url }}" rel="noopener">{{ p.register_label or "Register" }}</a>{% endif %}
         <a class="btn btn--ghost" href="/contact/?type=programme">Ask a question</a>
