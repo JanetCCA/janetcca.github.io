@@ -53,7 +53,7 @@
     carousel.addEventListener('mouseenter', function () { pause(1200); });
     carousel.addEventListener('mouseleave', function () { pause(350); });
     carousel.addEventListener('focusin', function () { pause(2200); });
-    carousel.addEventListener('scroll', function () { pause(1300); }, { passive: true });
+    carousel.addEventListener('wheel', function () { pause(1300); }, { passive: true });
     carousel.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true; moved = false; startX = e.clientX; startScroll = carousel.scrollLeft; pause(2200);
