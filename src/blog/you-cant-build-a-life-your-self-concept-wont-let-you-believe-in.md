@@ -14,9 +14,6 @@ post_tags:
   - faith and business
   - confidence
 featured: true
-featured_image: /assets/img/blog/biblical-blueprint-be-do-have.svg
-featured_alt: "The Be, Do, Have framework showing how identity shapes action and outcomes."
-featured_caption: "Be. Do. Have. The order matters."
 show_toc: true
 seo:
   seo_title: "Why Coaches and Consultants Hold Back in Business | CCA"
