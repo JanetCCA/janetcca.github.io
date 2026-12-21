@@ -1707,3 +1707,18 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
   .programme-hero__urgency { padding: 15px 17px; }
   .learn-feature-callout__actions .btn { width: 100%; }
 }
+
+
+/* Homepage masterclass feature: clearer urgency hierarchy and unmistakable Details action */
+.mc__urgency { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; margin-top: 18px; padding: 14px 0; border: 0; border-top: 1px solid rgba(252,205,172,.42); border-bottom: 1px solid rgba(252,205,172,.42); border-left: 0; border-radius: 0; background: transparent; }
+.mc__urgency p { margin: 0; color: #fff0e3; font-size: .98rem; line-height: 1.5; }
+.mc__urgency p:first-child { color: #fff8f1; font-weight: 650; }
+.mc__urgency p + p { margin-top: 0; color: #f2d7c2; }
+.mc__panel .btn--light { background: #f4d6bd; border-color: #f4d6bd; color: #302016; font-weight: 700; }
+.mc__panel .btn--light:hover { background: #fff8f1; border-color: #fff8f1; color: #302016; }
+.mc__panel .btn--tan { background: transparent; border: 2px solid #e4b88f; color: #fff0e3; font-weight: 700; }
+.mc__panel .btn--tan:hover { background: #e4b88f; border-color: #e4b88f; color: #302016; }
+@media (max-width: 700px) {
+  .mc__panel .btns { align-items: stretch; }
+  .mc__panel .btns .btn { min-width: 0; }
+}
