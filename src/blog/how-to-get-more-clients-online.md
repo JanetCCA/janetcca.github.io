@@ -2,8 +2,7 @@
 title: "How to Get More Clients Online: A Practical Guide for Consultants and Service Businesses"
 kind: article
 status: published
-date: 2026-12-21T04:00:00+03:00
-excerpt: "Getting more clients online is not simply about posting more often. Build a clear path that helps the right people discover your expertise, understand your offer and feel confident enquiring."
+date: 2026-05-12T09:00:00+03:00ng more clients online is not simply about posting more often. Build a clear path that helps the right people discover your expertise, understand your offer and feel confident enquiring."
 category: Content to clients
 series: The Visibility Edit
 post_tags:

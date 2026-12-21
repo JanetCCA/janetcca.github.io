@@ -2,8 +2,7 @@
 title: "Personal Branding for Professionals: Build a Reputation That Creates Opportunities"
 kind: article
 status: published
-date: 2026-12-21T04:20:00+03:00
-excerpt: "Personal branding is not about becoming an online personality. It is about making your expertise, perspective and professional reputation recognisable to the people you want to reach."
+date: 2026-06-23T09:00:00+03:00nal branding is not about becoming an online personality. It is about making your expertise, perspective and professional reputation recognisable to the people you want to reach."
 category: Visibility & positioning
 series: The Visibility Edit
 post_tags:

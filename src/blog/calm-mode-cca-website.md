@@ -2,8 +2,7 @@
 title: "Calm Mode: A Quieter Way to Browse the CCA Website"
 kind: article
 status: published
-date: 2026-12-21T02:05:00+03:00
-category: "Inside CCA"
+date: 2026-10-22T09:00:00+03:00nside CCA"
 excerpt: "Prefer browsing without the floating icons? Calm Mode lets you switch off the playful movement on the CCA website while keeping the content available."
 seo_title: "Calm Mode: A Quieter Way to Browse the CCA Website | CCA"
 seo_description: "Learn what Calm Mode does on the Confident Creator Academy website, where to find it and how to switch the floating icons off or back on."

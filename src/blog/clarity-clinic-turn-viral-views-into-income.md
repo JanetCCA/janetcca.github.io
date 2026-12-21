@@ -2,8 +2,7 @@
 title: "Your Posts Are Going Viral. So How Do You Turn Views Into Income?"
 kind: article
 status: published
-date: 2026-12-21T05:00:00+03:00
-excerpt: "Viral views can create opportunity, but attention alone does not pay the bills. Learn how to identify the right audience, choose a revenue model and build a clear path from content to income."
+date: 2026-10-11T09:00:00+03:00n create opportunity, but attention alone does not pay the bills. Learn how to identify the right audience, choose a revenue model and build a clear path from content to income."
 category: Content to clients
 series: The Clarity Clinic
 post_tags:

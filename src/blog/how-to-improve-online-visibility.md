@@ -2,8 +2,7 @@
 title: "How to Improve Online Visibility: A Guide for Consultants and Small Businesses"
 kind: article
 status: published
-date: 2026-12-21T04:10:00+03:00
-excerpt: "Online visibility is not just about being active on social media. Learn how to become easier to find, understand and trust across the digital touchpoints that matter to your audience."
+date: 2026-04-28T09:00:00+03:00nline visibility is not just about being active on social media. Learn how to become easier to find, understand and trust across the digital touchpoints that matter to your audience."
 category: Visibility & positioning
 series: The Visibility Edit
 post_tags:

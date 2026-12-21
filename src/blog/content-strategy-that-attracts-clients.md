@@ -2,8 +2,7 @@
 title: "How to Create a Content Strategy That Attracts the Right Clients"
 kind: article
 status: published
-date: 2026-12-21T04:30:00+03:00
-excerpt: "A useful content strategy starts with your audience and business objectives, not a list of post ideas. Learn how to plan content that attracts, educates, builds trust and creates a path to enquiry."
+date: 2026-07-07T09:00:00+03:00ntent strategy starts with your audience and business objectives, not a list of post ideas. Learn how to plan content that attracts, educates, builds trust and creates a path to enquiry."
 category: Content strategy
 series: The Visibility Edit
 post_tags:
