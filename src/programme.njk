@@ -79,10 +79,10 @@ eleventyComputed:
         </div>
       </section>
 
-      <aside class="programme-implementation" aria-label="Implementation window between Part 1 and Part 2">
+      <section class="programme-implementation" aria-labelledby="programme-implementation-title">
         <div class="programme-implementation__date"><p class="programme-part__eyebrow">BETWEEN THE TWO PARTS</p><p>16–19 January 2027</p></div>
-        <div><h3>Implementation window</h3><p>{{ p.sessions_note }}</p></div>
-      </aside>
+        <div><h3 id="programme-implementation-title">Implementation window</h3><p>{{ p.sessions_note }}</p></div>
+      </section>
 
       <section class="programme-part programme-part--second" aria-labelledby="programme-part-two">
         <div class="programme-part__heading">

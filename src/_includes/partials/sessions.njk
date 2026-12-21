@@ -18,10 +18,10 @@
     </div>
     {%- endif %}
   </li>
-  {%- if compact and n == 4 and mc.sessions_note %}
-  <li class="session-implementation">
+  {%- if compact and n == 4 and mc.slug == "from-expertise-to-clients" %}
+  <li class="session-implementation" role="presentation">
     <p class="session-implementation__eyebrow">Implementation window · 16–19 January 2027</p>
-    <p>{{ mc.sessions_note }}</p>
+    <p>{{ mc.sessions_note or "Apply your Part 1 content system at your own pace, with light WhatsApp check-ins, before moving into Meta Ads." }}</p>
   </li>
   {%- endif %}
 {%- endfor %}
