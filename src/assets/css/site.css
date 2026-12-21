@@ -1319,3 +1319,14 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 .search-page__popular { margin-top: 28px; }
 @media (max-width: 860px) { .site-head .site-search-trigger { margin-left: auto; } .site-head .theme-toggle { order: 4; } .site-head .menu-toggle { order: 5; } }
 @media (max-width: 560px) { .search-overlay { padding: 12px; } .search-dialog { padding: 18px; border-radius: 15px; } .search-box { gap: 8px; padding-left: 12px; } .search-box button { padding: 0 13px; } .search-box input { font-size: .96rem; } .search-page { padding-top: 48px; } .search-box--page { flex-wrap: wrap; padding: 12px; } .search-box--page input { min-height: 42px; } .search-box--page button { width: 100%; } }
+
+
+/* CCA editorial loop carousel: use the same restrained hover language as Start Here. */
+.cca-loop-carousel { cursor: grab; touch-action: pan-x; overscroll-behavior-x: contain; }
+.cca-loop-carousel.is-dragging { cursor: grabbing; user-select: none; }
+.clinic-edition-card { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease; }
+@media (hover: hover) {
+  .clinic-edition-card:hover { transform: translateY(-5px); border-color: var(--c-brown); box-shadow: 0 0 0 1px var(--c-brown), 0 0 28px 3px color-mix(in srgb, var(--c-peach) 55%, transparent), 0 16px 32px -16px color-mix(in srgb, var(--c-brown) 45%, transparent); }
+  [data-theme="dark"] .clinic-edition-card:hover { border-color: var(--c-peach); box-shadow: 0 0 0 1px var(--c-peach), 0 0 30px 2px rgba(252,205,172,.22), 0 16px 32px -16px rgba(0,0,0,.7); }
+}
+@media (prefers-reduced-motion: reduce) { .clinic-edition-card { transition: none !important; } }

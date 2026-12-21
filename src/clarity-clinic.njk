@@ -5,7 +5,7 @@ eleventyComputed:
   seo_title: "The Clarity Clinic | Anonymous Business & Marketing Advice | CCA"
   seo_description: "Have a question about visibility, content, clients, positioning or business growth? Submit it for anonymous publication and receive practical advice from Janet Gathuru."
 ---
-<section class="page-top page-top--film" data-bgvid="clarity-clinic">
+<section class="page-top page-top--film" data-bgvid="start">
   <div class="wrap">
     <p class="meta">CONFIDENT CREATOR ACADEMY PRESENTS</p>
     <h1>The Clarity Clinic.</h1>
@@ -52,7 +52,7 @@ eleventyComputed:
     <a class="btn btn--ghost" href="/blog/series/clarity-clinic/">View all editions &rarr;</a>
   </div>
   {%- for seriesItem in collections.seriesList %}{% if seriesItem.slug == "clarity-clinic" and seriesItem.posts.length %}
-  <div class="clinic-carousel" aria-label="Recent Clarity Clinic editions">
+  <div class="clinic-carousel cca-loop-carousel" data-cca-carousel aria-label="Recent Clarity Clinic editions">
     <div class="clinic-carousel__track">
       {%- for p in seriesItem.posts %}
       <article class="clinic-edition-card">
@@ -63,21 +63,13 @@ eleventyComputed:
         <a class="clinic-edition-card__link" href="{{ p.url }}">Read the answer &rarr;</a>
       </article>
       {%- endfor %}
-      {%- for p in seriesItem.posts %}
-      <article class="clinic-edition-card" aria-hidden="true">
-        {%- if p.data.featured_image %}<img class="clinic-edition-card__image" src="{{ p.data.featured_image }}" alt="" loading="lazy">{% endif %}
-        <p class="eyebrow">THE CLARITY CLINIC · EDITION {{ loop.index }}</p>
-        <h3>{{ p.data.title }}</h3>
-        <p>{{ p.data.excerpt or (p | excerpt) }}</p>
-        <span class="clinic-edition-card__link">Explore the edition</span>
-      </article>
-      {%- endfor %}
     </div>
   </div>
   {%- endif %}{% endfor %}
 </section>
 <style>
 /* The Clarity Clinic page: tighter editorial rhythm, without changing the house style. */
+.page-top--film.bgvid--start{padding-top:clamp(42px,8vh,80px);}
 .clinic-hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:1rem;margin-top:1.5rem;}
 .clinic-hero-actions .btn{margin:0;}
 .page-top--film + section.wrap.section{padding-top:2.25rem;padding-bottom:1.25rem;}
@@ -119,50 +111,4 @@ eleventyComputed:
   .clinic-latest__heading .btn{margin-top:1rem;}
   .clinic-edition-card{flex-basis:84vw;min-height:285px;}
 }
-@media(prefers-reduced-motion:reduce){.clinic-carousel{scroll-behavior:auto;}}
 </style>
-<script>
-(() => {
-  const carousel = document.querySelector('.clinic-carousel');
-  const track = carousel?.querySelector('.clinic-carousel__track');
-  if (!carousel || !track || carousel.dataset.ready === 'true') return;
-  carousel.dataset.ready = 'true';
-  let frame = 0, previous = 0, interactionUntil = 0, dragging = false, startX = 0, startScroll = 0, moved = false;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const halfWidth = () => track.scrollWidth / 2;
-  const tick = (now) => {
-    if (!previous) previous = now;
-    const elapsed = Math.min(40, now - previous);
-    previous = now;
-    if (!reduceMotion && !dragging && now > interactionUntil && !document.hidden) {
-      carousel.scrollLeft += elapsed * 0.065;
-      const loopWidth = halfWidth();
-      if (loopWidth > 0 && carousel.scrollLeft >= loopWidth) carousel.scrollLeft -= loopWidth;
-    }
-    frame = window.requestAnimationFrame(tick);
-  };
-  frame = window.requestAnimationFrame(tick);
-  const stopBriefly = () => { interactionUntil = performance.now() + 1800; };
-  carousel.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    dragging = true; moved = false; startX = event.clientX; startScroll = carousel.scrollLeft;
-    carousel.classList.add('is-dragging'); stopBriefly();
-    if (event.pointerType === 'mouse') carousel.setPointerCapture(event.pointerId);
-  });
-  carousel.addEventListener('pointermove', (event) => {
-    if (!dragging) return;
-    const dx = event.clientX - startX;
-    if (Math.abs(dx) > 5) moved = true;
-    if (moved) { carousel.scrollLeft = startScroll - dx; stopBriefly(); }
-  });
-  const endDrag = () => { dragging = false; carousel.classList.remove('is-dragging'); stopBriefly(); };
-  carousel.addEventListener('pointerup', endDrag);
-  carousel.addEventListener('pointercancel', endDrag);
-  carousel.addEventListener('lostpointercapture', endDrag);
-  carousel.addEventListener('click', (event) => {
-    if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
-  }, true);
-  carousel.addEventListener('wheel', stopBriefly, {passive:true});
-  document.addEventListener('visibilitychange', () => { previous = 0; });
-})();
-</script>

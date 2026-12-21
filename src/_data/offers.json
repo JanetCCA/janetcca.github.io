@@ -55,6 +55,21 @@
       "show": true
     },
     {
+      "id": "clarity-clinic",
+      "stage": "Start free",
+      "name": "The Clarity Clinic",
+      "text": "Get practical answers to questions about visibility, content, clients and business growth.",
+      "status": "live",
+      "cta_label": "Learn more",
+      "cta_url": "/clarity-clinic/",
+      "use_booking": false,
+      "show_on": [
+        "post",
+        "ladder"
+      ],
+      "show": true
+    },
+    {
       "id": "webinar",
       "stage": "Start free",
       "name": "Free webinars",
