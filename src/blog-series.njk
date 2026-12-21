@@ -8,6 +8,24 @@ permalink: "/blog/series/{{ s.slug }}/"
 cms_entry: "#/collections/pages/entries/blogseries"
 ---
 {%- set posts = s.posts %}
+{% if s.slug == "clarity-clinic" %}
+<section class="page-top page-top--film" data-bgvid="series-clarity-clinic">
+  <div class="wrap">
+    <p class="meta"><a href="/blog/#series-h">&larr; All series</a></p>
+    <p class="eyebrow">ANONYMOUS QUESTIONS · PRACTICAL ANSWERS</p>
+    <h1>Clarity Clinic</h1>
+    <p class="lead">Real questions about visibility, content, clients and business growth. Clear answers from Janet Gathuru.</p>
+    <p class="meta">{% if posts.length %}{{ posts.length }} edition{% if posts.length != 1 %}s{% endif %}{% else %}New editions added as questions are answered{% endif %}</p>
+    <p><a class="btn" href="/clarity-clinic/">Submit a question &rarr;</a> <a class="btn btn--ghost" href="/clarity-clinic/">How the Clarity Clinic works</a></p>
+  </div>
+</section>
+<div class="wrap" style="padding-bottom:64px">
+  <section aria-labelledby="clinic-editions">
+    <h2 class="sec" id="clinic-editions">The editions</h2>
+    {% include "partials/post-list.njk" %}
+  </section>
+</div>
+{% else %}
 <section class="page-top page-top--film" data-bgvid="series-{{ s.slug }}">
   <div class="wrap">
     <p class="meta"><a href="/blog/#series-h">&larr; All series</a></p>
@@ -25,3 +43,4 @@ cms_entry: "#/collections/pages/entries/blogseries"
     {%- endif %}{% endfor %}
   </ul>
 </div>
+{% endif %}
