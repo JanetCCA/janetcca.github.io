@@ -6,7 +6,7 @@
     <a class="post-card__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" width="440" height="330"></a>
     {%- endif %}
     <div>
-      <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | dateLong }}</time><span>{{ p.content | readingTime }} min read</span>{% if p.data.case_study.service %}<a class="meta__tag" href="/case-studies/?service={{ p.data.case_study.service | slug }}">{{ p.data.case_study.service }}</a>{% elif p.data.series %}<a class="meta__tag" href="/blog/series/{{ p.data.series | slug }}/">{{ p.data.series }}</a>{% elif p.data.category %}<a class="meta__tag" href="/blog/category/{{ p.data.category | slug }}/">{{ p.data.category }}</a>{% endif %}</p>
+      <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | dateLong }}</time><span>{{ p.content | readingTime }} min read</span>{% if p.data.case_study.service %}<a class="meta__tag" href="/case-studies/?service={{ p.data.case_study.service | slug }}">{{ p.data.case_study.service }}</a>{% elif p.data.series %}<a class="meta__tag" href="{% if p.data.series == 'The Clarity Clinic' %}/blog/series/clarity-clinic/{% else %}/blog/series/{{ p.data.series | slug }}/{% endif %}">{{ p.data.series }}</a>{% elif p.data.category %}<a class="meta__tag" href="/blog/category/{{ p.data.category | slug }}/">{{ p.data.category }}</a>{% endif %}</p>
       <h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
       <p>{{ p | excerpt }}</p>
     </div>
