@@ -4,6 +4,9 @@ kind: article
 status: published
 date: 2026-04-16T09:00:00+03:00
 excerpt: "If people cannot quickly understand who you help, what problem you solve and why your approach matters, your expertise is harder to recognise and act on."
+featured_image: /assets/img/blog/clarity-clinic-editorial-lens.webp
+featured_alt: "A clear optical lens catching warm light, a visual metaphor for bringing a business question into focus."
+featured_caption: "A clearer view changes the next step."
 category: Visibility & Positioning
 series: The Clarity Clinic
 post_tags:

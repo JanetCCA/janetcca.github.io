@@ -4,6 +4,9 @@ kind: article
 status: published
 date: 2026-11-07T09:00:00+03:00
 excerpt: "A positive reaction is not yet buying intent. Find the missing information, confidence and next step that can help an interested person move towards an enquiry."
+featured_image: /assets/img/blog/clarity-clinic-editorial-lens.webp
+featured_alt: "A clear optical lens catching warm light, a visual metaphor for bringing a business question into focus."
+featured_caption: "A clearer view changes the next step."
 category: Leads & Client Conversion
 series: The Clarity Clinic
 post_tags:

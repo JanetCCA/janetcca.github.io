@@ -4,6 +4,9 @@ kind: article
 status: published
 date: 2026-06-08T09:00:00+03:00
 excerpt: "A call to action is not a destination by itself. Choose the next step based on the question a potential client needs answered and the conversation you are ready to have."
+featured_image: /assets/img/blog/clarity-clinic-editorial-lens.webp
+featured_alt: "A clear optical lens catching warm light, a visual metaphor for bringing a business question into focus."
+featured_caption: "A clearer view changes the next step."
 category: Leads & Client Conversion
 series: The Clarity Clinic
 post_tags:

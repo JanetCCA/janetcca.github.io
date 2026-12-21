@@ -4,6 +4,9 @@ kind: article
 status: published
 date: 2026-08-11T09:00:00+03:00
 excerpt: "Your profile is not a biography archive. It is a decision point where visitors should quickly understand your relevance, your offer and the next step."
+featured_image: /assets/img/blog/clarity-clinic-editorial-lens.webp
+featured_alt: "A clear optical lens catching warm light, a visual metaphor for bringing a business question into focus."
+featured_caption: "A clearer view changes the next step."
 category: Visibility & Positioning
 series: The Clarity Clinic
 post_tags:

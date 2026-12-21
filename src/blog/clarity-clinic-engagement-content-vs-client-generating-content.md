@@ -4,6 +4,9 @@ kind: article
 status: published
 date: 2026-07-19T09:00:00+03:00
 excerpt: "Engagement content invites a response. Client-generating content helps the right people understand a problem, recognise your expertise and take a relevant next step."
+featured_image: /assets/img/blog/clarity-clinic-editorial-lens.webp
+featured_alt: "A clear optical lens catching warm light, a visual metaphor for bringing a business question into focus."
+featured_caption: "A clearer view changes the next step."
 category: Authority Content & Strategy
 series: The Clarity Clinic
 post_tags:

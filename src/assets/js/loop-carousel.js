@@ -1,4 +1,4 @@
-/* CCA loop carousel: continuous only when the complete set does not fit. */
+/* CCA loop carousel: seamless, gap-aware three-copy loop with touch/drag support. */
 (function () {
   'use strict';
   var selectors = '[data-cca-carousel]';
@@ -8,35 +8,46 @@
     if (!track) return;
     carousel.dataset.ccaCarouselReady = '1';
     var originals = Array.prototype.slice.call(track.children).filter(function (el) { return !el.hasAttribute('data-cca-clone'); });
-    var clones = [], baseWidth = 0, looping = false, raf = 0, last = 0, pauseUntil = 0, dragging = false, startX = 0, startScroll = 0, moved = false;
+    var clones = [], cycleWidth = 0, looping = false, raf = 0, last = 0, pauseUntil = 0, dragging = false, startX = 0, startScroll = 0, moved = false;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var speed = 27; // pixels per second: calm, but visibly moving
+    var speed = 27;
     function removeClones() { clones.forEach(function (el) { el.remove(); }); clones = []; }
-    function measureBase() {
-      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
-      return originals.reduce(function (sum, el) { return sum + el.getBoundingClientRect().width; }, 0) + Math.max(0, originals.length - 1) * gap;
+    function measureCycle() {
+      var style = getComputedStyle(track);
+      var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0;
+      return originals.reduce(function (sum, el) { return sum + el.getBoundingClientRect().width; }, 0) + gap * originals.length;
+    }
+    function cloneSet() {
+      var frag = document.createDocumentFragment();
+      originals.forEach(function (el) {
+        var clone = el.cloneNode(true);
+        clone.setAttribute('data-cca-clone', '');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('inert', '');
+        clone.querySelectorAll('a,button,[tabindex]').forEach(function (node) { node.setAttribute('tabindex', '-1'); });
+        clone.querySelectorAll('img').forEach(function (img) { img.alt = ''; });
+        frag.appendChild(clone); clones.push(clone);
+      });
+      return frag;
     }
     function makeClones() {
       removeClones();
-      originals.forEach(function (el) { el.removeAttribute('data-cca-original'); });
-      baseWidth = measureBase();
-      var viewport = carousel.clientWidth;
-      looping = !reduce && originals.length > 1 && baseWidth > viewport + 2;
+      cycleWidth = measureCycle();
+      looping = !reduce && originals.length > 1 && cycleWidth > 0;
       carousel.dataset.looping = looping ? 'true' : 'false';
       if (!looping) { carousel.scrollLeft = 0; return; }
-      var count = Math.max(1, Math.ceil(viewport / baseWidth));
-      for (var i = 0; i < count; i++) {
-        originals.forEach(function (el) {
-          var clone = el.cloneNode(true);
-          clone.setAttribute('data-cca-clone', '');
-          clone.setAttribute('aria-hidden', 'true');
-          clone.setAttribute('inert', '');
-          clone.querySelectorAll('a,button,[tabindex]').forEach(function (node) { node.setAttribute('tabindex', '-1'); });
-          clone.querySelectorAll('img').forEach(function (img) { img.alt = ''; });
-          track.appendChild(clone); clones.push(clone);
-        });
-      }
-      carousel.scrollLeft = 0;
+      var copies = Math.max(1, Math.ceil(carousel.clientWidth / cycleWidth) + 1);
+      var before = document.createDocumentFragment();
+      for (var i = 0; i < copies; i++) before.appendChild(cloneSet());
+      track.insertBefore(before, track.firstChild);
+      for (var j = 0; j < copies; j++) track.appendChild(cloneSet());
+      carousel.scrollLeft = cycleWidth;
+    }
+    function normalise() {
+      if (!looping || dragging) return;
+      var x = carousel.scrollLeft;
+      if (x < cycleWidth) carousel.scrollLeft = x + cycleWidth;
+      else if (x >= cycleWidth * 2) carousel.scrollLeft = x - cycleWidth;
     }
     function pause(ms) { pauseUntil = performance.now() + (ms || 1400); }
     function tick(now) {
@@ -44,12 +55,13 @@
       var dt = Math.min(50, now - last); last = now;
       if (looping && !dragging && now >= pauseUntil && !document.hidden) {
         carousel.scrollLeft += speed * dt / 1000;
-        if (carousel.scrollLeft >= baseWidth) carousel.scrollLeft -= baseWidth;
+        if (carousel.scrollLeft >= cycleWidth * 2) carousel.scrollLeft -= cycleWidth;
       }
       raf = requestAnimationFrame(tick);
     }
     function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); } }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    carousel.addEventListener('scroll', normalise, { passive: true });
     carousel.addEventListener('mouseenter', function () { pause(1200); });
     carousel.addEventListener('mouseleave', function () { pause(350); });
     carousel.addEventListener('focusin', function () { pause(2200); });
@@ -66,7 +78,7 @@
       if (Math.abs(dx) > 5) moved = true;
       if (moved) carousel.scrollLeft = startScroll - dx;
     });
-    function endDrag() { dragging = false; carousel.classList.remove('is-dragging'); pause(1000); }
+    function endDrag() { if (!dragging) return; dragging = false; carousel.classList.remove('is-dragging'); normalise(); pause(1000); }
     carousel.addEventListener('pointerup', endDrag);
     carousel.addEventListener('pointercancel', endDrag);
     carousel.addEventListener('lostpointercapture', endDrag);
