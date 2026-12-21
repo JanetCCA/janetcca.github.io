@@ -1393,3 +1393,18 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 
 /* Desktop inline notes are hover/focus previews; dismiss them when the pointer leaves. */
 @media (hover:hover) and (pointer:fine) { .cca-inline-note[open]:not(:hover):not(:focus-within) > span { display:none; } }
+
+
+/* Article inline notes: always stay centred in the viewport, never create horizontal page overflow. */
+.prose, .prose * { min-width:0; }
+.prose { overflow-wrap:anywhere; }
+.cca-inline-note { color:var(--c-brown); }
+.cca-inline-note > span { position:fixed !important; left:50% !important; right:auto !important; top:50% !important; bottom:auto !important; transform:translate(-50%,-50%) !important; width:min(420px,calc(100vw - 32px)) !important; max-width:calc(100vw - 32px) !important; max-height:min(70vh,520px); overflow-y:auto; box-sizing:border-box; z-index:1000; }
+[data-theme="dark"] .cca-inline-note, [data-theme="dark"] .cca-inline-note > summary { color:var(--c-peach,#f4c8a5) !important; }
+[data-theme="dark"] .cca-inline-note > summary { border-bottom-color:rgba(244,200,165,.8) !important; }
+[data-theme="dark"] .cca-inline-note > summary::after { color:var(--c-peach,#f4c8a5); opacity:1; }
+[data-theme="dark"] .cca-inline-note > span { color:#fff4e8 !important; background:#2a1d16 !important; border:1.5px solid #d9a77f !important; box-shadow:0 16px 42px rgba(0,0,0,.42) !important; }
+.article-inline-graphic--be-do-have { width:100%; max-width:860px; margin:2rem auto 2.4rem; }
+.article-inline-graphic--be-do-have img { display:block; width:100%; height:auto; border-radius:14px; }
+.article-inline-graphic--be-do-have figcaption { margin-top:.65rem; text-align:center; color:var(--text-2); font-size:.92rem; }
+@media (max-width:600px) { .article-inline-graphic--be-do-have { margin:1.5rem auto 2rem; } .cca-inline-note > span { width:calc(100vw - 32px) !important; max-width:calc(100vw - 32px) !important; } }

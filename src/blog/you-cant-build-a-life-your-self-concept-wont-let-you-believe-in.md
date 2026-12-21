@@ -17,7 +17,6 @@ featured: true
 featured_image: /assets/img/blog/biblical-blueprint-be-do-have.svg
 featured_alt: "The Be, Do, Have framework showing how identity shapes action and outcomes."
 featured_caption: "Be. Do. Have. The order matters."
-hide_featured_image_in_article: true
 show_toc: true
 seo:
   seo_title: "Why You Keep Holding Back in Your Business | CCA"
@@ -40,7 +39,7 @@ One sees the opportunity and immediately thinks: *I'm probably not ready. What i
 
 The other knows they still have things to learn, but thinks: *I have something valuable to offer. I can prepare, ask questions and figure out what I don't know.* They make the call, send the proposal and give themselves a chance.
 
-Neither is guaranteed a yes. Business has real challenges: competition, limited resources, economic conditions and timing. But the way each person sees themselves affects the actions they take — and those actions affect the opportunities they create.
+Neither is guaranteed a yes. Business has real challenges: competition, limited resources, economic conditions and timing. But the way each person sees themselves affects the actions they take. Those actions affect the opportunities they create.
 
 This is why confidence is not just about feeling good. It can influence whether you speak up, charge appropriately, follow through, recover from rejection and keep showing up.
 
@@ -73,6 +72,12 @@ But what if you stopped waiting for the result to give you permission to act?
 The sequence I want you to consider is **Be → Do → Have**.
 
 
+<figure class="article-inline-graphic article-inline-graphic--be-do-have">
+  <img src="/assets/img/blog/biblical-blueprint-be-do-have.svg" alt="The Be, Do, Have framework: begin with identity, take aligned action, and create the conditions for outcomes." loading="lazy" width="1200" height="720">
+  <figcaption>Be. Do. Have. The order matters.</figcaption>
+</figure>
+
+
 
 If you want to build a successful business, start practising the habits of a responsible business owner before the business reaches your preferred revenue target. Learn your numbers. Improve your offer. Follow up with leads. Communicate your value. Keep your promises. Ask for help when you need it.
 
@@ -90,7 +95,7 @@ Then came the day I named my business **Confident Creator Academy**.
 
 I knew what I wanted to build. I wanted to teach, train and coach. I wanted to help people understand digital marketing and use those skills to create opportunities. But I also knew that the word *Academy* sounded ambitious. Many academies were established institutions with physical campuses and classrooms. I did not have any of that. I was building something new.
 
-I remember thinking: <details name="cca-inline-note" class="cca-inline-note cca-translation"><summary><em>“Kwani nani atanichapa?”</em></summary><span><strong>Literal translation:</strong> “Who will beat me?” In everyday Kenyan slang, it is a playful way of saying, “What is stopping me?” or “Who is going to stop me?” — a little self-encouragement to take the chance.</span></details>
+I remember thinking: <details name="cca-inline-note" class="cca-inline-note cca-translation"><summary><em>“Kwani nani atanichapa?”</em></summary><span><strong>Literal translation:</strong> “Who will beat me?” In everyday Kenyan slang, it is a playful way of saying, “What is stopping me?” or “Who is going to stop me?”; a little self-encouragement to take the chance.</span></details>
 
 Who was going to come and stop me from using a name that expressed what I intended to build?
 
@@ -110,7 +115,7 @@ If your sales skills need improving, acknowledge that and practise. If you strug
 
 But do not turn “I need to improve my sales” into “I'm terrible at business”. Do not turn “I'm still learning” into “I have nothing valuable to offer”. One is an honest assessment. The other is a limiting identity you keep rehearsing.
 
-This is where the idea of **self-concept** comes in. It simply means the picture you carry of yourself — what you believe about who you are, what you can do and what is possible for you. That picture can influence the choices you make long before anyone else gets a say.
+This is where the idea of **self-concept** comes in. It simply means the picture you carry of yourself; what you believe about who you are, what you can do and what is possible for you. That picture can influence the choices you make long before anyone else gets a say.
 
 Romans 12:2 speaks about being transformed through the renewing of the mind. It invites us to examine our thinking rather than automatically accepting every old belief as truth. And Ephesians 2:10 reminds us that our worth is not something we earn through business success or public recognition; our work flows from a deeper sense of identity and purpose.
 
@@ -134,7 +139,7 @@ You can take every course on business, marketing, leadership or personal develop
 
 The goal is not to fake success or ignore reality. It is to stop waiting for success to give you permission to become more courageous, disciplined and intentional.
 
-The next time you catch yourself thinking, *People like me don't do things like that*, ask whether it is actually true — or simply a story you have repeated for so long that it sounds like a fact.
+The next time you catch yourself thinking, *People like me don't do things like that*, ask whether it is actually true; or simply a story you have repeated for so long that it sounds like a fact.
 
 **Be the person who is willing to do the work. Do the work consistently. Give the results room to follow.**
 
