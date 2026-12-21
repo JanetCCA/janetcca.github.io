@@ -23,14 +23,14 @@ og_type: article
   </header>
   </div>
 </section>
-{% if series == "Clarity Clinic" %}<style>
+{% if series == "The Clarity Clinic" %}<style>
 .article .prose figure.cca-editorial-figure{margin:2.5rem auto 3rem;max-width:100%;}
 .article .prose figure.cca-editorial-figure>img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;border-radius:12px;}
 .article .prose figure.cca-editorial-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
 .article .prose figure.cca-editorial-figure figcaption::after{content:"";display:block;width:142px;height:46px;flex:0 0 142px;background:url("/assets/img/cca-logo-dark.png") center/contain no-repeat;}
 </style>{% endif %}
 <article class="article wrap">
-  {%- if featured_image and series != "Clarity Clinic" %}
+  {%- if featured_image and series != "The Clarity Clinic" %}
   <figure class="article__hero">
     <img src="{{ featured_image }}" alt="{{ featured_alt or '' }}" width="1600" height="900" fetchpriority="high">
     {%- if featured_caption %}<figcaption>{{ featured_caption }}</figcaption>{% endif %}
