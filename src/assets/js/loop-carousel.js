@@ -57,7 +57,7 @@
     function tick(now) {
       if (!last) last = now;
       var dt = Math.min(50, now - last); last = now;
-      if (!reduce && !dragging && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+      if (!reduce && !dragging && !document.hidden) {
         position += speed * dt / 1000;
         if (position >= base + cycleWidth) position -= cycleWidth;
         paint();

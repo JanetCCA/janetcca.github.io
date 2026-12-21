@@ -59,7 +59,7 @@ html.calm .ld,.ld-skip .ld{display:none}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261221i">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261221j">
 {%- if page.url == "/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -87,7 +87,7 @@ html.calm .ld,.ld-skip .ld{display:none}
 <script src="https://t.contentsquare.net/uxa/852959493bb30.js" defer></script>
 </head>
 <body>
-<div class="ld" id="ld" aria-hidden="true"><div class="ld__in"><div class="ld__logo"></div><span class="ld__line"></span></div></div>
+{% if page.url != "/clarity-clinic/" %}<div class="ld" id="ld" aria-hidden="true"><div class="ld__in"><div class="ld__logo"></div><span class="ld__line"></span></div></div>
 <script>(function(){var d=document,h=d.documentElement,l=d.getElementById("ld");if(!l)return;var seen=0;try{seen=sessionStorage.getItem("cca-ld")==="1";sessionStorage.setItem("cca-ld","1")}catch(e){}
 if(h.classList.contains("calm")||matchMedia("(prefers-reduced-motion: reduce)").matches){l.className+=" ld--gone";return}
 var t=seen?0.7:1.5;l.style.setProperty("--ld-t",t+"s");h.classList.add("ld-lock");
@@ -98,7 +98,7 @@ if(loaded)check();else addEventListener("load",function(){loaded=true;check()});
 setTimeout(out,3600);
 addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gone");h.classList.remove("ld-lock")}});
 })();</script>
-<a class="skip" href="#main">Skip to content</a>
+{% endif %}\n<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/">
