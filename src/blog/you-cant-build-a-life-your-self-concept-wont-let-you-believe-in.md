@@ -2,7 +2,7 @@
 title: "Why You Keep Holding Back in Your Business, Even When You Know What to Do"
 kind: article
 status: published
-date: 2026-12-21T12:30:00+03:00
+date: 2026-12-21T09:00:00+03:00
 excerpt: "You have the skills, the ideas and the business knowledge. So why do you still hesitate to put yourself out there? The answer may begin with how you see yourself."
 category: Personal growth & faith
 series: The Biblical Blueprint
