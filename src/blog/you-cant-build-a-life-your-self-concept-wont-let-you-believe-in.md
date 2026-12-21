@@ -1,0 +1,1 @@
+@REMOTE:/mnt/files/mex/biblical-blueprint/article.md
