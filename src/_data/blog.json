@@ -1,32 +1,18 @@
 {
   "seo_title": "Blog and series | Confident Creator Academy",
-  "seo_description": "Four series from Confident Creator Academy: visibility, client acquisition, AI in marketing, and faith and leadership. Practical reading for experts.",
+  "seo_description": "Explore CCA's editorial series on visibility, client acquisition, content strategy, AI in marketing, and faith and leadership. Practical reading, anonymous advice and useful frameworks for experts and founders.",
   "heading": "The Blog.",
-  "intro": "Four ongoing series on visibility, client acquisition, AI in marketing, and faith and leadership. Start with the series that fits where you are.",
+  "intro": "Explore our ongoing editorial series, practical guides and Clarity Clinic answers on visibility, content, clients, business growth and more. Start with the questions that matter to you.",
   "empty_text": "The first articles are on their way.",
   "posts_per_page": 10,
   "categories": [
-    {
-      "name": "Positioning and personal branding"
-    },
-    {
-      "name": "Content to clients"
-    },
-    {
-      "name": "Social media marketing"
-    },
-    {
-      "name": "AI in digital marketing"
-    },
-    {
-      "name": "Building authority online"
-    },
-    {
-      "name": "Inside CCA"
-    },
-    {
-      "name": "How-to Guides"
-    }
+    {"name": "Positioning and personal branding"},
+    {"name": "Content to clients"},
+    {"name": "Social media marketing"},
+    {"name": "AI in digital marketing"},
+    {"name": "Building authority online"},
+    {"name": "Inside CCA"},
+    {"name": "How-to Guides"}
   ],
   "series_heading": "Read by series",
   "latest_heading": "Latest articles"
