@@ -40,7 +40,7 @@ html[data-theme="dark"] .article .prose .clinic-letter__eyebrow,html[data-theme=
 .article .prose h2#janet-says{margin-top:3rem;padding-top:1.2rem;border-top:1px solid rgba(198,155,117,.35);font-family:Georgia,serif;letter-spacing:.01em;}
 </style>{% endif %}
 <article class="article wrap">
-  {%- if featured_image and series != "The Clarity Clinic" %}
+  {%- if featured_image and series != "The Clarity Clinic" and not hide_featured_image_in_article %}
   <figure class="article__hero">
     <img src="{{ featured_image }}" alt="{{ featured_alt or '' }}" width="1600" height="900" fetchpriority="high">
     {%- if featured_caption %}<figcaption>{{ featured_caption }}</figcaption>{% endif %}
