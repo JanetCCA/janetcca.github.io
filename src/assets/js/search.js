@@ -53,6 +53,13 @@
     });
   }
 
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-search-result]");
+    if (!a || typeof window.gtag !== "function") return;
+    var q = String(a.getAttribute("data-search-query") || "").slice(0, 100).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]").replace(/(?:\+?\d[\d .()\-]{7,}\d)/g, "[phone]");
+    window.gtag("event", "select_content", { content_type: "cca_search_result", item_id: a.getAttribute("href"), search_term: q });
+  });
+
   var pageInput = document.querySelector("[data-search-page-input]");
   var results = document.querySelector("[data-search-results]");
   var status = document.querySelector("[data-search-status]");

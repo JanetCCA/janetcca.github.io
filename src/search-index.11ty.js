@@ -13,7 +13,7 @@ export default class {
       .filter((item) => {
         const url = item && item.url;
         const d = item && item.data ? item.data : {};
-        return !!url && url.startsWith("/") && !blocked.some((prefix) => url.startsWith(prefix)) && d.noindex !== true && d.eleventyExcludeFromCollections !== true && url !== "/404.html" && !url.endsWith(".xml") && !url.endsWith(".txt");
+        return !!url && url.startsWith("/") && !blocked.some((prefix) => url.startsWith(prefix)) && d.noindex !== true && d.eleventyExcludeFromCollections !== true && url !== "/404.html" && !url.endsWith(".xml") && !url.endsWith(".txt") && !url.endsWith(".json");
       })
       .map((item) => {
         const d = item.data || {};
