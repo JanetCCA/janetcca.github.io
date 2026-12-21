@@ -367,7 +367,7 @@ You can submit a question even if you don't want your name or personal circumsta
 
 To protect your privacy, leave out sensitive identifying details. Your email address will be visible to the CCA team, but it will never be published with your question.
 
-<a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=Clarity%20Clinic%20submission">Send your question to the The Clarity Clinic &rarr;</a>
+<a class="btn" href="mailto:hello@confidentcreatoracademy.com?subject=The%20Clarity%20Clinic%20submission">Send your question to the The Clarity Clinic &rarr;</a>
 
 *Start your message with: "Hey The Clarity Clinic..."*
 
