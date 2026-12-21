@@ -56,6 +56,7 @@ eleventyComputed:
     <div class="clinic-carousel__track">
       {%- for p in seriesItem.posts %}
       <article class="clinic-edition-card">
+        {%- if p.data.featured_image %}<img class="clinic-edition-card__image" src="{{ p.data.featured_image }}" alt="{{ p.data.featured_alt or p.data.title }}" loading="lazy">{% endif %}
         <p class="eyebrow">THE CLARITY CLINIC · EDITION {{ loop.index }}</p>
         <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
         <p>{{ p.data.excerpt or (p | excerpt) }}</p>
@@ -64,6 +65,7 @@ eleventyComputed:
       {%- endfor %}
       {%- for p in seriesItem.posts %}
       <article class="clinic-edition-card" aria-hidden="true">
+        {%- if p.data.featured_image %}<img class="clinic-edition-card__image" src="{{ p.data.featured_image }}" alt="" loading="lazy">{% endif %}
         <p class="eyebrow">THE CLARITY CLINIC · EDITION {{ loop.index }}</p>
         <h3>{{ p.data.title }}</h3>
         <p>{{ p.data.excerpt or (p | excerpt) }}</p>
@@ -83,6 +85,7 @@ eleventyComputed:
 .clinic-carousel{overflow:hidden;position:relative;padding:8px 0 20px;}
 .clinic-carousel__track{display:flex;gap:1.25rem;width:max-content;animation:clinic-drift 48s linear infinite;}
 .clinic-carousel:hover .clinic-carousel__track,.clinic-carousel:focus-within .clinic-carousel__track{animation-play-state:paused;}
+.clinic-edition-card__image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;margin:0 0 1rem;border:1px solid rgba(244,200,165,.28);}
 .clinic-edition-card{flex:0 0 min(78vw,430px);min-height:260px;padding:clamp(1.35rem,3vw,2rem);border:1px solid rgba(174,127,98,.42);border-radius:12px;background:#211711;color:#fff4e8;display:flex;flex-direction:column;align-items:flex-start;}
 .clinic-edition-card .eyebrow{color:#f4c8a5!important;font-size:.7rem;letter-spacing:.13em;}
 .clinic-edition-card h3{margin:.5rem 0 .8rem;color:#fff4e8;font-size:clamp(1.35rem,2.5vw,1.8rem);line-height:1.2;}
