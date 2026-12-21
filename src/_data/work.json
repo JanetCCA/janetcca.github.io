@@ -1,16 +1,8 @@
 {
   "seo_title": "Work with us | Confident Creator Academy",
-  "seo_description": "Speaking, moderating, team training, strategy consultations, audits, strategy development and coaching in social media and content marketing from Confident Creator Academy, led by Founder and CEO Janet Gathuru.",
+  "seo_description": "Explore CCA strategy and advisory, speaking and event facilitation, and training and development services for professionals, teams and organisations.",
   "heading": "Strategy, speaking and training for professionals, teams and organisations.",
   "intro": "CCA helps professionals, teams and organisations communicate their value clearly, strengthen their digital presence and create meaningful opportunities. Our strategy, speaking and training work is led by our founder, Janet Gathuru.",
-  "topics_heading": "Speaking topics",
-  "topics": [
-    "Positioning and personal branding",
-    "Turning content into clients",
-    "AI in digital marketing",
-    "Building authority online",
-    "Trust and authenticity in the age of AI"
-  ],
   "engagements_heading": "Recent engagements",
   "engagements": [],
   "delivery": {
@@ -61,6 +53,14 @@
           "name": "Moderating",
           "text": "Panels, fireside chats and live conversations on digital marketing, hosted so the discussion stays on track and the audience leaves with something they can use."
         }
+      ],
+      "topics_heading": "Speaking topics",
+      "topics": [
+        "Positioning and personal branding",
+        "Turning content into clients",
+        "AI in digital marketing",
+        "Building authority online",
+        "Trust and authenticity in the age of AI"
       ]
     },
     {

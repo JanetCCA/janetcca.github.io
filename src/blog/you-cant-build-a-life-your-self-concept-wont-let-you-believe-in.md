@@ -90,7 +90,7 @@ Then came the day I named my business **Confident Creator Academy**.
 
 I knew what I wanted to build. I wanted to teach, train and coach. I wanted to help people understand digital marketing and use those skills to create opportunities. But I also knew that the word *Academy* sounded ambitious. Many academies were established institutions with physical campuses and classrooms. I did not have any of that. I was building something new.
 
-I remember thinking: <details class="cca-inline-note cca-translation"><summary><em>“Kwani nani atanichapa?”</em></summary><span><strong>Literal translation:</strong> “Who will beat me?” In everyday Kenyan slang, it is a playful way of saying, “What is stopping me?” or “Who is going to stop me?” — a little self-encouragement to take the chance.</span></details>
+I remember thinking: <details name="cca-inline-note" class="cca-inline-note cca-translation"><summary><em>“Kwani nani atanichapa?”</em></summary><span><strong>Literal translation:</strong> “Who will beat me?” In everyday Kenyan slang, it is a playful way of saying, “What is stopping me?” or “Who is going to stop me?” — a little self-encouragement to take the chance.</span></details>
 
 Who was going to come and stop me from using a name that expressed what I intended to build?
 
@@ -114,7 +114,7 @@ This is where the idea of **self-concept** comes in. It simply means the picture
 
 Romans 12:2 speaks about being transformed through the renewing of the mind. It invites us to examine our thinking rather than automatically accepting every old belief as truth. And Ephesians 2:10 reminds us that our worth is not something we earn through business success or public recognition; our work flows from a deeper sense of identity and purpose.
 
-You can read each verse in context without leaving this page: <details class="cca-inline-note cca-scripture"><summary>Numbers 13:33 <small>NIV</small></summary><span>“We seemed like grasshoppers in our own eyes, and we looked the same to them.”</span></details> <details class="cca-inline-note cca-scripture"><summary>Romans 12:2 <small>NIV</small></summary><span>“Be transformed by the renewing of your mind.” The verse calls us to examine the thinking we have absorbed instead of accepting every old belief as truth.</span></details> <details class="cca-inline-note cca-scripture"><summary>Ephesians 2:10 <small>NIV</small></summary><span>“For we are God’s handiwork.” The verse goes on to connect that identity with the good work we are created to do.</span></details>
+You can read each verse in context without leaving this page: <details name="cca-inline-note" class="cca-inline-note cca-scripture"><summary>Numbers 13:33 <small>NIV</small></summary><span>“We seemed like grasshoppers in our own eyes, and we looked the same to them.”</span></details> <details name="cca-inline-note" class="cca-inline-note cca-scripture"><summary>Romans 12:2 <small>NIV</small></summary><span>“Be transformed by the renewing of your mind.” The verse calls us to examine the thinking we have absorbed instead of accepting every old belief as truth.</span></details> <details name="cca-inline-note" class="cca-inline-note cca-scripture"><summary>Ephesians 2:10 <small>NIV</small></summary><span>“For we are God’s handiwork.” The verse goes on to connect that identity with the good work we are created to do.</span></details>
 
 ## A small reset for the next time you hold back
 

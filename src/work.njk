@@ -13,24 +13,32 @@ cms_entry: "#/collections/pages/entries/work"
   </div>
 </section>
 
-<section class="wrap section--tight" aria-label="Services">
+<section class="wrap section--tight work-page" aria-label="Services">
+  <div class="work-groups" aria-label="Explore how to work with CCA">
   {%- for group in work.groups %}
-  <section class="svc-group" aria-labelledby="svc-group-{{ loop.index }}">
-    <h2 class="sec" id="svc-group-{{ loop.index }}">{{ group.heading }}</h2>
-    <p class="lead">{{ group.intro }}</p>
-    <ul class="svc">
-      {%- for s in group.services %}{% if s.name %}
-      <li class="svc__card"><h3><a href="/work/{{ s.slug }}/">{{ s.name }}</a></h3><p>{{ s.text }}</p><span class="svc__more" aria-hidden="true">See how it works</span></li>
-      {%- endif %}{% endfor %}
-    </ul>
-  </section>
+  <details class="work-group" name="cca-work-category">
+    <summary class="work-group__summary">
+      <span class="work-group__heading">{{ group.heading }}</span>
+      <span class="work-group__hint">Explore services</span>
+      <span class="work-group__toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="work-group__panel">
+      <p class="work-group__intro">{{ group.intro }}</p>
+      <ul class="svc">
+        {%- for s in group.services %}{% if s.name %}
+        <li class="svc__card"><h3><a href="/work/{{ s.slug }}/">{{ s.name }}</a></h3><p>{{ s.text }}</p><span class="svc__more" aria-hidden="true">See how it works</span></li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- if group.topics.length %}
+      <div class="svc__topics">
+        <h3>{{ group.topics_heading }}</h3>
+        <ul class="pill-list">{% for t in group.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+  </details>
   {%- endfor %}
-  {%- if work.topics.length %}
-  <div class="svc__topics">
-    <h2>{{ work.topics_heading }}</h2>
-    <ul class="pill-list">{% for t in work.topics %}<li>{{ t }}</li>{% endfor %}</ul>
   </div>
-  {%- endif %}
   {%- set eng = work.engagements | filled("title") %}
   {%- if eng.length %}
   <h2 class="sec" style="margin-top:40px">{{ work.engagements_heading }}</h2>
