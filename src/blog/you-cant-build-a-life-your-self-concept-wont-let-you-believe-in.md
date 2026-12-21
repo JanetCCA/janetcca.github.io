@@ -1,272 +1,149 @@
 ---
-title: "You Can't Build a Life Your Self-Concept Won't Let You Believe In"
+title: "Why You Keep Holding Back in Your Business, Even When You Know What to Do"
 kind: article
 status: published
 date: 2026-12-21T12:30:00+03:00
-excerpt: "The way you see yourself shapes what you attempt, what you tolerate and what you believe is possible. A Biblical Blueprint reflection on self-concept, courageous action and the order of Be, Do, Have."
+excerpt: "You have the skills, the ideas and the business knowledge. So why do you still hesitate to put yourself out there? The answer may begin with how you see yourself."
 category: Personal growth & faith
 series: The Biblical Blueprint
 post_tags:
   - The Biblical Blueprint
-  - self-concept
+  - business mindset
+  - self-belief
   - personal development
   - faith and business
-  - mindset
-  - identity
-  - Be Do Have
+  - confidence
 featured: true
 featured_image: /assets/img/blog/biblical-blueprint-be-do-have.svg
-featured_alt: "An editorial illustration of the Be, Do, Have sequence: identity shapes action, and action creates the conditions for outcomes."
-featured_caption: "The order matters: Be. Do. Have."
+featured_alt: "The Be, Do, Have framework showing how identity shapes action and outcomes."
+featured_caption: "Be. Do. Have. The order matters."
 show_toc: true
 seo:
-  seo_title: "Self-Concept: Why Be, Do, Have Comes Before Have, Do, Be"
-  seo_description: "Explore how self-concept shapes decisions, courage and action through the Biblical Blueprint, Numbers 13:33, Romans 12:2 and the Be, Do, Have framework."
+  seo_title: "Why You Keep Holding Back in Business | CCA"
+  seo_description: "Have the skills to grow your business but keep doubting yourself? Explore how self-belief shapes your decisions, confidence and actions through faith and the Be, Do, Have framework."
 ---
 
-<style>
-.article .prose .cca-bdh{margin:2.2rem auto 2.8rem;padding:clamp(1rem,3vw,1.8rem);border:1px solid rgba(174,127,98,.48);border-radius:14px;background:#211711;color:#fff4e8;}
-.article .prose .cca-bdh img{display:block;width:100%;height:auto;border-radius:7px;}
-.article .prose .cca-bdh figcaption{margin-top:.8rem;color:#e7d4c5;font-size:.88rem;line-height:1.55;}
-.article .prose .cca-bdh-note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:1.5rem 0 0;background:rgba(244,200,165,.25);border:1px solid rgba(244,200,165,.25);border-radius:8px;overflow:hidden;}
-.article .prose .cca-bdh-note div{padding:1rem;background:#2b2019;}
-.article .prose .cca-bdh-note b{display:block;color:#f4c8a5;margin-bottom:.35rem;letter-spacing:.1em;font-size:.78rem;}
-.article .prose .cca-bdh-note span{display:block;color:#f8eee5;font-size:.88rem;line-height:1.45;}
-.article .prose .cca-reflection{margin:2rem 0;padding:1.4rem 1.5rem;border-left:4px solid #ae7f62;background:#f8f1eb;color:#241a14;border-radius:0 8px 8px 0;}
-.article .prose .cca-reflection p{margin:.35rem 0;}
-.article .prose .cca-reflection strong{color:#704b35;}
-.article .prose .cca-action-list{padding:1.4rem 1.5rem;border:1px solid rgba(174,127,98,.42);border-radius:12px;background:#f8f1eb;color:#241a14;}
-.article .prose .cca-action-list li{margin:.65rem 0;}
-html[data-theme="dark"] .article .prose .cca-reflection,html[data-theme="dark"] .article .prose .cca-action-list{background:#2b2019;color:#f8eee5;border-color:rgba(220,177,139,.42);}
-html[data-theme="dark"] .article .prose .cca-reflection strong{color:#e4b992;}
-@media(max-width:620px){.article .prose .cca-bdh-note{grid-template-columns:1fr;}}
-</style>
+You know you should put your business out there, but you keep postponing it.
 
-There are things people spend years preparing to do, not because they lack the skills, the ideas or even the opportunity, but because somewhere in their minds, they have already decided they are not the kind of person who gets to do those things.
+You have an idea for an offer, but you keep changing it because you are worried nobody will buy. You know you should approach that potential client, apply for the opportunity or finally talk about what you do, but something makes you hesitate. You tell yourself you need one more course, more experience, a better website or a little more confidence.
 
-They want to start the business, but they keep describing themselves as inexperienced. They want to apply for the opportunity, but they have quietly labelled themselves underqualified. They want to publish the book, lead the room, raise their prices, change careers or put their work in front of people — yet every possible move has to pass through an internal conversation about whether someone like them is allowed to try.
+Sometimes those things genuinely need attention. But sometimes, if we are honest, we are waiting to feel like the kind of person who is allowed to do the thing we already know we need to do.
 
-Sometimes the biggest obstacle is not the task in front of us. It is the person we believe we are while looking at it.
+And that is worth looking at.
 
-This is a conversation about **self-concept**: the beliefs and assumptions we hold about who we are, what we can do, what we deserve, and what is possible for us. It matters in our personal lives, our relationships, our careers, our faith and, very practically, the businesses we are trying to build.
+## Is it really the opportunity you're afraid of?
 
-Because the way you see yourself does not stay quietly in your head. It influences the decisions you make outside it.
+Think about two business owners with similar skills and a similar opportunity.
 
-## The identity you carry into the room
+One sees the opportunity and immediately thinks: *I'm probably not ready. What if they ask something I don't know? There are people much better than me.* They delay, underprice their work or decide not to put themselves forward.
 
-Imagine two people with comparable skills, similar experience and the same opportunity in front of them.
+The other knows they still have things to learn, but thinks: *I have something valuable to offer. I can prepare, ask questions and figure out what I don't know.* They make the call, send the proposal and give themselves a chance.
 
-One thinks, *I am probably not ready. Who am I to put myself forward? What if they realise I am not as good as I think?* They delay the application, soften their proposal, understate their experience or decide not to try at all.
+Neither is guaranteed a yes. Business has real challenges: competition, limited resources, economic conditions and timing. But the way each person sees themselves affects the actions they take — and those actions affect the opportunities they create.
 
-The other thinks, *I have something valuable to contribute. I may not know everything, but I can learn what I need to learn.* They prepare, ask questions, submit the proposal and make themselves available for the possibility of a yes.
+This is why confidence is not just about feeling good. It can influence whether you speak up, charge appropriately, follow through, recover from rejection and keep showing up.
 
-Neither person can control the final decision. The opportunity may go to someone else. The market may be difficult. The timing may be wrong. But their internal starting points have produced very different behaviours — and therefore different chances of encountering a useful outcome.
+## The grasshopper mindset
 
-That is the part of self-concept we often underestimate. It affects what we attempt, how we interpret setbacks, whether we recover, how we negotiate, and how long we remain in the game.
+There is a moment in the Bible that captures this beautifully.
 
-This is not a claim that confidence guarantees success or that every difficult circumstance is self-created. Structural barriers, money, health, discrimination, access, timing and plain uncertainty are real. Mindset does not erase them. But our self-concept can determine whether we respond to a challenge by looking for a way through it, or by treating it as proof that we never belonged there in the first place.
+In Numbers 13, twelve men are sent to explore Canaan. When they return, ten focus on the strength of the people living there and the scale of the challenge. In Numbers 13:33, they say: “We seemed like grasshoppers in our own eyes, and we looked the same to them” (NIV).
 
-## The grasshopper problem: what happens when you see yourself as smaller
+That phrase is striking: **in our own eyes**.
 
-One of the most striking passages on perception appears in Numbers 13.
+Before they could know exactly how others saw them, they had already decided they were small.
 
-Moses sends twelve men to explore Canaan. They return with evidence that the land is fruitful, but ten of the spies focus on the strength of the people living there and the scale of the challenge ahead. Their report becomes one of fear and impossibility.
+The challenge was real. The people they encountered were real. But notice how their view of themselves shaped the way they interpreted what was in front of them. Joshua and Caleb saw the same challenge but responded differently. They did not pretend it was easy; they refused to let fear have the final word.
 
-Then comes the line in Numbers 13:33. In the New International Version, the spies say: “We seemed like grasshoppers in our own eyes, and we looked the same to them.”
+We do this too.
 
-Notice the order of that statement: **in our own eyes**.
+We look at an established competitor and decide there is no room for us. We see someone with a bigger audience and assume our work is not good enough. We get one rejection and start treating it as proof that we are not capable.
 
-Before they can know exactly how the people of the land see them, they have already described themselves as tiny in comparison. Their own assessment becomes part of the story they tell about the situation.
+Sometimes the problem is not that the opportunity is too big. It is that we have made ourselves too small in the story.
 
-The passage is not a psychological study, and we should not pretend it says that every obstacle is imaginary. The people they encountered were real, and the challenge was significant. But the contrast in the chapter is important: Joshua and Caleb do not deny the difficulty; they refuse to make the difficulty bigger than God's promise.
+## Be. Do. Have. Not have, do, be.
 
-The same situation produced different interpretations, different reports and different responses.
+A lot of us approach success backwards.
 
-How often do we do something similar?
+*When I have more clients, then I'll feel like a real business owner. When I have the qualification, then I'll speak with confidence. When people start taking me seriously, then I'll take myself seriously.*
 
-We look at an established business and decide our idea is too small. We see someone with a title we admire and assume we could never occupy that room. We look at a crowded industry and conclude there is no space for our work. We encounter one rejection and turn it into a permanent description of our ability.
+But what if you stopped waiting for the result to give you permission to act?
 
-The challenge may be real. But the identity we attach to the challenge can make it feel even more impossible.
-
-<figure class="cca-reflection">
-  <p><strong>A question worth sitting with:</strong></p>
-  <p>Am I describing the size of the challenge accurately, or am I describing myself as too small to face it?</p>
-</figure>
-
-## Be. Do. Have. The order matters.
-
-We often approach growth as though the order is: first have the result, then do what successful people do, and eventually become the person we imagine we need to be.
-
-We tell ourselves: once I have more clients, I will see myself as a capable business owner. Once I have the qualification, I will start speaking with authority. Once the audience is bigger, I will take my work seriously. Once someone validates me, I will finally act like I belong.
-
-But that puts our identity at the mercy of outcomes we do not fully control.
-
-A more useful way to think about it is **Be → Do → Have**.
+The sequence I want you to consider is **Be → Do → Have**.
 
 <figure class="cca-bdh">
-  <img src="/assets/img/blog/biblical-blueprint-be-do-have.svg" alt="Three connected stages: Be, the identity and beliefs you practise; Do, the choices, habits and actions that follow; Have, the outcomes those actions can help create." loading="lazy" width="1200" height="720">
-  <figcaption>The Be–Do–Have framework: identity informs behaviour; repeated behaviour creates the conditions for outcomes. It is a guide for intentional action, not a promise that every desired result is guaranteed.</figcaption>
-  <div class="cca-bdh-note">
-    <div><b>BE</b><span>Identity, beliefs, values and standards.</span></div>
-    <div><b>DO</b><span>Decisions, habits, practice and action.</span></div>
-    <div><b>HAVE</b><span>Results, opportunities and outcomes.</span></div>
-  </div>
+  <img src="/assets/img/blog/biblical-blueprint-be-do-have.svg" alt="Three stages: Be — the identity and beliefs you practise; Do — the decisions and actions that follow; Have — the outcomes those actions can help create." loading="lazy" width="1200" height="720">
+  <figcaption>Your identity influences your behaviour. Your behaviour helps create the conditions for your results. This is a guide to intentional action, not a guarantee that mindset alone creates success.</figcaption>
 </figure>
 
-Being a capable business owner does not mean pretending the business is already successful. It means beginning to think and behave like someone who is responsible for building one — even while the business is still small.
+If you want to build a successful business, start practising the habits of a responsible business owner before the business reaches your preferred revenue target. Learn your numbers. Improve your offer. Follow up with leads. Communicate your value. Keep your promises. Ask for help when you need it.
 
-It means learning to make decisions with the information available, asking for help when you need it, understanding your numbers, following up with potential clients, improving your offer and staying accountable. You do those things because they are part of the identity you are choosing to practise, not because a particular revenue figure has already arrived.
+If you want to become an author, write. If you want to lead, practise taking responsibility. If you want to be known for your expertise, start sharing what you know.
 
-Being a writer does not mean waiting until a publisher accepts your manuscript. It means writing, learning the craft, finishing the work and allowing people to read it.
+You do not have to pretend you have already arrived. You do have to stop making the result a requirement for beginning.
 
-Being a leader does not mean waiting for a title before you take responsibility. It means practising sound judgement, communicating clearly and making decisions with integrity in the role you have now.
+## The day I called it Confident Creator Academy
 
-The point is not to announce an identity and expect the world to rearrange itself around it. The point is to let the identity you are building inform the actions you take consistently.
+I have seen this in my own work.
 
-**You do not have to wait for the evidence of a new life before you begin practising the habits that can help create it.**
+There have been times when I was so self-conscious about my place in the digital marketing industry that I doubted whether I was experienced enough, knowledgeable enough or qualified enough to teach. And I noticed how that doubt affected the way I showed up.
 
-## A personal example: the day I named Confident Creator Academy
+Then came the day I named my business **Confident Creator Academy**.
 
-I have seen this play out in my own work.
+I knew what I wanted to build. I wanted to teach, train and coach. I wanted to help people understand digital marketing and use those skills to create opportunities. But I also knew that the word *Academy* sounded ambitious. Many academies were established institutions with physical campuses and classrooms. I did not have any of that. I was building something new.
 
-There have been seasons when I was deeply self-conscious about my place in the digital marketing industry. I questioned my experience, worried about how I would be perceived and sometimes approached opportunities from a position of doubt. I noticed how that affected the way I showed up: how boldly I communicated, what I volunteered for, how I described my work and what I thought I was qualified to teach.
+I remember thinking: *Kwani nani atanichapa?*
 
-Then there were moments when I moved differently.
+Who was going to come and stop me from using a name that expressed what I intended to build?
 
-One of them was the day I named my business **Confident Creator Academy**.
+So I went with it.
 
-I knew what I wanted to build. I wanted to teach, train and coach. I wanted to help people understand digital marketing, communicate their expertise and use those skills to create opportunities. I believed the knowledge was valuable and that learning these skills mattered — not only for that moment, but for the direction work and business were moving.
+Nobody objected. Nobody came to tell me I was not allowed. The resistance I had imagined was not standing outside waiting for me. A lot of it was happening in my own head.
 
-And yet, I was fully aware that the word *Academy* sounded ambitious. Many institutions using that word were established schools with physical campuses, classrooms and long histories. I did not have a physical location. I was building something much smaller and much newer.
+That experience reminded me how often we reject ourselves on behalf of people who have not even said no.
 
-I remember thinking, in my own very Kenyan way: *Kwani nani atanichapa?*
+## Be aware of your weaknesses. Don't make them your whole focus.
 
-Who, exactly, was going to come and stop me from using a name that expressed what I intended to build?
+In the video you shared from Hayley Mulenda, one line you highlighted was: **“Awareness is for the devil. Focus is for God.”**
 
-So I used it.
+I want to take the useful distinction here: be aware of what needs work, but be intentional about what gets most of your attention.
 
-Nobody came to object. Nobody appeared to tell me I was not allowed to call it an academy. The resistance I had imagined was not waiting outside my door. Much of it had been happening in my own head.
+If your sales skills need improving, acknowledge that and practise. If you struggle to speak on camera, work on it. If your business systems are disorganised, fix what you can.
 
-That moment taught me something I keep returning to: sometimes we rehearse other people's rejection so convincingly that we reject ourselves on their behalf.
+But do not turn “I need to improve my sales” into “I'm terrible at business”. Do not turn “I'm still learning” into “I have nothing valuable to offer”. One is an honest assessment. The other is a limiting identity you keep rehearsing.
 
-Of course, not every barrier is imaginary. People do face gatekeeping, unfair treatment and real restrictions. But there are also decisions we never make because we assume someone will disapprove, laugh, question our credentials or tell us to stay in our lane.
+This is where the idea of **self-concept** comes in. It simply means the picture you carry of yourself — what you believe about who you are, what you can do and what is possible for you. That picture can influence the choices you make long before anyone else gets a say.
 
-We can spend so much time trying to avoid an objection that has not even been made.
+Romans 12:2 speaks about being transformed through the renewing of the mind. It invites us to examine our thinking rather than automatically accepting every old belief as truth. And Ephesians 2:10 reminds us that our worth is not something we earn through business success or public recognition; our work flows from a deeper sense of identity and purpose.
 
-## Awareness is not the same as focus
+Read [Numbers 13:33](https://www.biblegateway.com/passage/?search=Numbers+13%3A33&version=NIV), [Romans 12:2](https://www.biblegateway.com/passage/?search=Romans+12%3A2&version=NIV) and [Ephesians 2:10](https://www.biblegateway.com/passage/?search=Ephesians+2%3A10&version=NIV) for the full passages.
 
-There is another distinction from the video you shared by Hayley Mulenda that I want to bring into this conversation. The line you highlighted was: **“Awareness is for the devil. Focus is for God.”**
+## A small reset for the next time you hold back
 
-It is a striking way to express a useful distinction.
+The next time you find yourself hesitating, try this:
 
-You need awareness. You need to know where you are falling short, where your skills need work, what your habits are costing you and which parts of your business are not functioning. Without honest awareness, there is no meaningful improvement.
+1. **Name what you want to do.** Be specific: send the proposal, publish the post, raise the price or apply for the opportunity.
+2. **Catch the sentence in your head.** Is it “I'm not good enough”, “Nobody will buy” or “Who am I to do this?”
+3. **Separate fact from fear.** Perhaps you do need more practice. That does not mean you are incapable.
+4. **Choose a more useful belief.** For example: “I am building the skills and confidence to do this well.”
+5. **Take one action that supports it.** Make the call. Do the research. Publish the work. Ask the question. Follow up.
 
-But awareness becomes unhelpful when it turns into fixation.
+You are not trying to convince yourself that you have no weaknesses. You are learning not to let those weaknesses become the only things you see.
 
-You notice that you are not yet confident on camera, and instead of practising, you spend weeks thinking about how awkward you look. You recognise that your sales process is weak, but you keep repeating the story that you are terrible at selling. You identify a gap in your experience, then make that gap your entire identity.
+## So, who are you being while you build?
 
-You have moved from *I need to improve this* to *This is who I am*.
+You can take every course on business, marketing, leadership or personal development. But if you keep approaching the work believing you are incapable, undeserving or destined to fail, that belief can affect how you apply what you learn.
 
-That is the difference between using information and giving it your attention indefinitely.
+The goal is not to fake success or ignore reality. It is to stop waiting for success to give you permission to become more courageous, disciplined and intentional.
 
-Be aware of your shortcomings so you can address them. But do not make them the only things you can see about yourself.
+The next time you catch yourself thinking, *People like me don't do things like that*, ask whether it is actually true — or simply a story you have repeated for so long that it sounds like a fact.
 
-Focus on your strengths, your values, the progress you are making, the work in front of you and the person you are deliberately becoming. This is not denial. It is choosing where your attention will do the most useful work.
-
-If you are naturally good at explaining complex ideas, develop that strength. If you build trust easily, learn how to turn that into stronger client relationships. If you are strategic, practise communicating your thinking. Improve what is weak without neglecting what is already strong.
-
-## What Scripture adds to this conversation
-
-The Biblical Blueprint is not about taking a popular personal-development framework and attaching a verse to it. It is about asking what Scripture actually says, and allowing that wisdom to challenge the way we live.
-
-Three passages are especially relevant here.
-
-### 1. Numbers 13:33 — Be careful how you describe yourself
-
-The grasshopper language captures the way the spies saw themselves in relation to the challenge. Their report is a reminder to examine the stories we tell ourselves when we encounter something intimidating.
-
-A difficult assignment does not automatically mean you are incapable. An established competitor does not automatically mean there is no room for you. A season of learning does not mean you are an impostor.
-
-Look at the challenge honestly. Then look at yourself honestly, too.
-
-### 2. Romans 12:2 — Transformation involves the renewing of the mind
-
-Romans 12:2 speaks about being transformed through the renewing of the mind. The emphasis is not on repeating affirmations until life changes. It is on a deeper reorientation: learning to think differently, discern differently and live differently.
-
-That matters because some of the beliefs we carry about ourselves have been built through repetition — old criticism, comparison, failure, fear or the expectations of other people. They may feel familiar, but familiarity does not make them true.
-
-Renewing the mind asks us to examine what we have accepted as truth and bring our thinking into alignment with God's wisdom.
-
-### 3. Ephesians 2:10 — Your identity comes before the work you do
-
-Ephesians 2:10 describes believers as God's handiwork, created in Christ Jesus for good works. The verse places identity and purpose together: the work is something we are created to walk in, not a way to manufacture our worth.
-
-This is an important distinction. Your value is not something you earn by becoming successful, getting a promotion, reaching a revenue target or receiving public recognition. Those outcomes may matter to your goals, but they do not determine your worth.
-
-In a Christian understanding of identity, we do not build our value from our achievements. We work from a deeper sense of who we are before God.
-
-You can read the passages in full: [Numbers 13:33](https://www.biblegateway.com/passage/?search=Numbers+13%3A33&version=NIV), [Romans 12:2](https://www.biblegateway.com/passage/?search=Romans+12%3A2&version=NIV) and [Ephesians 2:10](https://www.biblegateway.com/passage/?search=Ephesians+2%3A10&version=NIV).
-
-## What this looks like in business and everyday life
-
-Let's bring the idea down from theory.
-
-| The old self-concept | The identity to practise | The action that follows |
-|---|---|---|
-| “I'm not experienced enough to charge properly.” | “I can price honestly for the value and scope I deliver, while continuing to improve.” | Clarify the offer, scope the work and communicate the price without apologising. |
-| “Nobody will take my business seriously.” | “I am responsible for presenting my business with clarity and professionalism.” | Improve the proposal, website, client experience and follow-up process. |
-| “I'm not a natural at visibility.” | “Communication is a skill I can practise.” | Publish useful ideas, speak about your work and learn from the response. |
-| “One rejection proves I'm not good enough.” | “A rejection is information about one decision, not a final verdict on my potential.” | Review what can be improved and pursue the next relevant opportunity. |
-| “I'll start when I feel ready.” | “I can begin responsibly while I am still learning.” | Take the next manageable step and build competence through practice. |
-
-Notice that each new identity leads to a behaviour. That is where the framework becomes practical.
-
-It is not enough to say, “I am a successful entrepreneur,” while avoiding the responsibilities of running a business. The useful question is: **What would the person I am becoming do next, given the resources and reality I have today?**
-
-Sometimes the answer is to make the sales call. Sometimes it is to go back and learn. Sometimes it is to rest, ask for support, set a boundary or admit that a strategy is not working. Confidence is not recklessness. A healthy self-concept can include humility, feedback and the willingness to change direction.
-
-## A practical self-concept reset
-
-If you want to apply this, do not start by writing a list of grand declarations. Start by observing the beliefs that are quietly directing your decisions.
-
-<div class="cca-action-list">
-  <ol>
-    <li><strong>Name the outcome you want.</strong> Be specific. What are you trying to build, change, learn or experience?</li>
-    <li><strong>Notice the identity story attached to it.</strong> What do you currently believe about yourself in relation to that goal? Write the sentence down without editing it.</li>
-    <li><strong>Separate facts from interpretations.</strong> “I have not managed a team before” may be a fact. “I could never lead a team” is a conclusion. They are not the same thing.</li>
-    <li><strong>Choose a grounded identity to practise.</strong> Not a fantasy version of yourself. Choose a truthful statement that leaves room for growth: “I am learning to lead well,” or “I am building a business with discipline and integrity.”</li>
-    <li><strong>Give that identity an action.</strong> What is one behaviour you can practise this week that is consistent with the person you are becoming?</li>
-    <li><strong>Review the evidence.</strong> At the end of the week, look at what you did, what you learned and what needs adjusting. Do not measure your growth only by the final outcome.</li>
-  </ol>
-</div>
-
-Keep the process honest. You are not trying to convince yourself that you have no limitations. You are learning not to turn every limitation into a definition of who you are.
-
-## Before you go: who are you being while you build?
-
-There is a reason the Be–Do–Have sequence matters.
-
-If you wait until you have the business, the title, the audience, the money or the recognition before you allow yourself to become a person who acts with courage, you may keep postponing the very behaviours that could move you forward.
-
-You do not need to pretend you have already arrived. You do need to decide how you will show up while you are on the way.
-
-The next time you catch yourself saying, *People like me don't do things like that*, pause. Ask whether that statement is a fact, a fear or simply an old description you have never questioned.
-
-Remember the grasshoppers. Remember the difference between seeing a challenge and shrinking yourself in front of it. Remember that renewing your mind is a process, and that identity should lead to meaningful action — not just attractive words.
-
-And if you are building a business, a career, a body of work, a family or a life you have not yet seen, ask yourself this:
-
-<figure class="cca-reflection">
-  <p><strong>Who do I need to become — in character, in thinking and in daily practice — to faithfully do the work in front of me?</strong></p>
-  <p>Not when the result arrives. Now, while I am building.</p>
-</figure>
+**Be the person who is willing to do the work. Do the work consistently. Give the results room to follow.**
 
 Be. Do. Have.
-
-Not because you can think your way into every outcome, but because the way you see yourself influences the way you meet the work. And the work still matters.
 
 ---
 
 *The Biblical Blueprint is a CCA editorial series exploring faith, life, leadership and growth through thoughtful reflections grounded in Scripture.*
 
-**A note on the video:** This reflection was prompted in part by a video from [Hayley Mulenda shared here](https://youtu.be/W_lsJIuLwdc?si=jLYa8-3u8SMYPdYn). The “awareness and focus” line is included as the wording Janet recalled from the video, rather than presented as a separately verified quotation.
+*This reflection was prompted in part by a video from [Hayley Mulenda](https://youtu.be/W_lsJIuLwdc?si=jLYa8-3u8SMYPdYn). The awareness-and-focus wording is included as recalled from the video, not as an independently verified transcript.*
