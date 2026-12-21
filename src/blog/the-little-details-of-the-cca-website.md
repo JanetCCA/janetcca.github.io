@@ -50,9 +50,11 @@ Try tapping one without dragging it. An accompanying message appears. The messag
 
 ### 4. Explore the motion interaction on your phone
 
-On supported phones and browsers, CCA can respond to your device's orientation. You may see a prompt asking whether you would like to allow motion access or tilt your phone to play.
+On supported phones and browsers, CCA can respond to your device's orientation. You may first see a small message on the website: **“Tilt your phone to roll the icons?”** Choose **Yes** if you would like to try it, or close the message if you would rather not.
 
-If you are comfortable enabling it, grant the permission when your device asks. You can then gently tilt your phone and watch the icons respond to the movement.
+On an iPhone, choosing Yes can bring up a separate iOS permission request: **“confidentcreatoracademy.com Would Like to Access Motion and Orientation”**, with **Cancel** and **Allow** options. This is your phone asking whether the website may use motion and orientation data for the tilt interaction. Choose **Allow** only if you want to enable it. You can choose Cancel instead; the rest of the website remains usable.
+
+Once permission is granted, gently tilt your phone and watch the icons respond to the movement. You do not need to enable this feature to browse the website.
 
 You do not have to enable motion access to browse the website. The ordinary page content and navigation remain available without it.
 

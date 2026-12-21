@@ -8,7 +8,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var loader=document.getElementById('ld');
 var loaderReady=!loader||loader.classList.contains('ld--gone');
 var dropTimer=0;
-window.addEventListener('cca:loader-finished',function(){loaderReady=true;if(started&&!top.classList.contains('alive--off')&&!rm&&!dropTimer)dropTimer=setTimeout(function(){dropTimer=0;drop()},500)},{once:true});
+window.addEventListener('cca:loader-finished',function(){loaderReady=true;if(started&&!top.classList.contains('alive--off')&&!rm&&!dropTimer){dropTimer=0;drop()}},{once:true});
 var P={
 mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
 megaphone:'<path d="M3 10v4h3l7 4V6L6 10H3z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
@@ -117,7 +117,7 @@ if(was)window.addEventListener('deviceorientation',onTilt);
 var ask=function(){try{DO.requestPermission().then(function(s){if(s==='granted'){try{sessionStorage.setItem('aliveTilt','1')}catch(_){}window.addEventListener('deviceorientation',onTilt);setTimeout(function(){if(!cling)drop()},150)}}).catch(function(){})}catch(_){}};
 setTimeout(function(){if(!gotEv)showAsk(ask)},was?1800:2200)}
 else window.addEventListener('deviceorientation',onTilt)}
-function vis(v){top.classList.toggle('alive--off',!v);if(docked||cling)return;if(v&&!started){started=true;if(!rm){if(loaderReady)dropTimer=setTimeout(function(){dropTimer=0;drop()},500);else return}}if(!v&&dropTimer){clearTimeout(dropTimer);dropTimer=0}}
+function vis(v){top.classList.toggle('alive--off',!v);if(docked||cling)return;if(v&&!started){started=true;if(!rm){if(loaderReady)drop();else return}}if(!v&&dropTimer){clearTimeout(dropTimer);dropTimer=0}}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis(e[0].isIntersecting)},{threshold:.2}).observe(top);else vis(true);
 function clingTick(){if(!cling)return;items.forEach(place);requestAnimationFrame(clingTick)}
 function toCling(){cling=true;requestAnimationFrame(clingTick);started=true;stickV=stick();document.body.appendChild(layer);layer.classList.add('alive--fixed','alive--cling');tip.classList.remove('on');clingS=window.scrollY;items.forEach(function(it){it.drag=false;it.rest=true;it.vx=0;it.vy=0;it.el.classList.add('on');place(it)})}
