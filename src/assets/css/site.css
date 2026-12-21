@@ -1390,3 +1390,6 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
   .work-group .svc__card { padding:14px 15px; }
 }
 @media (prefers-reduced-motion:reduce) { .work-group,.work-group__toggle,.work-group .svc__card { transition:none; } .work-group__panel { animation:none; } .work-group:hover .work-group__summary::after { animation:none; } }
+
+/* Desktop inline notes are hover/focus previews; dismiss them when the pointer leaves. */
+@media (hover:hover) and (pointer:fine) { .cca-inline-note[open]:not(:hover):not(:focus-within) > span { display:none; } }
