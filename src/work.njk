@@ -14,11 +14,17 @@ cms_entry: "#/collections/pages/entries/work"
 </section>
 
 <section class="wrap section--tight" aria-label="Services">
-  <ul class="svc">
-    {%- for s in work.services %}{% if s.name %}
-    <li class="svc__card"><h3><a href="/work/{{ s.slug }}/">{{ s.name }}</a></h3><p>{{ s.text }}</p><span class="svc__more" aria-hidden="true">See how it works</span></li>
-    {%- endif %}{% endfor %}
-  </ul>
+  {%- for group in work.groups %}
+  <section class="svc-group" aria-labelledby="svc-group-{{ loop.index }}">
+    <h2 class="sec" id="svc-group-{{ loop.index }}">{{ group.heading }}</h2>
+    <p class="lead">{{ group.intro }}</p>
+    <ul class="svc">
+      {%- for s in group.services %}{% if s.name %}
+      <li class="svc__card"><h3><a href="/work/{{ s.slug }}/">{{ s.name }}</a></h3><p>{{ s.text }}</p><span class="svc__more" aria-hidden="true">See how it works</span></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
   {%- if work.topics.length %}
   <div class="svc__topics">
     <h2>{{ work.topics_heading }}</h2>

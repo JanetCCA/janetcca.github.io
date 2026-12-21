@@ -1,8 +1,8 @@
 ---
-title: "Why Coaches and Consultants Hold Back in Business, Even When They Know What to Do"
+title: "Why You Keep Holding Back in Your Business, Even When You Know What to Do"
 kind: article
 status: published
-date: 2026-09-14T09:00:00+03:00
+date: 2026-12-21T09:00:00+03:00
 excerpt: "For coaches, consultants, trainers and service-based business owners who have the expertise to grow but still struggle with self-doubt, visibility and putting themselves out there."
 category: Personal growth & faith
 series: The Biblical Blueprint
@@ -20,7 +20,7 @@ featured_caption: "Be. Do. Have. The order matters."
 hide_featured_image_in_article: true
 show_toc: true
 seo:
-  seo_title: "Why Coaches and Consultants Hold Back in Business | CCA"
+  seo_title: "Why You Keep Holding Back in Your Business | CCA"
   seo_description: "Why do coaches, consultants, trainers and service-based business owners hold back despite having the skills to grow? Explore self-doubt, confidence and practical action through faith and the Be, Do, Have framework."
 ---
 

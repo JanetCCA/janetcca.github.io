@@ -1,45 +1,8 @@
 {
   "seo_title": "Work with us | Confident Creator Academy",
   "seo_description": "Speaking, moderating, team training, strategy consultations, audits, strategy development and coaching in social media and content marketing from Confident Creator Academy, led by Founder and CEO Janet Gathuru.",
-  "heading": "Speaking, training and advisory in social media marketing.",
-  "intro": "CCA helps professionals, teams and organisations communicate their value clearly online, so the right people find them, trust them and choose them. Our training, speaking and advisory work is led by our founder, Janet Gathuru.",
-  "services": [
-    {
-      "slug": "speaking",
-      "name": "Speaking",
-      "text": "Talks that educate and guide audiences on digital growth, visibility, content and positioning."
-    },
-    {
-      "slug": "moderating",
-      "name": "Moderating",
-      "text": "Panels, fireside chats and live conversations on digital marketing, hosted so the discussion stays on track and the audience leaves with something they can use."
-    },
-    {
-      "slug": "team-training-and-workshops",
-      "name": "Team training and workshops",
-      "text": "Corporate workshops, webinars and group training that help teams improve communication, visibility and their understanding of digital marketing."
-    },
-    {
-      "slug": "one-to-one-strategy-consultation",
-      "name": "One-to-one strategy consultation",
-      "text": "A focused call where we work on your strategy together and agree what to do next."
-    },
-    {
-      "slug": "digital-marketing-audit",
-      "name": "Digital marketing audit",
-      "text": "A review of your digital presence that finds the gaps and sets clear next steps."
-    },
-    {
-      "slug": "digital-marketing-strategy-development",
-      "name": "Digital marketing strategy development",
-      "text": "A fuller piece of work that builds your digital marketing strategy, including the longer-term plan."
-    },
-    {
-      "slug": "coaching",
-      "name": "Coaching",
-      "text": "1:1 training and momentum coaching built around your goals, so the plan gets done and your visibility stays consistent."
-    }
-  ],
+  "heading": "Strategy, speaking and training for professionals, teams and organisations.",
+  "intro": "CCA helps professionals, teams and organisations communicate their value clearly, strengthen their digital presence and create meaningful opportunities. Our strategy, speaking and training work is led by our founder, Janet Gathuru.",
   "topics_heading": "Speaking topics",
   "topics": [
     "Positioning and personal branding",
@@ -51,24 +14,70 @@
   "engagements_heading": "Recent engagements",
   "engagements": [],
   "delivery": {
-    "show": true,
-    "heading": "Need the work done for you?",
-    "text": "Some projects need hands, not training. Social media management, content production, SEO, email marketing and paid advertising are delivered through a vetted partner network and managed by CCA, with one point of contact throughout.",
-    "items": [
-      "Social media management",
-      "Content production",
-      "On-site content production",
-      "Podcast editing",
-      "Email marketing",
-      "SEO",
-      "Google Ads",
-      "Paid social advertising"
-    ],
-    "button_label": "Ask about delivery",
-    "button_url": "mailto:hello@confidentcreatoracademy.com?subject=Delivery%20enquiry"
+    "show": false,
+    "heading": "",
+    "text": "",
+    "items": [],
+    "button_label": "",
+    "button_url": ""
   },
   "cta": {
     "heading": "Tell us what the room needs.",
     "text": "Share the date, the audience and the outcome you are after. If we are not the right fit, we will say so."
-  }
+  },
+  "groups": [
+    {
+      "heading": "Strategy & Advisory",
+      "intro": "For businesses that need clarity, direction and a stronger digital marketing approach.",
+      "services": [
+        {
+          "slug": "one-to-one-strategy-consultation",
+          "name": "One-to-one strategy consultation",
+          "text": "A focused call where we work on your strategy together and agree what to do next."
+        },
+        {
+          "slug": "digital-marketing-audit",
+          "name": "Digital marketing audit",
+          "text": "A review of your digital presence that finds the gaps and sets clear next steps."
+        },
+        {
+          "slug": "digital-marketing-strategy-development",
+          "name": "Digital marketing strategy development",
+          "text": "A fuller piece of work that builds your digital marketing strategy, including the longer-term plan."
+        }
+      ]
+    },
+    {
+      "heading": "Speaking & Event Facilitation",
+      "intro": "For organisations and event organisers looking for an informed voice and well-led conversations.",
+      "services": [
+        {
+          "slug": "speaking",
+          "name": "Speaking",
+          "text": "Talks that educate and guide audiences on digital growth, visibility, content and positioning."
+        },
+        {
+          "slug": "moderating",
+          "name": "Moderating",
+          "text": "Panels, fireside chats and live conversations on digital marketing, hosted so the discussion stays on track and the audience leaves with something they can use."
+        }
+      ]
+    },
+    {
+      "heading": "Training & Development",
+      "intro": "For individuals and teams looking to build practical skills and improve their capabilities.",
+      "services": [
+        {
+          "slug": "team-training-and-workshops",
+          "name": "Team training and workshops",
+          "text": "Corporate workshops, webinars and group training that help teams improve communication, visibility and their understanding of digital marketing."
+        },
+        {
+          "slug": "coaching",
+          "name": "Coaching",
+          "text": "1:1 training and momentum coaching built around your goals, so the plan gets done and your visibility stays consistent."
+        }
+      ]
+    }
+  ]
 }
