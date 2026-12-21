@@ -5,7 +5,8 @@ eleventyComputed:
   seo_title: "The Clarity Clinic | Anonymous Business & Marketing Advice | CCA"
   seo_description: "Have a question about visibility, content, clients, positioning or business growth? Submit it for anonymous publication and receive practical advice from Janet Gathuru."
 ---
-<section class="page-top page-top--film" data-bgvid="start">
+<section class="page-top page-top--film clinic-hero" data-clinic-motion>
+  <div class="clinic-focus-loop" aria-hidden="true"><span></span></div>
   <div class="wrap">
     <p class="meta">CONFIDENT CREATOR ACADEMY PRESENTS</p>
     <h1>The Clarity Clinic.</h1>
@@ -37,7 +38,7 @@ eleventyComputed:
     </ol>
     <div class="callout">
       <h2>Your question. Your privacy.</h2>
-      <p>Questions are anonymised before publication. We may edit wording to remove identifying details while preserving the actual problem. Some editions may also be illustrative or composite questions based on recurring challenges; these will not be represented as direct submissions.</p>
+      <p>Questions are anonymised before publication. We may edit wording to remove identifying details while preserving the actual problem. Every published question is treated as a reader submission and anonymised before it appears. We may lightly edit wording to protect the sender’s identity while preserving the substance of the question.</p>
       <p>Your email address is visible to the CCA team when you write to us, but it will not be published. Please leave out private client information, confidential business details and anything you do not want us to see.</p>
     </div>
     <h2>Ask away.</h2>
@@ -69,7 +70,16 @@ eleventyComputed:
 </section>
 <style>
 /* The Clarity Clinic page: tighter editorial rhythm, without changing the house style. */
-.page-top--film.bgvid--start{padding-top:clamp(42px,8vh,80px);}
+.clinic-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(42px,8vh,80px);}
+.clinic-hero>.wrap{position:relative;z-index:2;}
+.clinic-focus-loop{position:absolute;z-index:1;right:clamp(-4rem,5vw,5rem);top:50%;width:clamp(250px,34vw,500px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.54;}
+.clinic-focus-loop::before,.clinic-focus-loop::after{content:"";position:absolute;inset:7%;border:1px solid rgba(244,200,165,.22);border-radius:50%;box-shadow:0 0 34px rgba(244,200,165,.06),inset 0 0 38px rgba(244,200,165,.035);}
+.clinic-focus-loop::after{inset:22%;border-color:rgba(244,200,165,.28);box-shadow:0 0 28px rgba(244,200,165,.08),inset 0 0 25px rgba(244,200,165,.05);}
+.clinic-focus-loop span{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 292deg,rgba(244,200,165,.0) 310deg,rgba(244,200,165,.32) 330deg,transparent 348deg,transparent 360deg);mask:radial-gradient(circle,transparent 48%,#000 49%,#000 50%,transparent 51%);-webkit-mask:radial-gradient(circle,transparent 48%,#000 49%,#000 50%,transparent 51%);animation:clinic-lens-turn 34s linear infinite;}
+.clinic-focus-loop span::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:#f4c8a5;box-shadow:0 0 16px 5px rgba(244,200,165,.24);}
+@keyframes clinic-lens-turn{to{transform:rotate(360deg);}}
+@media(max-width:700px){.clinic-focus-loop{right:-7rem;top:46%;width:260px;opacity:.34;}}
+@media(prefers-reduced-motion:reduce){.clinic-focus-loop span{animation:none;}}
 .clinic-hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:1rem;margin-top:1.5rem;}
 .clinic-hero-actions .btn{margin:0;}
 .page-top--film + section.wrap.section{padding-top:2.25rem;padding-bottom:1.25rem;}
