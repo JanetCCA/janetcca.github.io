@@ -1414,3 +1414,11 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 .prose .cca-inline-note { position:relative; }
 .prose .cca-inline-note > span { position:absolute !important; left:50% !important; right:auto !important; top:auto !important; bottom:calc(100% + 10px) !important; transform:translateX(-50%) !important; width:min(420px,calc(100vw - 32px)) !important; max-width:calc(100vw - 32px) !important; max-height:min(55vh,420px); overflow-y:auto; box-sizing:border-box; }
 @media (max-width:600px) { .prose .cca-inline-note > span { width:min(420px,calc(100vw - 32px)) !important; max-width:calc(100vw - 32px) !important; } }
+
+
+/* Scripture notes: centred viewport card with a pointer aimed at the selected reference. */
+.prose details.cca-inline-note { position:static !important; }
+.prose details.cca-inline-note > span { position:fixed !important; left:50% !important; right:auto !important; top:50% !important; bottom:auto !important; transform:translate(-50%,-50%) !important; width:min(420px,calc(100vw - 32px)) !important; max-width:calc(100vw - 32px) !important; max-height:min(65vh,480px) !important; overflow-y:auto !important; box-sizing:border-box !important; z-index:10000 !important; margin:0 !important; }
+.prose details.cca-inline-note > span::after { content:""; position:absolute; left:var(--note-arrow-x,50%) !important; bottom:-10px; transform:translateX(-50%); width:0; height:0; border-left:10px solid transparent; border-right:10px solid transparent; border-top:11px solid var(--surface,#fffaf5); filter:drop-shadow(0 1px 0 var(--line-strong,#b78b70)); }
+[data-theme="dark"] .prose details.cca-inline-note > span::after { border-top-color:#2a1d16; filter:drop-shadow(0 1px 0 #d9a77f); }
+@media (max-width:600px) { .prose details.cca-inline-note > span { width:calc(100vw - 32px) !important; max-width:calc(100vw - 32px) !important; } }

@@ -14,9 +14,6 @@ post_tags:
   - faith and business
   - confidence
 featured: true
-featured_image: /assets/img/blog/biblical-blueprint-be-do-have.svg
-featured_alt: "The Be, Do, Have framework showing how identity shapes action and outcomes."
-featured_caption: "Be. Do. Have. The order matters."
 show_toc: true
 seo:
   seo_title: "Why You Keep Holding Back in Your Business | CCA"
@@ -74,7 +71,7 @@ The sequence I want you to consider is **Be → Do → Have**.
 
 <figure class="article-inline-graphic article-inline-graphic--be-do-have">
   <img src="/assets/img/blog/biblical-blueprint-be-do-have.svg" alt="The Be, Do, Have framework: begin with identity, take aligned action, and create the conditions for outcomes." loading="lazy" width="1200" height="720">
-  <figcaption>Be. Do. Have. The order matters.</figcaption>
+  <figcaption>The results may take time. The identity and actions that shape them can begin today.</figcaption>
 </figure>
 
 
@@ -155,15 +152,26 @@ Be. Do. Have.
 (() => {
   const notes = document.querySelectorAll('.prose details.cca-inline-note');
   if (!notes.length) return;
-  let pending = false;
-  const closeNotes = () => {
-    notes.forEach((note) => { note.open = false; });
-    pending = false;
-  };
+  const closeNotes = () => notes.forEach((note) => { note.open = false; });
+  notes.forEach((note) => {
+    const summary = note.querySelector('summary');
+    const bubble = note.querySelector('span');
+    if (!summary || !bubble) return;
+    summary.addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        if (!note.open) return;
+        const anchor = summary.getBoundingClientRect();
+        const bubbleWidth = bubble.getBoundingClientRect().width || Math.min(420, window.innerWidth - 32);
+        const desired = anchor.left + anchor.width / 2 - (window.innerWidth / 2 - bubbleWidth / 2);
+        const arrowX = Math.max(22, Math.min(bubbleWidth - 22, desired));
+        bubble.style.setProperty('--note-arrow-x', `${arrowX}px`);
+      });
+    });
+  });
+  let scrollFrame = 0;
   window.addEventListener('scroll', () => {
-    if (pending) return;
-    pending = true;
-    window.requestAnimationFrame(closeNotes);
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(() => { closeNotes(); scrollFrame = 0; });
   }, { passive: true });
   window.addEventListener('touchmove', closeNotes, { passive: true });
 })();
