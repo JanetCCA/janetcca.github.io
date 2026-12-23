@@ -12,7 +12,7 @@
     "A clear ideal client and offer direction",
     "Stronger positioning and value messaging",
     "Content pillars and a bank of content ideas",
-    "A 30-day content plan that starts on LinkedIn and is adapted for one more platform where your buyers are, such as Instagram or Facebook",
+    "A 30-day LinkedIn-first content plan, adapted for up to two additional platforms where your buyers are",
     "An AI-supported workflow (Claude and ChatGPT) for producing and organising content",
     "A planned and set-up Meta ads campaign, and how to read its results"
   ],
@@ -87,7 +87,7 @@
     {
       "number": 6,
       "title": "Read the Results. Refine the Campaign.",
-      "description": "Launch, measurement, evaluation and optimisation. No ad spend needed: we build and read the campaign using the worked example.",
+      "description": "Learn what to measure, how to tell whether a campaign is working and what to improve. You build and assess our example campaign. It is not launched, so there is no live ad spend.",
       "objectives": [],
       "starts": "2027-01-21T19:00:00+03:00",
       "duration_minutes": 90,
@@ -164,7 +164,7 @@
         "text": "Pull out the strongest point and say it in a line or two."
       }
     ],
-    "note": "Your 30-day plan covers LinkedIn plus one more platform where your buyers are. It is one simple way of working, not a different strategy for every app."
+    "note": "Your 30-day plan covers LinkedIn plus up to two additional platforms where your buyers are. It is one simple way of working, not a different strategy for every app."
   },
   "image_art": "/assets/img/programmes/from-expertise-to-clients-art.svg",
   "image_line_1": "Your expertise is one of a kind.",

@@ -1427,20 +1427,21 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 
 
 /* ── January masterclass: clear status, roomy callout and responsive roadmap ── */
+/* "Registration open": same type as the student dashboard, outlined, never filled */
 .registration-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: fit-content;
   max-width: 100%;
-  padding: 6px 12px;
-  border: 1px solid #a9d4b0;
+  padding: 5px 16px 6px;
+  border: 1.5px solid currentColor;
   border-radius: 999px;
-  background: #edf7ee;
-  color: #245d34;
-  font: 700 .78rem/1.2 var(--f-body);
-  letter-spacing: .075em;
-  text-transform: uppercase;
+  background: none;
+  color: #613D28;
+  font: 700 1.1rem/1.3 var(--f-body);
+  letter-spacing: normal;
+  text-transform: none;
   white-space: nowrap;
 }
 .registration-pill::before {
@@ -1449,15 +1450,9 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
   height: 8px;
   flex: 0 0 8px;
   border-radius: 50%;
-  background: #55a96a;
-  box-shadow: 0 0 0 3px rgba(85,169,106,.13);
+  background: currentColor;
 }
-[data-theme="dark"] .registration-pill {
-  background: #203b2a;
-  border-color: #527c5b;
-  color: #d9f1dd;
-}
-[data-theme="dark"] .registration-pill::before { background: #83cc91; }
+[data-theme="dark"] .registration-pill { color: #FCCDAC; }
 
 .learn-hub { padding-top: 38px; }
 .learn-live-intro { max-width: 780px; margin: 0 auto 26px; }
@@ -1657,8 +1652,6 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 
 
 /* CCA programme and featured masterclass: scoped contrast and layout refinements */
-.programme-hero .registration-pill { background: #edf6e9; color: #214c2a; border: 1px solid #91b98b; font-weight: 700; }
-.programme-hero .registration-pill::before { background: #367c43; }
 .programme-hero__urgency { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; max-width: 720px; margin-top: 20px; padding: 16px 20px; border: 1px solid rgba(255,239,224,.38); border-left: 3px solid #d6b18e; border-radius: 8px; background: rgba(20,17,25,.62); }
 .programme-hero__urgency p { margin: 0; color: #fff5eb; font-size: 1rem; line-height: 1.5; }
 .programme-hero__urgency p:first-child { font-weight: 600; }
@@ -1690,8 +1683,6 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 [data-theme="dark"] .programme-purchase__details .btn--ghost { color: #f5d9c2; border-color: #d6b18e; }
 .programme-purchase__details .btn--ghost:hover { background: var(--c-brown); color: #fff; }
 [data-theme="dark"] .programme-purchase__details .btn--ghost:hover { background: #f5d9c2; color: #302016; }
-.learn-feature-callout .registration-pill { background: #edf6e9; border-color: #91b98b; color: #214c2a; font-weight: 700; }
-.learn-feature-callout .registration-pill::before { background: #367c43; }
 .learn-feature-callout__urgency { padding: 5px 0 5px 15px; border: 0; border-left: 3px solid var(--c-tan); border-radius: 0; background: transparent; }
 .learn-feature-callout__urgency p { color: var(--text); font-size: .98rem; line-height: 1.5; }
 .learn-feature-callout__urgency p:first-child { font-weight: 650; }
@@ -1774,20 +1765,7 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 [data-theme="dark"] .programme-part__eyebrow {
   color: #e7bd9b;
 }
-.mc .registration-pill {
-  background: #e8f4e7;
-  border-color: #6f9e73;
-  color: #174b2b;
-  font-weight: 750;
-}
-.mc .registration-pill::before { background: #28733b; }
 .mc__facts { margin-top: 14px; }
-[data-theme="dark"] .mc .registration-pill {
-  background: #203b2a;
-  border-color: #83b58b;
-  color: #eff9ef;
-}
-[data-theme="dark"] .mc .registration-pill::before { background: #a5e0ae; }
 @media (max-width: 700px) {
   .programme-roadmap--sequential .programme-session-card__meta {
     position: static;
