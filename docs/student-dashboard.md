@@ -40,3 +40,12 @@
 - **Student and client accounts**: the switch is in Settings and is remembered on that device (`cca-mode`).
 - **Shared pieces**: `partials/footer.njk` + `footer.css`, `partials/loader-css.njk`.
 - **Carousels** accept arrows (hold to run), dragging with a flick, and sideways scrolling.
+
+## Fifth round, 23 December 2026
+
+- **Home** no longer has a fixed introduction card. Order: next session you have booked and balances (only if any), Coming up at CCA, My programmes, My resources, Announcements, Free for you, Fresh from the desk. Each programme's own card says what is up next in it.
+- **Kinds of member**: free account (welcome tiles), students (programme types masterclass, course, programme, workshop), shop customers (programme type `resource`, shown under My resources). All use the same enrolment records.
+- **Live sessions** shows booked sessions with joining links, then public dates of programmes the person has not joined, without links.
+- **Announcements**: `audience` is `all`, `balance` or `not_joined`. A programme's announcement reaches only people in it; `not_joined` reaches only people who are not.
+- **Certificates**: states are active, revoked, expired. `programmes.cert_valid_months` sets expiry when a certificate is issued. Changes go only through `set_certificate_status` and `delete_certificate` (needs the word DELETE). `certificate_log` keeps a private history; a deleted number can never be reused.
+- SQL: migration `certificates_expiry_history_announcement_audience`.

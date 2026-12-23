@@ -387,6 +387,8 @@ collections:
       - { name: image, label: Image, widget: image, required: false }
       - { name: image_alt, label: Image description, widget: string, required: false }
       - { name: image_art, label: Image without words, widget: string, required: false, hint: "Used beside the title in the student dashboard." }
+      - { name: image_line_1, label: "Message on the picture, line 1", widget: string, required: false }
+      - { name: image_line_2, label: "Message on the picture, line 2", widget: string, required: false }
       - name: sessions
         label: Sessions
         widget: list
