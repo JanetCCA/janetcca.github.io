@@ -6,13 +6,13 @@
   "featured": true,
   "start_date": "2027-01-12",
   "kicker": "Starts Tuesday 12 January 2027",
-  "summary": "For established coaches, consultants and educators who already have paying clients, mostly through referrals, and want a predictable way to attract more, using LinkedIn-first content and Meta ads.",
+  "summary": "For established coaches, consultants and educators who already have paying clients, mostly through referrals, and want a predictable way to attract more. Create useful content once, starting with LinkedIn, adapt it for Instagram, Facebook or wherever your clients spend time, then use Meta ads to bring in enquiries.",
   "audience": "Established coaches, consultants, educators, trainers and mentors who sell their expertise. You already have paying clients, mostly through referrals and word of mouth, and you want a clearer, more predictable way to turn visibility into qualified enquiries. Not designed for physical-product sellers.",
   "objectives": [
     "A clear ideal client and offer direction",
     "Stronger positioning and value messaging",
     "Content pillars and a bank of content ideas",
-    "A practical LinkedIn-first content plan",
+    "A 30-day content plan that starts on LinkedIn and is adapted for one more platform where your buyers are, such as Instagram or Facebook",
     "An AI-supported workflow (Claude and ChatGPT) for producing and organising content",
     "A planned and set-up Meta ads campaign, and how to read its results"
   ],
@@ -26,8 +26,8 @@
   "pricing": "Early bird KES 7,500: first 10 seats or until 31 December, whichever comes first. Standard KES 9,500. Prefer to split it? Pay in two instalments (Lipa Mdogo Mdogo): early bird 2 × KES 4,000, standard 2 × KES 5,000, balance due Sunday 10 January 2027, 7:00 PM EAT.",
   "register_label": "Register now",
   "register_url": "https://expertise.confidentcreatoracademy.com",
-  "image": "",
-  "image_alt": "",
+  "image": "/assets/img/programmes/from-expertise-to-clients.svg",
+  "image_alt": "From Expertise to Clients, a live CCA masterclass, 12 to 21 January 2027. A fingerprint line unwinds into a path that leads through a lit doorway.",
   "sessions": [
     {
       "number": 1,
@@ -65,7 +65,7 @@
     {
       "number": 4,
       "title": "From Content Ideas to a Consistent System",
-      "description": "AI-supported planning, a repeatable content workflow, and repurposing into the places your ideal client spends time.",
+      "description": "Plan with the help of AI, set up a content routine you can repeat, and learn how to turn one piece of content into posts for Instagram, Facebook or wherever your ideal client spends time.",
       "objectives": [],
       "starts": "2027-01-15T19:00:00+03:00",
       "duration_minutes": 90,
@@ -108,7 +108,7 @@
   ],
   "sessions_note": "Use this window to apply your Part 1 content system at your own pace, with light WhatsApp check-ins, before moving into Meta Ads.",
   "capacity_note": "A small cohort, capped at 25 seats.",
-  "earlybird_note": "Early-bird price: KES 7,500 — first 10 seats or until 31 December 2026, whichever comes first.\\nStandard price: KES 9,500.",
+  "earlybird_note": "Early-bird price: KES 7,500, first 10 seats or until 31 December 2026, whichever comes first. Standard price: KES 9,500.",
   "pricing_lines": [
     {
       "label": "Early bird",
@@ -136,5 +136,35 @@
       "text": "Sunday 10 January 2027, 7:00 PM EAT.",
       "class": "pricing-note"
     }
-  ]
+  ],
+  "earlybird_ends": "2026-12-31T23:59:59+03:00",
+  "earlybird_price": "KES 7,500",
+  "standard_price": "KES 9,500",
+  "seats": 25,
+  "earlybird_seats": 10,
+  "checkout_url": "https://expertise.confidentcreatoracademy.com/?checkout=1",
+  "reach": {
+    "heading": "Create it once. Use it where your clients are.",
+    "text": "You don't have to be a LinkedIn person. You start there because it helps you explain your expertise clearly. Then you learn how to reshape the same idea for Instagram, Facebook or wherever your clients spend time, without starting again from zero.",
+    "steps": [
+      {
+        "platform": "LinkedIn",
+        "text": "Start here. Write one useful post about what you know."
+      },
+      {
+        "platform": "Instagram",
+        "text": "Turn the same idea into a carousel or a short video."
+      },
+      {
+        "platform": "Facebook",
+        "text": "Share it as a post your community can talk about."
+      },
+      {
+        "platform": "X and others",
+        "text": "Pull out the strongest point and say it in a line or two."
+      }
+    ],
+    "note": "Your 30-day plan covers LinkedIn plus one more platform where your buyers are. It is one simple way of working, not a different strategy for every app."
+  },
+  "image_art": "/assets/img/programmes/from-expertise-to-clients-art.svg"
 }

@@ -1,0 +1,47 @@
+{%- set footNav = site.menu | liveLinks(collections.posts.length, resources.items.length) -%}
+<footer class="cf"{% if portal %} data-foot hidden{% endif %}>
+  <div class="cf__in">
+    <div class="cf__brand">
+      <a href="/"><img src="{{ site.logo_dark or site.logo_light }}" alt="{{ site.logo_alt or site.name }}" width="459" height="164" loading="lazy"></a>
+      <p>{{ site.footer_text }}</p>
+      <ul class="cf__social">
+        {%- for c in site.channels | filled("url") %}{% set ic = c.name | socialIcon %}
+        <li><a href="{{ c.url }}" rel="noopener" target="_blank" aria-label="{{ c.name }}" title="{{ c.name }}">{% if ic %}{{ ic | safe }}{% else %}<span>{{ c.mark or c.name }}</span>{% endif %}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <nav aria-label="Explore CCA">
+      <h2>Explore</h2>
+      <ul>
+        {%- for item in footNav %}{% if item.url != "/" %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {%- endif %}{% endfor %}
+        <li><a href="/about/">About CCA</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Your learning">
+      <h2>Your learning</h2>
+      <ul>
+        <li><a href="/dashboard/">My dashboard</a></li>
+        <li><a href="/hub/">Student hub</a></li>
+        <li><a href="/learn/live-masterclasses/">Live masterclasses</a></li>
+        <li><a href="/verify/">Verify a certificate</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        {%- if site.contact.email %}<li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}
+        {%- if site.contact.whatsapp_link %}<li><a href="{{ site.contact.whatsapp_link }}" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a></li>{% endif %}
+      </ul>
+      {%- set addr = (site.address or site.location or "") %}{% if addr %}
+      <address>{% for part in addr.split(", ") %}<span>{{ part }}</span>{% endfor %}</address>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="cf__end">
+    <p>&copy; {{ "" | year }} {{ site.name }}</p>
+    <ul><li><a href="/brand/">Logo</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li>{% if not portal %}<li><a href="#" data-consent-open>Cookie settings</a></li>{% endif %}<li><button type="button" class="calm-toggle" data-calm-toggle aria-pressed="false">Calm mode: off</button></li>{% if not portal %}<li><a href="/studio/" rel="nofollow">Studio</a></li>{% endif %}</ul>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector("[data-calm-toggle]");if(!b)return;var h=document.documentElement;function sync(){var on=h.classList.contains("calm");b.setAttribute("aria-pressed",on?"true":"false");b.textContent="Calm mode: "+(on?"on":"off")}sync();b.addEventListener("click",function(){var on=h.classList.toggle("calm");try{localStorage.setItem("cca-calm",on?"1":"0")}catch(e){}sync()})})();</script>

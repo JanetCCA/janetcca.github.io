@@ -1,0 +1,19 @@
+<style id="cca-loader-css">
+.ld{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#FEF2EA;color:#231810;--ld-fill:#231810;--ld-ghost:rgba(174,127,98,.28);--ld-glint:#FCCDAC;--ld-t:1.5s;border-radius:0;transition:transform .85s cubic-bezier(.76,0,.24,1),border-radius .85s cubic-bezier(.76,0,.24,1);will-change:transform;animation:ld-failsafe 0s 4.5s forwards}
+[data-theme="dark"] .ld{background:#1B130E;color:#FCCDAC;--ld-fill:#FCCDAC;--ld-ghost:rgba(174,127,98,.34);--ld-glint:#fff}
+.ld__in{width:min(78vw,420px);transition:transform .85s cubic-bezier(.76,0,.24,1),opacity .5s ease;text-align:center}
+.ld__logo{position:relative;aspect-ratio:459/164;width:100%;-webkit-mask:url(/assets/img/cca-logo-light.png) center/contain no-repeat;mask:url(/assets/img/cca-logo-light.png) center/contain no-repeat;background:var(--ld-ghost)}
+.ld__logo::before,.ld__logo::after{content:"";position:absolute;inset:0;-webkit-mask:inherit;mask:inherit}
+.ld__logo::before{background:linear-gradient(90deg,var(--ld-fill) 0 46%,transparent 54%) 100% 0/230% 100% no-repeat;animation:ld-fill var(--ld-t) cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld__logo::after{background:linear-gradient(90deg,transparent 40%,var(--ld-glint) 50%,transparent 60%) 100% 0/230% 100% no-repeat;mix-blend-mode:normal;opacity:.9;animation:ld-fill var(--ld-t) cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld__line{display:block;height:1px;margin:22px auto 0;width:56%;background:linear-gradient(90deg,transparent,#AE7F62,transparent);transform:scaleX(0);transform-origin:center;animation:ld-line var(--ld-t) cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld.ld--out{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 120px 120px;pointer-events:none}
+.ld.ld--out .ld__in{transform:translateY(-14vh);opacity:0}
+.ld.ld--gone{display:none}
+@keyframes ld-fill{to{background-position:0 0}}
+@keyframes ld-line{to{transform:scaleX(1)}}
+@keyframes ld-failsafe{to{visibility:hidden;pointer-events:none}}
+html.ld-lock{overflow:hidden}
+html.calm .ld,.ld-skip .ld{display:none}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
+</style>

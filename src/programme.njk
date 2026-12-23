@@ -7,6 +7,7 @@ pagination:
 permalink: "/learn/{{ p.slug }}/"
 eleventyExcludeFromCollections: true
 eleventyComputed:
+  share_image: "{% if p.image and '.svg' in p.image %}{{ p.image | replace('.svg', '.jpg') }}{% endif %}"
   seo_title: "{{ p.title | safe }} | Confident Creator Academy"
   seo_description: "{{ p.summary | safe }}"
 ---
@@ -58,12 +59,22 @@ eleventyComputed:
     {%- endif %}
   </div>
 
+  {%- if p.reach and p.reach.heading %}
+  <section class="reach" aria-labelledby="reach-h">
+    <h2 id="reach-h">{{ p.reach.heading }}</h2>
+    <p class="reach__text">{{ p.reach.text }}</p>
+    <p class="reach__eg">For example, one idea can travel like this:</p>
+    <ol>{% for r in p.reach.steps %}<li><b>{{ r.platform }}</b><span>{{ r.text }}</span></li>{% endfor %}</ol>
+    {%- if p.reach.note %}<p class="reach__note">{{ p.reach.note }}</p>{% endif %}
+  </section>
+  {%- endif %}
+
   {%- if p.sessions.length %}
   <section class="programme-schedule" aria-labelledby="programme-schedule-title">
     <div class="programme-schedule__heading">
       <p class="programme-info-card__eyebrow">The learning journey</p>
       <h2 id="programme-schedule-title">{{ p.sessions.length }} live sessions. Two focused parts.</h2>
-      <p>Build your organic content system first. Put it into practice before moving on to Meta Ads.</p>
+      <p>Build your content system first. Put it into practice before moving on to Meta Ads.</p>
     </div>
     {%- if p.sessions[0].part %}
     <div class="programme-roadmap programme-roadmap--sequential">

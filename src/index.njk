@@ -97,8 +97,14 @@ cms_entry: "#/collections/pages/entries/home"
         {%- if mc.capacity_note %}<p>{{ mc.capacity_note }}</p>{% endif %}
         {%- if mc.earlybird_note %}<p>{{ mc.earlybird_note }}</p>{% endif %}
       </div>
+      {%- if mc.earlybird_ends %}
+      <div class="cd" data-offer data-until="{{ mc.earlybird_ends }}"><p>Early bird ends in</p><div class="cd__t" data-clock></div></div>
+      {%- endif %}
       {%- if mc.facts and mc.facts.length %}<ul class="mc__facts" aria-label="Format">{% for f in mc.facts %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+      {%- if mc | canRegister %}<a class="btn btn--light mc__go" href="{{ mc.register_url }}" rel="noopener">Reserve my seat</a>{% endif %}
     </div>
+    <div class="mc__side">
+    {%- if mc.image %}<a class="mc__art" href="/learn/{{ mc.slug }}/"><img src="{{ mc.image }}" alt="{{ mc.image_alt }}" width="1600" height="900" loading="lazy"></a>{% endif %}
     <div class="mc__panel">
       {%- if mc.sessions.length %}
       <h3>One {{ (mc.kind or "programme") | lower }}, {{ mc.sessions.length }} live sessions</h3>
@@ -109,6 +115,7 @@ cms_entry: "#/collections/pages/entries/home"
         {%- if mc | canRegister %}<a class="btn btn--light" href="{{ mc.register_url }}" rel="noopener">{{ mc.register_label or "Register" }}</a>{% endif %}
         <a class="btn btn--tan" href="/learn/{{ mc.slug }}/">Details</a>
       </div>
+    </div>
     </div>
   </div>
 </section>

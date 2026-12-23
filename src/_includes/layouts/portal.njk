@@ -16,12 +16,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/student.css?v=4">
+<link rel="stylesheet" href="/assets/css/footer.css?v=1">
+<link rel="stylesheet" href="/assets/css/student.css?v=5">
+{% include "partials/loader-css.njk" %}
 </head>
 <body>
+<div class="ld ld--dash" id="ld" role="status"><div class="ld__in"><div class="ld__logo"></div><span class="ld__line"></span><p class="ld__say">Opening your CCA dashboard…</p></div></div>
 {{ content | safe }}
+{% set portal = true %}{% include "partials/footer.njk" %}
+<a class="to-top" href="#app" data-to-top aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
-<script src="/assets/js/loop-carousel.js?v=4" defer></script>
-<script src="/assets/js/student.js?v=4" defer></script>
+<script src="/assets/js/loop-carousel.js?v=5" defer></script>
+<script src="/assets/js/student.js?v=5" defer></script>
 </body>
 </html>

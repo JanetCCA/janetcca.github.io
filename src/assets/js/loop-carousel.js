@@ -11,7 +11,7 @@
     if (originals.length < 2) { carousel.dataset.looping = 'false'; return; }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var clones = [], cycleWidth = 0, base = 0, position = 0, copies = 0;
-    var raf = 0, last = 0, speed = 24, dragging = false, startX = 0, startPosition = 0, moved = false, pointerId = null, glide = 0, held = false;
+    var raf = 0, last = 0, speed = 24, dragging = false, startX = 0, startPosition = 0, moved = false, pointerId = null, glide = 0, held = false, run = 0, vel = 0, lastX = 0, lastT = 0;
     var resizeObserver = null, resizeTimer = 0;
     function clearClones() { clones.forEach(function (node) { node.remove(); }); clones = []; }
     function measure() {
@@ -57,7 +57,8 @@
       if (!carousel.isConnected) { raf = 0; if (resizeObserver) resizeObserver.disconnect(); return; }
       if (!last) last = now;
       var dt = Math.min(50, now - last); last = now;
-      if (glide) { var g = Math.abs(glide) < 1 ? glide : glide * Math.min(1, dt / 110); position += g; glide -= g; wrap(); paint(); }
+      if (run) { position += run * 1100 * dt / 1000; wrap(); paint(); }
+      else if (glide) { var g = Math.abs(glide) < 1 ? glide : glide * Math.min(1, dt / 110); position += g; glide -= g; wrap(); paint(); }
       else if (!reduce && !dragging && !held && !document.hidden) {
         position += speed * dt / 1000;
         if (position >= base + cycleWidth) position -= cycleWidth;
@@ -69,7 +70,7 @@
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
     function down(e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true; moved = false; startX = e.clientX; startPosition = position; pointerId = e.pointerId; glide = 0;
+      dragging = true; moved = false; startX = e.clientX; startPosition = position; pointerId = e.pointerId; glide = 0; vel = 0; lastX = e.clientX; lastT = e.timeStamp;
     }
     function move(e) {
       if (!dragging || e.pointerId !== pointerId) return;
@@ -79,10 +80,14 @@
         carousel.classList.add('is-dragging');
         if (carousel.setPointerCapture) { try { carousel.setPointerCapture(pointerId); } catch (_) {} }
       }
-      if (moved) { position = startPosition - dx; wrap(); paint(); }
+      if (moved) {
+        var gone = e.timeStamp - lastT; if (gone > 0) vel = .5 * vel + .5 * (lastX - e.clientX) / gone; lastX = e.clientX; lastT = e.timeStamp;
+        position = startPosition - dx; wrap(); paint();
+      }
     }
-    function up() {
+    function up(e) {
       if (!dragging) return;
+      if (moved && !reduce && e && e.timeStamp - lastT < 90) glide = Math.max(-900, Math.min(900, vel * 260)); // a flick carries on, then settles
       dragging = false; pointerId = null; carousel.classList.remove('is-dragging');
       if (moved) setTimeout(function () { moved = false; }, 0);
     }
@@ -92,6 +97,11 @@
     carousel.addEventListener('pointercancel', up);
     carousel.addEventListener('lostpointercapture', up);
     carousel.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // Trackpad, sideways wheel or Shift + wheel moves the cards; ordinary scrolling still scrolls the page.
+    carousel.addEventListener('wheel', function (e) {
+      var by = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0; if (!by) return;
+      e.preventDefault(); glide = 0; position += by; wrap(); paint();
+    }, { passive: false });
     carousel.addEventListener('dragstart', function (e) { e.preventDefault(); });
     // The whole card opens its article, not only its title.
     carousel.addEventListener('click', function (e) {
@@ -103,7 +113,14 @@
     // Arrow buttons in the same section, where a page has them.
     var section = carousel.closest('section');
     if (section) section.querySelectorAll('[data-cca-step]').forEach(function (b) {
+      // Press and hold to run through the cards quickly.
+      var hold = 0, ran = false, dir = Number(b.getAttribute('data-cca-step')) < 0 ? -1 : 1;
+      function stopRun() { clearTimeout(hold); run = 0; }
+      b.addEventListener('pointerdown', function () { ran = false; clearTimeout(hold); if (!reduce) hold = setTimeout(function () { ran = true; glide = 0; run = dir; }, 260); });
+      ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (n) { b.addEventListener(n, stopRun); });
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       b.addEventListener('click', function () {
+        if (ran) { ran = false; return; }
         var step = originals[originals.length - 1].getBoundingClientRect().width + 20, by = step * Number(b.getAttribute('data-cca-step'));
         if (reduce) { position += by; wrap(); paint(); } else glide += by;
       });

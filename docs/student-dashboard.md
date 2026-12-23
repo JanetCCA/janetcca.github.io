@@ -31,3 +31,12 @@
 - **Organisations**: `organisations` (name and kind; legal details optional), `organisation_members` (owner, admin, member), `enrolments.organisation_id`. When a team purchase is built, give each member a normal enrolment that points to the organisation; access, progress and certificates then work unchanged. No seat counts, invitations or tiers exist yet.
 - **Phones** are stored with their country code; a trigger tidies Kenyan numbers from the checkout.
 - **Carousels**: every moving carousel uses `loop-carousel.js` (`data-cca-carousel`). The whole card opens its article.
+
+## Fourth round, 23 December 2026
+
+- **Programme identity**: `src/assets/img/programmes/`. The `.svg` has the title and moves by itself, `-art.svg` has no words, `.jpg` is for sharing. Set in the programme's `image` and `image_art`.
+- **Promotion on Home and in "More from CCA"** (`promo()` in student.js) comes from the programme's own details: `earlybird_ends`, `earlybird_price`, `standard_price`, `seats`, `checkout_url`, `reach`. The countdown removes itself when the early bird date passes. If the first 10 seats go earlier, change `earlybird_ends` and the price notes by hand.
+- **Register** in the dashboard opens `checkout_url` (the landing page with `?checkout=1`, which opens the payment pop-up). The checkout itself is unchanged.
+- **Student and client accounts**: the switch is in Settings and is remembered on that device (`cca-mode`).
+- **Shared pieces**: `partials/footer.njk` + `footer.css`, `partials/loader-css.njk`.
+- **Carousels** accept arrows (hold to run), dragging with a flick, and sideways scrolling.

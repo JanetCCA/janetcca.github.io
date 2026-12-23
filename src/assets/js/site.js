@@ -100,4 +100,15 @@
       if (main) { main.setAttribute("tabindex", "-1"); main.focus({ preventScroll: true }); }
     });
   }
+
+  // Counts down to a real deadline from the programme's own details, then removes itself.
+  document.querySelectorAll("[data-until]").forEach(function (box) {
+    var end = Date.parse(box.getAttribute("data-until")), t = 0;
+    function draw() {
+      var left = Math.floor((end - Date.now()) / 60000), offer = box.closest("[data-offer]");
+      if (!(left > 0)) { clearInterval(t); if (offer) offer.hidden = true; else box.hidden = true; return; }
+      box.querySelector("[data-clock]").innerHTML = [[Math.floor(left / 1440), "days"], [Math.floor(left / 60) % 24, "hours"], [left % 60, "min"]].map(function (x) { return "<span><b>" + x[0] + "</b>" + x[1] + "</span>"; }).join("");
+    }
+    draw(); t = setInterval(draw, 20000);
+  });
 })();

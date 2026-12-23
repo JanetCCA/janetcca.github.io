@@ -366,10 +366,27 @@ collections:
       - { name: pricing, label: Prices and deadlines, widget: text, required: false, hint: "Keep it matching your checkout." }
       - { name: capacity_note, label: Cohort capacity note, widget: string, required: false, hint: "Use a real capacity limit; never state an unverified remaining-seat count." }
       - { name: earlybird_note, label: Early-bird deadline note, widget: text, required: false, hint: "Keep the price, seat limit and deadline consistent with checkout." }
+      - { name: earlybird_ends, label: Early bird ends, widget: datetime, required: false, format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Drives the countdown. Keep it matching your checkout." }
+      - { name: earlybird_price, label: Early bird price, widget: string, required: false }
+      - { name: standard_price, label: Standard price, widget: string, required: false }
+      - { name: earlybird_seats, label: Early bird seats, widget: number, value_type: int, required: false }
+      - { name: seats, label: Total seats, widget: number, value_type: int, required: false }
+      - { name: checkout_url, label: Link that opens the payment pop-up, widget: string, required: false }
+      - name: reach
+        label: Where the content can be used
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: heading, label: Heading, widget: string, required: false }
+          - { name: text, label: Text, widget: text, required: false }
+          - { name: steps, label: Platforms, widget: list, required: false, fields: [{ name: platform, label: Platform, widget: string }, { name: text, label: Example, widget: string }] }
+          - { name: note, label: Small note, widget: text, required: false }
       - { name: register_label, label: Button text, widget: string, default: Register }
       - { name: register_url, label: Registration link, widget: string, required: false }
       - { name: image, label: Image, widget: image, required: false }
       - { name: image_alt, label: Image description, widget: string, required: false }
+      - { name: image_art, label: Image without words, widget: string, required: false, hint: "Used beside the title in the student dashboard." }
       - name: sessions
         label: Sessions
         widget: list
