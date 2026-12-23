@@ -856,7 +856,8 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 [data-theme="dark"] .pt-switch button { color: var(--c-peach); }
 [data-theme="dark"] .pt-switch button[aria-selected="true"] { background: var(--c-peach); color: var(--c-espresso); }
 .pt-tabs { display: flex; overflow-x: auto; flex-wrap: nowrap; max-width: 100%; border-radius: 22px; }
-.pt-tabs button { white-space: nowrap; }
+.pt-tabs { align-items: center; } .pt-tabs button, .pt-tabs a { white-space: nowrap; flex: none; } .pt-tabs a { padding-right: 12px; }
+.pt-table.is-people { min-width: 820px; } .pt-table.is-people summary { cursor: pointer; }
 .pt-form { display: grid; gap: 14px; max-width: 640px; }
 .pt-form label { display: grid; gap: 6px; font-weight: 600; font-size: 1rem; }
 .pt-form input, .pt-form select, .pt-form textarea, .pt-filters select, .pt-filters input, .pt-search input { font: 500 1.05rem/1.4 var(--f-body); padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--text); width: 100%; box-sizing: border-box; min-height: 48px; }

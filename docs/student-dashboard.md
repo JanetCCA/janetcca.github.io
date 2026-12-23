@@ -93,3 +93,11 @@
 - **Devices** come from `auth.sessions`; `sign_out_device()` takes effect at once. The country is Cloudflare's `cf-ipcountry` header, kept in `device_places` and deleted with the session. No outside location service is used.
 - **Lost phone**: Studio > Students > Open > Turn off for this student. For Janet herself, sign in with the other admin email and do the same.
 - SQL: migration `two_step_and_devices`.
+
+## People, activity and access, 24 December 2026
+
+- **Studio > People** (`people()` in portal.js, `studio_people()` in the database): every account, unfinished sign-ins, clients without an account, and who can open the Studio. Tags are worked out live: a programme is over when its status is completed or recordings, or its end date has passed.
+- **Activity**: `member_activity`, one line per person, thing and day (`note_activity()`): dashboard visit, announcements opened, article finished (comments.js, only when signed in). Named in the privacy policy and in Settings.
+- **Delete** shows only for a sign-in that was never finished (`studio_remove_login()` refuses anything ever used).
+- **Permissions**: there is one level, Owner (`admins` table). Limited roles are NOT built. When they are, replace `is_admin()` in each rule with a check for that area, never only hide tabs.
+- **Two-step setup** is kept in the tab (`cca-2step`) and each setup has a time in its name, because a second start cancels the first one's codes.

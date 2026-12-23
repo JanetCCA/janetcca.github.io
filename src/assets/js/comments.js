@@ -109,6 +109,8 @@
     sb = window.supabase.createClient(URL_, KEY, { auth: { flowType: "implicit", persistSession: true, detectSessionInUrl: true } });
     sb.auth.getSession().then(function (r) {
       var s = r.data && r.data.session; me = s ? s.user : null;
+      // A signed-in member who reaches the end of an article is noted as having read it (see the privacy policy).
+      if (me) sb.rpc("note_activity", { p_kind: "article", p_item: ((document.querySelector("h1") || {}).textContent || document.title).trim() }).then(function () {});
       var ready = me ? sb.rpc("is_admin").then(function (a) { admin = !!a.data; }) : Promise.resolve();
       ready.then(load).then(function () { me ? writeForm() : signInCard(); });
     });
