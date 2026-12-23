@@ -24,8 +24,16 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
-  <h2 id="clinic-letter-title">“How do I position my expertise so people immediately understand what I do and who I help?”</h2>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: I know what I do, but I struggle to explain it clearly online</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>I have been working in my field for a number of years and I know I have useful experience, but whenever someone asks what I do, I find myself giving a long explanation. I offer a few related services, and I am worried that if I focus on one particular audience or problem, people will assume I cannot help with anything else.</p>
+<p>My online profiles are not much better. I have listed my qualifications, experience and services, but I am not sure a person visiting my page can quickly understand why they should contact me. I see other professionals explaining their work so simply, and sometimes I feel like I am making something I know very well sound confusing.</p>
+<p>I want the right people to recognise that I can help them, without making my work sound smaller than it is or using those generic statements everyone in my industry seems to use.</p>
+<p>How do I communicate what I do in a way that is clear and specific, without feeling like I am boxing myself in?</p>
+<p>Regards,<br>[Name]</p>
+  </div>
 </aside>
 
 ## Janet says
