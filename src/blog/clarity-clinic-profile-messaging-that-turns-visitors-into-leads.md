@@ -24,8 +24,16 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
-  <h2 id="clinic-letter-title">“How do I fix unclear messaging on my profile so it converts visitors into leads?”</h2>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: People visit my profile, but hardly anyone asks about my services</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>I have noticed that people are viewing my profile, following me and occasionally reacting to my posts, but very few actually enquire about the services I offer. I have tried changing my bio a few times. At the moment it mentions my professional title, qualifications and the different things I do, but I am beginning to think it still does not tell people enough.</p>
+<p>I do not want my profile to sound like an advert, and I am not comfortable making big claims just to convince someone to contact me. I also offer more than one service, so I am not sure how much I should include without making the whole thing confusing.</p>
+<p>When someone lands on my page, I want them to understand whether I can help with their problem and what they should do next. But I am not sure if the issue is my wording, the way I present my services or the fact that I do not have a clear next step.</p>
+<p>What should I prioritise so my profile does more than just look professional?</p>
+<p>Thank you,<br>[Name]</p>
+  </div>
 </aside>
 
 ## Janet says
