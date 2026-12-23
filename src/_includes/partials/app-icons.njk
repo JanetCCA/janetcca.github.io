@@ -1,0 +1,7 @@
+{#- The icon and name people get when they add the site to their Home Screen. The dark version is offered when the device is in dark mode. -#}
+{%- set app = "dashboard" if portal else "site" %}
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-light.png" data-app-icon>
+<link rel="manifest" href="/{{ app }}-light.webmanifest" data-app-manifest>
+<script>(function(){try{if(matchMedia("(prefers-color-scheme: dark)").matches){document.querySelector("[data-app-icon]").href="/assets/icons/apple-dark.png";document.querySelector("[data-app-manifest]").href="/{{ app }}-dark.webmanifest"}}catch(e){}})();</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{ 'CCA Dashboard' if portal else 'CCA' }}">

@@ -20,12 +20,20 @@
       "url": "/start/"
     },
     {
-      "label": "Learn with us",
-      "url": "/learn/"
-    },
-    {
-      "label": "Work with us",
-      "url": "/work/"
+      "label": "Work with CCA",
+      "url": "",
+      "children": [
+        {
+          "label": "Learn with us",
+          "url": "/learn/",
+          "text": "For students: programmes, masterclasses and learning resources."
+        },
+        {
+          "label": "Work with us",
+          "url": "/work/",
+          "text": "For clients: consultations, advisory and professional engagements."
+        }
+      ]
     },
     {
       "label": "Results",
@@ -40,12 +48,16 @@
       "url": "/resources/"
     },
     {
-      "label": "The Clarity Clinic",
-      "url": "/clarity-clinic/"
-    },
-    {
       "label": "Blog",
-      "url": "/blog/"
+      "url": "/blog/",
+      "children": [
+        {
+          "label": "The Clarity Clinic",
+          "url": "/clarity-clinic/",
+          "text": "Real marketing questions from professionals and business owners, answered clearly.",
+          "tag": "Editorial series"
+        }
+      ]
     },
     {
       "label": "Contact",
@@ -103,8 +115,8 @@
     "script_font_name": "Beautifully Delicious Script",
     "script_font_file": ""
   },
-  "logo_light": "/assets/img/cca-logo-light.png",
-  "logo_dark": "/assets/img/cca-logo-dark.png",
+  "logo_light": "/assets/img/cca-logo-light.svg",
+  "logo_dark": "/assets/img/cca-logo-dark.svg",
   "logo_alt": "Confident Creator Academy",
   "analytics_id": "G-LH826MG1JZ",
   "address": "General Mathenge Drive, Westlands, Nairobi, Kenya"

@@ -58,7 +58,17 @@ singletons:
         hint: "Drag to reorder. Resources hides itself until the library has something in it."
         fields:
           - { name: label, label: Text, widget: string }
-          - { name: url, label: Link, widget: string, hint: "A page like /learn/ or a full web address." }
+          - { name: url, label: Link, widget: string, required: false, hint: "A page like /learn/ or a full web address. Leave empty if this item only opens a dropdown." }
+          - name: children
+            label: Dropdown items
+            widget: list
+            required: false
+            summary: "{{label}} → {{url}}"
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: text, label: Short description, widget: string, required: false }
+              - { name: tag, label: Small label above, widget: string, required: false }
       - name: channels
         label: Social channels
         widget: list
@@ -525,7 +535,7 @@ collections:
               - { name: link_label, label: Link text, widget: string }
               - { name: url, label: Link, widget: string }
           - name: hub_desk
-            label: Student hub link
+            label: Student dashboard link
             widget: object
             fields:
               - { name: title, label: Title, widget: string }
@@ -782,21 +792,5 @@ collections:
           - { name: heading, label: Headline, widget: string }
           - { name: intro, label: Intro, widget: text }
           - { name: direct_heading, label: Direct contact heading, widget: string }
-          - { name: seo_title, label: Search title, widget: string }
-          - { name: seo_description, label: Search description, widget: text }
-
-      - name: hub
-        label: Student hub
-        file: src/_data/hub.json
-        fields:
-          - { name: heading, label: Headline, widget: string }
-          - { name: intro, label: Intro, widget: text }
-          - { name: hub_url, label: Student dashboard link, widget: string, required: false, hint: "Once your Lovable student dashboard is live, paste its address here and a button appears." }
-          - { name: hub_button_label, label: Dashboard button text, widget: string }
-          - { name: access_text, label: Access text, widget: text }
-          - { name: sessions_heading, label: Sessions heading, widget: string }
-          - { name: sessions_note, label: Note under sessions, widget: text, required: false }
-          - { name: sessions_empty, label: Text when no sessions are coming up, widget: string }
-          - { name: help_heading, label: Help heading, widget: string }
           - { name: seo_title, label: Search title, widget: string }
           - { name: seo_description, label: Search description, widget: text }

@@ -52,9 +52,9 @@
   ],
   "hub_desk": {
     "title": "Already enrolled?",
-    "text": "Your sessions, materials and access are in the student hub.",
-    "link_label": "Go to the student hub",
-    "url": "/hub/"
+    "text": "Your sessions, materials and certificates are in your student dashboard.",
+    "link_label": "Open my dashboard",
+    "url": "/dashboard/"
   },
   "cta": {
     "heading": "Looking for a speaker, moderator or trainer?",

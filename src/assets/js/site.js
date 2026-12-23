@@ -24,6 +24,20 @@
     });
   }
 
+  // Dropdowns in the main menu. A mouse opens them on hover (CSS); taps, clicks and the keyboard use the button.
+  var groups = Array.prototype.slice.call(document.querySelectorAll("[data-nav-group]"));
+  var shutGroups = function (but) { groups.forEach(function (g) { if (g !== but) { g.classList.remove("is-open"); g.querySelector(".nav__more").setAttribute("aria-expanded", "false"); } }); };
+  groups.forEach(function (g) {
+    var b = g.querySelector(".nav__more");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); var on = !g.classList.contains("is-open"); shutGroups(g);
+      g.classList.toggle("is-open", on); b.setAttribute("aria-expanded", String(on));
+    });
+    g.addEventListener("keydown", function (e) { if (e.key === "Escape" && g.classList.contains("is-open")) { shutGroups(); b.focus(); } });
+    g.addEventListener("focusout", function (e) { if (e.relatedTarget && !g.contains(e.relatedTarget)) shutGroups(); });
+  });
+  if (groups.length) document.addEventListener("click", function (e) { if (!e.target.closest("[data-nav-group]")) shutGroups(); });
+
   // "Edit this page" appears only in a browser that is signed in to the editor.
   try {
     if (localStorage.getItem("sveltia-cms.user")) {

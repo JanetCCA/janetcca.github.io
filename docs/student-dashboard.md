@@ -49,3 +49,12 @@
 - **Announcements**: `audience` is `all`, `balance` or `not_joined`. A programme's announcement reaches only people in it; `not_joined` reaches only people who are not.
 - **Certificates**: states are active, revoked, expired. `programmes.cert_valid_months` sets expiry when a certificate is issued. Changes go only through `set_certificate_status` and `delete_certificate` (needs the word DELETE). `certificate_log` keeps a private history; a deleted number can never be reused.
 - SQL: migration `certificates_expiry_history_announcement_audience`.
+
+## Website menu, footer and app icon, 23 December 2026
+
+- **Menu**: `site.menu` items can have `children` (Site settings, Menu). An item with no link only opens its dropdown. Desktop opens on hover, tap or keyboard; the phone menu shows everything at once.
+- **Student Hub** is gone. `/hub/` only forwards old links to `/dashboard/`.
+- **Logo**: `cca-logo-light.svg` and `-dark.svg` are traced from the original PNG, so the small letters stay sharp. The PNGs remain for downloads, certificates and search engines.
+- **Footer**: social links and location have their own row (`cf__meet`).
+- **Home Screen app**: `partials/app-icons.njk` and `webmanifest.11ty.js`. Light or dark is chosen when the person adds the app.
+- **Certificates**: the Studio list uses `search_certificates()` in the database, 50 rows at a time.

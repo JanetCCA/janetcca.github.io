@@ -81,6 +81,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
   eleventyConfig.addPassthroughCopy({ "src/assets/video": "assets/video" });
   eleventyConfig.addPassthroughCopy({ "src/assets/brand": "assets/brand" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css/site.css": "assets/css/site.css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css/footer.css": "assets/css/footer.css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css/student.css": "assets/css/student.css" });
@@ -279,6 +281,10 @@ export default function (eleventyConfig) {
     }) + " EAT"
   );
   // Menu and homepage links to Resources stay hidden until the library has something in it.
+  eleventyConfig.addFilter("isHere", (item, here) => [item, ...(item.children || [])].some((i) => i.url && (i.url === "/" ? here === "/" : String(here || "").startsWith(i.url))));
+  eleventyConfig.addFilter("flatMenu", (items) => (items || []).flatMap((i) => [i, ...(i.children || [])]).filter((i) => i.url));
+  eleventyConfig.addFilter("isHere", (item, here) => [item, ...(item.children || [])].some((i) => i.url && (i.url === "/" ? here === "/" : String(here || "").startsWith(i.url))));
+  eleventyConfig.addFilter("flatMenu", (items) => (items || []).flatMap((i) => [i, ...(i.children || [])]).filter((i) => i.url));
   const hideEmpty = (url, nPosts, nRes) => url === "/resources/" && !nRes;
   eleventyConfig.addFilter("liveLinks", (items, nPosts, nRes, key = "label") =>
     (items || []).filter((i) => i && String(i[key] || "").trim() && !hideEmpty(i.url, nPosts, nRes)));

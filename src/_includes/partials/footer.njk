@@ -1,14 +1,9 @@
-{%- set footNav = site.menu | liveLinks(collections.posts.length, resources.items.length) -%}
+{%- set footNav = site.menu | liveLinks(collections.posts.length, resources.items.length) | flatMenu -%}
 <footer class="cf"{% if portal %} data-foot hidden{% endif %}>
   <div class="cf__in">
     <div class="cf__brand">
       <a href="/"><img src="{{ site.logo_dark or site.logo_light }}" alt="{{ site.logo_alt or site.name }}" width="459" height="164" loading="lazy"></a>
       <p>{{ site.footer_text }}</p>
-      <ul class="cf__social">
-        {%- for c in site.channels | filled("url") %}{% set ic = c.name | socialIcon %}
-        <li><a href="{{ c.url }}" rel="noopener" target="_blank" aria-label="{{ c.name }}" title="{{ c.name }}">{% if ic %}{{ ic | safe }}{% else %}<span>{{ c.mark or c.name }}</span>{% endif %}</a></li>
-        {%- endfor %}
-      </ul>
     </div>
     <nav aria-label="Explore CCA">
       <h2>Explore</h2>
@@ -23,7 +18,6 @@
       <h2>Your learning</h2>
       <ul>
         <li><a href="/dashboard/">My dashboard</a></li>
-        <li><a href="/hub/">Student hub</a></li>
         <li><a href="/learn/live-masterclasses/">Live masterclasses</a></li>
         <li><a href="/verify/">Verify a certificate</a></li>
       </ul>
@@ -34,10 +28,19 @@
         {%- if site.contact.email %}<li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}
         {%- if site.contact.whatsapp_link %}<li><a href="{{ site.contact.whatsapp_link }}" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a></li>{% endif %}
       </ul>
-      {%- set addr = (site.address or site.location or "") %}{% if addr %}
-      <address>{% for part in addr.split(", ") %}<span>{{ part }}</span>{% endfor %}</address>
-      {%- endif %}
     </div>
+  </div>
+  <div class="cf__meet">
+    <div class="cf__follow"><h2>Follow CCA</h2>
+      <ul class="cf__social">
+        {%- for c in site.channels | filled("url") %}{% set ic = c.name | socialIcon %}
+        <li><a href="{{ c.url }}" rel="noopener" target="_blank" aria-label="{{ c.name }}" title="{{ c.name }}">{% if ic %}{{ ic | safe }}{% else %}<span>{{ c.mark or c.name }}</span>{% endif %}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- set addr = (site.address or site.location or "") %}{% if addr %}
+    <address><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.300" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Our location</b>{{ addr }}</span></address>
+    {%- endif %}
   </div>
   <div class="cf__end">
     <p>&copy; {{ "" | year }} {{ site.name }}</p>

@@ -1,49 +1,9 @@
 ---
-layout: layouts/base.njk
 permalink: /hub/
-eleventyComputed:
-  seo_title: "{{ hub.seo_title | safe }}"
-  seo_description: "{{ hub.seo_description | safe }}"
-cms_entry: "#/collections/pages/entries/hub"
+eleventyExcludeFromCollections: true
+noindex: true
 ---
-<section class="page-top page-top--film" data-bgvid="masterclass">
-  <div class="wrap">
-    <h1>{{ hub.heading }}</h1>
-    <p class="lead">{{ hub.intro }}</p>
-  </div>
-</section>
-<div class="wrap cols" style="padding-bottom:64px">
-  <div>
-    <div class="panel">
-      <h2>Your access</h2>
-      {%- if hub.hub_url %}
-      <p>{{ hub.access_text }}</p>
-      <a class="btn" href="{{ hub.hub_url }}" rel="noopener">{{ hub.hub_button_label }}</a>
-      {%- else %}
-      <p>{{ hub.access_text }}</p>
-      {%- endif %}
-    </div>
-
-    <h2 class="sec" style="margin-top:44px">{{ hub.sessions_heading }}</h2>
-    {%- set live = programmes | liveWithSessions %}
-    <div data-sessions>
-    {%- for p in live %}
-      <div class="prog-sessions">
-        <h3><a href="/learn/{{ p.slug }}/">{{ p.title }}</a></h3>
-        {%- if p.subtitle %}<p class="meta">{{ p.subtitle }}</p>{% endif %}
-        {%- set ss = p.sessions %}{% set compact = false %}
-        {%- include "partials/sessions.njk" %}
-      </div>
-    {%- endfor %}
-    </div>
-    {%- if live.length and hub.sessions_note %}<p class="meta" style="margin-top:12px">{{ hub.sessions_note }}</p>{% endif %}
-    <p class="empty" data-sessions-empty{% if live.length %} hidden{% endif %}>{{ hub.sessions_empty }}</p>
-  </div>
-  <aside class="panel">
-    <h2>{{ hub.help_heading }}</h2>
-    <ul class="contact-list">
-      <li><span>Email</span><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
-      {%- if site.contact.whatsapp_link %}<li><span>WhatsApp</span><a href="{{ site.contact.whatsapp_link }}" rel="noopener">{{ site.contact.whatsapp_display }}</a></li>{% endif %}
-    </ul>
-  </aside>
-</div>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your student dashboard | Confident Creator Academy</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}/dashboard/"><meta http-equiv="refresh" content="0; url=/dashboard/"></head>
+<body><p><a href="/dashboard/">Open your student dashboard</a></p></body></html>

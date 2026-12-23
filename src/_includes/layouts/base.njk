@@ -38,13 +38,14 @@
 <script>(function(){try{var t=localStorage.getItem("cca-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
 {% include "partials/loader-css.njk" %}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23231810'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FCCDAC' stroke-width='2.5'/%3E%3C/svg%3E">
+{% include "partials/app-icons.njk" %}
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/footer.css?v=1">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="/assets/css/footer.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261223e">
 {%- if page.url == "/" or page.url == "/about/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -108,8 +109,25 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
       </div>
       <p class="nav__label" aria-hidden="true">Navigate</p>
       {%- for item in navItems %}
-      {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
+      {%- set current = item | isHere(page.url) %}
+      {%- if item.children and item.children.length %}
+      <div class="nav__group{% if current %} is-here{% endif %}" data-nav-group>
+        {%- if item.url %}
+        <a class="nav__parent" href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        <button class="nav__more" type="button" aria-expanded="false" aria-controls="sub-{{ loop.index }}" aria-label="More under {{ item.label }}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2 4.2 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        {%- else %}
+        <button class="nav__parent nav__more" type="button" aria-expanded="false" aria-controls="sub-{{ loop.index }}">{{ item.label }}<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2 4.2 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="nav__title">{{ item.label }}</span>
+        {%- endif %}
+        <div class="nav__sub" id="sub-{{ loop.index }}"><div>
+          {%- for c in item.children %}
+          <a href="{{ c.url }}"{% if page.url and page.url.startsWith(c.url) %} aria-current="page"{% endif %}>{% if c.tag %}<em>{{ c.tag }}</em>{% endif %}<b>{{ c.label }}</b>{% if c.text %}<small>{{ c.text }}</small>{% endif %}</a>
+          {%- endfor %}
+        </div></div>
+      </div>
+      {%- else %}
       <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
       {%- endfor %}
       <a class="nav__dash" href="/dashboard/">My dashboard</a>
       <a class="btn btn--ghost nav__verify" href="/verify/">Verify a certificate</a>
@@ -144,7 +162,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
 
 <a class="edit-fab" href="/admin/{{ cms_entry or '' }}" hidden data-edit-link>Edit this page</a>
 <a class="to-top" href="#main" data-to-top aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="/assets/js/site.js?v=5" defer></script>
+<script src="/assets/js/site.js?v=6" defer></script>
 <script src="/assets/js/search.js?v=1" defer></script>
 <script src="/assets/js/read.js?v=5" defer></script>
 <script defer src="/assets/js/alive.js?v=19"></script>
