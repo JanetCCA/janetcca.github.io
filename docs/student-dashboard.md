@@ -9,7 +9,7 @@
 - Sign-in codes, link codes and invitations: `student-auth` function, sent through Resend (secret `RESEND_API_KEY`).
 - Certificates still use `certificates`, `/certificate/` and `/verify/`.
 - Bump the `?v=` numbers in the layout and `studio.njk` when `student.js`, `student.css` or `portal.js` change.
-- Overdue instalments show a balance only. Nothing is locked automatically until the terms are approved.
+- Instalments follow the policy at `/instalment-policy/` (see the tenth round below).
 
 
 ## Added 23 December 2026 (second round)
@@ -58,3 +58,12 @@
 - **Footer**: social links and location have their own row (`cf__meet`).
 - **Home Screen app**: `partials/app-icons.njk` and `webmanifest.11ty.js`. Light or dark is chosen when the person adds the app.
 - **Certificates**: the Studio list uses `search_certificates()` in the database, 50 rows at a time.
+
+## Tenth round, 23 December 2026: instalment policy, payments, calendar
+
+- **Policy**: `/instalment-policy/` (`src/instalment-policy.njk`). Dates live in `programmes`: `balance_due_at`, `grace_ends_at`, `needs_full_payment`. `instalment_state()` works out none, due, grace, extended, forfeited or review. "review" means the person never accepted the policy, so nothing is taken from them automatically.
+- **Access**: with `needs_full_payment`, `has_full_programme()` keeps links, workbook and replays closed until paid in full. Older programmes are unchanged.
+- **Extensions**: Studio > Students > Open > Edit this enrolment > "Approved more time until". Reopens the balance payment and pauses reminder emails.
+- **Reminders**: function `instalment-reminders`, daily at 9 AM EAT; sends one email on 11 January and one on 12 January. Log: `instalment_reminders`.
+- **Payments page**: `#/payments`, from the balance button in the top bar. Lines come from `payment_entries`, filled by the checkout connection.
+- **Calendar**: function `calendar`, one private address per enrolment (`enrolments.calendar_key`). Meet links appear only when paid in full. Sessions, times and links come from `programme_sessions`, so change them in the Studio. The matching Google Calendar "From Expertise to Clients | CCA Masterclass" is in Janet's account and must be changed by hand if a date moves.
