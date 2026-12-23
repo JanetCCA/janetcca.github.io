@@ -21,3 +21,13 @@
 - **Profile**: WhatsApp number, second phone, private photo (`student-photos` bucket, own folder only), remove a sign-in email (never the one in use). Phones are format-checked, not verified by SMS.
 - **Progress**: `student_progress`, set by "Mark as done".
 - **Movement** follows calm mode, reduced motion and data saver.
+
+## Third round, 23 December 2026
+
+- **Frame**: no side menu. Same top bar, banner and floating icons (`alive.js`) as the website. The logo opens the website. The website menu says "My dashboard".
+- **Programme page**: teacher, class time, what you will be able to do, lessons, named resources, up-next card. Words are edited in Studio > Programmes > Edit details. `#/explore/<slug>` shows a programme not joined yet, taken from the website's own data.
+- **Lesson room**: video with its YouTube cover, lesson list, notes, resources, discussion, private notes. A finished video marks itself complete and moves on. Position is remembered per device.
+- **Discussion**: `lesson_comments`, read and written only through `open_unit`, `add_comment`, `remove_comment`. Studio tab: Discussions. Private notes (`student_notes`) cannot be read from the Studio.
+- **Organisations**: `organisations` (name and kind; legal details optional), `organisation_members` (owner, admin, member), `enrolments.organisation_id`. When a team purchase is built, give each member a normal enrolment that points to the organisation; access, progress and certificates then work unchanged. No seat counts, invitations or tiers exist yet.
+- **Phones** are stored with their country code; a trigger tidies Kenyan numbers from the checkout.
+- **Carousels**: every moving carousel uses `loop-carousel.js` (`data-cca-carousel`). The whole card opens its article.

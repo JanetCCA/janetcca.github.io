@@ -9,9 +9,8 @@
   var sb = window.supabase.createClient(API, KEY, { auth: { flowType: "implicit", persistSession: true, detectSessionInUrl: true } });
   var WA = "https://wa.me/254768550050", MAIL = "hello@confidentcreatoracademy.com", TZ = "Africa/Nairobi";
   var hashErr = /error_description=([^&]+)/.exec(location.hash), viewAs = new URLSearchParams(location.search).get("as");
-  var D = null, F = { programmes: [], articles: [] }, me = null, shell = false, photo = "", prefsOpen = false, prev = "";
+  var D = null, ORG = null, T = null, U = null, F = { programmes: [], articles: [] }, me = null, shell = false, photo = "", prefsOpen = false, prev = "";
   var root = document.documentElement, quiet = root.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  try { if (localStorage.getItem("cca-side") === "off") root.classList.add("side-off"); } catch (e) { /* shown */ }
 
   // ── small helpers ──
   function h(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -31,6 +30,7 @@
     help: '<circle cx="12" cy="12" r="8.500"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.200.9-1.200 1.900M12 16.700v.1"/>', more: '<path d="M5.500 12h.01M12 12h.01M18.500 12h.01" stroke-width="3.200"/>',
     out: '<path d="M14 4.500H6.500a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H14M10.500 12H20m-3-3.500 3.500 3.500-3.500 3.500"/>', site: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5.500 5 11.500 0 17-5-5.500-5-11.500 0-17z"/>',
     client: '<rect x="4" y="7.500" width="16" height="11.500" rx="2"/><path d="M9 7.500V5h6v2.500M4 12.500h16"/>', moon: '<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/>',
+    list: '<path d="M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01" />', back: '<path d="M19.500 12H5m6-6-6 6 6 6"/>', next: '<path d="m9.500 5.500 6.500 6.500-6.500 6.500"/>', clock: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>', org: '<path d="M4.500 20V5.500h9V20M13.500 10h6v10M3 20h18M7.500 9h3M7.500 12.500h3M7.500 16h3M16.500 13.500v.1M16.500 16.500v.1"/>', lock: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>', menu: '<path d="M4 7h16M4 12h16M4 17h10"/>', play: '<path d="M8 5.500v13l10.500-6.500z"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
     camera: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/>', star: '<path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800L12 16.800 6.800 19.600l1-5.800L3.500 9.700l5.900-.9z"/>', bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/>',
     masterclass: '<path d="M3 9.500 12 5l9 4.500-9 4.500zM7 11.800v4.200c3 2.300 7 2.300 10 0v-4.200"/>', offer: '<path d="M4 4.500h7.500L20 13l-7 7-8.500-8.500zM8.300 8.300v.1"/>', event: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>', news: '<path d="M4 10v4h3l7 4V6l-7 4zM17 9a4 4 0 0 1 0 6"/>', blog: '<path d="m4 20 1-4L16 5l3 3L8 19z"/>',
@@ -121,35 +121,45 @@
 
   // ── frame ──
   var NAV = [["", "Home", "home"], ["programmes", "My programmes", "prog"], ["sessions", "Live sessions", "live"], ["announcements", "Announcements", "bell"], ["certificates", "Certificates", "cert"]];
-  var NAV2 = [["settings", "Settings", "set"], ["help", "Help", "help"]];
   function item(n) { return '<a href="#/' + n[0] + '" data-nav="' + n[0] + '">' + ico(n[2]) + "<span>" + n[1] + "</span>" + (n[0] === "announcements" ? '<span class="sd-count" data-unread hidden></span>' : "") + "</a>"; }
-  function extra() { return (D.client_records.length ? item(["client", "Client record", "client"]) : "") + NAV2.map(item).join("") + '<a href="/">' + ico("site") + "<span>CCA website</span></a>" + '<button type="button" data-out>' + ico("out") + "<span>Sign out</span></button>"; }
+  function more() { return (D.free.length ? [["free", "Free resources", "bonus"]] : []).concat([["help", "Help", "help"]]); }
   function frame() {
-    app.innerHTML = '<aside class="sd-side"><a class="sd-logo" href="#/">' + logo() + '</a><nav class="sd-nav" aria-label="Student">' + NAV.map(item).join("") + (D.free.length ? item(["free", "Free resources", "bonus"]) : "") + '<div class="sd-sep"></div>' + extra() + '</nav><p class="sd-who"><b data-who></b><span data-mail></span></p></aside>' +
-      '<header class="sd-top"><button class="sd-iconbtn sd-burger" type="button" data-side>' + ico("menu") + '</button><a class="sd-logo" href="#/">' + logo() + '</a><button class="sd-iconbtn" type="button" data-mode></button><a class="sd-iconbtn sd-bell" href="#/announcements" aria-label="Announcements">' + ico("bell") + '<span class="sd-count" data-unread hidden></span></a><a class="sd-iconbtn" href="#/settings" aria-label="Your settings">' + face() + "</a></header>" +
-      '<div class="sd-glow" aria-hidden="true"><i></i><i></i></div>' +
+    var main = NAV.filter(function (n) { return n[0] !== "announcements"; }).concat(more()), mine = (D.client_records.length ? [["client", "Client record", "client"]] : []).concat([["settings", "Settings", "set"]]);
+    app.innerHTML = '<header class="sd-topbar"><div class="sd-bar"><a class="sd-logo" href="/" aria-label="Go to the CCA website" title="Go to the CCA website">' + logo() + '</a><nav class="sd-links" aria-label="Dashboard">' + main.map(item).join("") + "</nav>" +
+      '<button class="sd-iconbtn" type="button" data-mode></button><a class="sd-iconbtn sd-bell" href="#/announcements" aria-label="Announcements" title="Announcements">' + ico("bell") + '<span class="sd-count" data-unread hidden></span></a>' +
+      '<details class="sd-me"><summary aria-label="Your account">' + face() + '</summary><div><p><b data-who></b><span data-mail></span></p>' + mine.map(item).join("") + '<button type="button" data-out>' + ico("out") + '<span>Sign out</span></button></div></details><button class="sd-menubtn" type="button" data-menu aria-expanded="false">Menu</button></div></header>' +
+      '<section class="page-top sd-banner"><div class="wrap"><p class="sd-eyebrow">My CCA Dashboard <span data-role></span></p><h1><span data-h1></span></h1><p class="sd-lead" data-lead></p></div></section>' +
       '<main class="sd-main"><div class="sd-view" tabindex="-1"></div></main>' +
-      '<nav class="sd-bottom" aria-label="Student">' + [["", "Home", "home"], ["programmes", "Programmes", "prog"], ["sessions", "Sessions", "live"], ["certificates", "Certificates", "cert"]].map(item).join("") + '<button type="button" data-more>' + ico("more") + "<span>More</span></button></nav>";
-    shell = true; sideMark();
+      '<nav class="sd-bottom" aria-label="Dashboard shortcuts">' + [["", "Home", "home"], ["programmes", "Programmes", "prog"], ["sessions", "Sessions", "live"], ["certificates", "Certificates", "cert"]].map(item).join("") + "</nav>";
+    shell = true; modeMark();
+    if (!document.querySelector("script[data-alive]")) { var a = document.createElement("script"); a.src = "/assets/js/alive.js?v=19"; a.dataset.alive = "1"; document.body.appendChild(a); }
   }
-  function sideMark() {
-    var off = root.classList.contains("side-off"), b = app.querySelector("[data-side]"), m = app.querySelector("[data-mode]"), dark = root.getAttribute("data-theme") === "dark";
-    if (b) { b.setAttribute("aria-expanded", String(!off)); b.setAttribute("aria-label", off ? "Show the menu" : "Hide the menu"); b.title = off ? "Show the menu" : "Hide the menu"; }
-    if (m) { m.innerHTML = ico(dark ? "sun" : "moon"); m.setAttribute("aria-label", dark ? "Switch to light" : "Switch to dark"); m.title = dark ? "Light" : "Dark"; }
-  }
+  function modeMark() { var m = app.querySelector("[data-mode]"), dark = root.getAttribute("data-theme") === "dark"; if (m) { m.innerHTML = ico(dark ? "sun" : "moon"); m.setAttribute("aria-label", dark ? "Switch to light" : "Switch to dark"); m.title = dark ? "Light" : "Dark"; } }
+  // The same full-screen menu as the website, on phones
   function sheet() {
-    var s = document.createElement("div"); s.className = "sd-sheet"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "More");
-    s.innerHTML = '<div><header><h2>More</h2><button class="sd-link" type="button" data-shut>Close</button></header><nav class="sd-nav">' + item(NAV[3]) + (D.free.length ? item(["free", "Free resources", "bonus"]) : "") + extra() + "</nav></div>";
-    app.appendChild(s); marks(); s.querySelector("[data-shut]").focus();
-    function shut() { s.remove(); document.removeEventListener("keydown", esc); } function esc(e) { if (e.key === "Escape") shut(); }
+    var s = document.createElement("div"); s.className = "sd-menu"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "Menu");
+    s.innerHTML = '<div class="sd-menu__top"><span>My CCA Dashboard</span><button type="button" data-shut>Close menu</button></div><nav>' + NAV.concat(more(), D.client_records.length ? [["client", "Client record", "client"]] : [], [["settings", "Settings", "set"]]).map(item).join("") + '<button type="button" data-out>Sign out</button></nav>';
+    app.appendChild(s); root.classList.add("menu-open"); marks(); s.querySelector("[data-shut]").focus();
+    function shut() { s.remove(); root.classList.remove("menu-open"); document.removeEventListener("keydown", esc); } function esc(e) { if (e.key === "Escape") shut(); }
     document.addEventListener("keydown", esc);
-    s.onclick = function (e) { if (e.target === s || e.target.closest("[data-shut],a,button")) shut(); };
+    s.onclick = function (e) { if (e.target.closest("[data-shut],a,button")) shut(); };
+  }
+  // A small pop-up question. Resolves true only when the person says yes.
+  function ask(q, text, yes, no) {
+    return new Promise(function (ok) {
+      var d = document.createElement("dialog"), back = document.activeElement; d.className = "sd-ask"; d.setAttribute("aria-label", q);
+      d.innerHTML = "<h2>" + h(q) + "</h2><p>" + h(text) + '</p><div class="sd-row"><button class="sd-btn" type="button" value="1">' + h(yes) + '</button><button class="sd-btn sd-btn--line" type="button" autofocus>' + h(no) + "</button></div>";
+      app.appendChild(d); d.addEventListener("close", function () { d.remove(); if (back && back.isConnected) back.focus(); ok(d.returnValue === "1"); });
+      d.onclick = function (e) { if (e.target === d) d.close(""); var b = e.target.closest("button"); if (b) d.close(b.value); }; d.showModal();
+    });
   }
   function marks() {
     var r = route()[0], n = unread();
     app.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     app.querySelectorAll("[data-unread]").forEach(function (b) { b.textContent = n; b.hidden = !n; }); var bell = app.querySelector(".sd-bell"); if (bell) bell.classList.toggle("has-new", n > 0);
     var w = app.querySelector("[data-who]"); if (w) { w.textContent = D.student.full_name || "Student"; app.querySelector("[data-mail]").textContent = D.preview ? "Preview" : me; }
+    var both = D.client_records.length > 0, cl = r === "client", role = app.querySelector("[data-role]"); if (role) role.innerHTML = both ? '<a href="#/"' + (cl ? "" : ' class="is-on"') + '>Student</a><a href="#/client"' + (cl ? ' class="is-on"' : "") + ">Client</a>" : '<b class="is-on">Student</b>';
+    var me0 = app.querySelector(".sd-me"); if (me0) me0.open = false;
   }
 
   // ── pieces ──
@@ -157,50 +167,82 @@
     var st = state(s), go = "";
     if (st === "live" || st === "next") go = s.meet_url ? '<a class="sd-btn' + (st === "live" ? "" : " sd-btn--line") + '" href="' + url(s.meet_url) + '" target="_blank" rel="noopener">' + (st === "live" ? "Join now" : "Google Meet link") + "</a>" : '<span class="sd-mute sd-small">Joining link coming soon</span>';
     if (st === "past") go = s.replay_url ? '<a class="sd-btn" href="#/programmes/' + h(s.p.slug) + "/" + s.id + '">Watch replay</a>' : '<span class="sd-mute sd-small">Replay coming soon</span>';
-    if (st !== "cancelled") go += '<a class="sd-more" href="#/programmes/' + h(s.p.slug) + "/" + s.id + '">' + (st === "past" ? "Notes and resources" : "Session details") + "</a>";
+    if (st !== "cancelled") go += '<a class="sd-more" href="#/programmes/' + h(s.p.slug) + "/" + s.id + '">' + (st === "past" ? "Open the lesson" : "Open the lesson page") + "</a>";
     return '<article class="sd-card sd-ses"><div class="sd-date">' + when(s.starts_at, { weekday: "short" }) + "<b>" + when(s.starts_at, { day: "numeric" }) + "</b>" + when(s.starts_at, { month: "short" }) + "</div><div>" +
       (st === "live" ? '<span class="sd-tag is-good">Happening now</span>' : st === "cancelled" ? '<span class="sd-tag is-warn">Cancelled</span>' : key(s.starts_at) === key(now()) && st === "next" ? '<span class="sd-tag is-good">Today</span>' : "") +
       "<h3>" + h(s.title) + '</h3><p class="sd-mute">' + time(s.starts_at) + " to " + time(s.ends_at) + " EAT" + (showProg ? " · " + h(names(s.p.title)[0]) : "") + "</p>" + (s.description ? '<p class="sd-mute sd-small">' + h(s.description) + "</p>" : "") + '</div><div class="sd-ses__go">' + go + "</div></article>";
   }
   var RES = { replay: "Watch", workbook: "Open workbook", template: "Open template", bonus: "Open", community: "Join on WhatsApp", link: "Open" };
   function resCard(r) { return '<article class="sd-card sd-res">' + ico(r.kind) + "<div><h3>" + h(r.title) + "</h3>" + (r.description ? '<p class="sd-mute sd-small">' + h(r.description) + "</p>" : "") + "</div>" + (r.file_path ? '<button class="sd-btn sd-btn--line" type="button" data-file="' + h(r.file_path) + '">Download</button>' : '<a class="sd-btn sd-btn--line" href="' + url(r.url) + '" target="_blank" rel="noopener">' + (RES[r.kind] || "Open") + "</a>") + "</article>"; }
-  function player(u, t) {
+  function player(u, t, id) {
     var m, v, list; try { var x = new URL(u), host = x.hostname.replace(/^(www|m)\./, ""); list = x.searchParams.get("list"); v = x.searchParams.get("v") || (host === "youtu.be" ? x.pathname.slice(1) : (/^\/(?:live|embed)\/([\w-]+)/.exec(x.pathname) || [])[1]);
       if (host !== "youtube.com" && host !== "youtu.be") return '<p><a class="sd-btn" href="' + url(u) + '" target="_blank" rel="noopener">Watch the recording</a></p>'; if (v && /^[\w-]+$/.test(v)) m = v + (list ? "?list=" + encodeURIComponent(list) : ""); else { v = ""; if (list) m = "videoseries?list=" + encodeURIComponent(list); } } catch (e) { return ""; }
-    return m ? '<div class="sd-video" data-video="' + h(m) + '" data-open="' + url(u) + '">' + (v ? thumb(v) : "") + '<button type="button" data-play aria-label="Play ' + h(t || "the recording") + '">' + ico("play") + '</button></div><p class="sd-mute sd-small sd-yt">Video not loading? <a href="' + url(u) + '" target="_blank" rel="noopener">Watch it on YouTube</a></p>' : "";
+    var at = id ? spot(id) : 0;
+    return m ? '<div class="sd-video" data-video="' + h(m) + '" data-open="' + url(u) + '" data-unit="' + h(id || "") + '">' + (v ? thumb(v, true) : "") + '<button type="button" data-play aria-label="Play ' + h(t || "the recording") + '">' + ico("play") + (at ? "<span>Continue from " + clock(at) + "</span>" : "") + "</button></div>" : "";
   }
+  function spot(id) { try { return +localStorage.getItem("cca-at-" + id) || 0; } catch (e) { return 0; } }
+  function keep(id, t) { try { if (t) localStorage.setItem("cca-at-" + id, String(Math.floor(t))); else localStorage.removeItem("cca-at-" + id); } catch (e) { /* not remembered */ } }
+  function clock(t) { var a = Math.floor(t / 3600), b = Math.floor(t / 60) % 60, c = ("0" + Math.floor(t % 60)).slice(-2); return a ? a + ":" + ("0" + b).slice(-2) + ":" + c : b + ":" + c; }
   function vid(u) { var m = /(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/)([\w-]{6,})/.exec(u || ""); return m ? m[1] : ""; }
-  function thumb(v) { return v ? '<img class="sd-thumb" src="https://i.ytimg.com/vi/' + h(v) + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">' : ""; }
+  function thumb(v, big) { return v ? '<img class="sd-thumb" src="https://i.ytimg.com/vi/' + h(v) + (big ? "/maxresdefault.jpg" : "/hqdefault.jpg") + '" alt="" loading="' + (big ? "eager" : "lazy") + '" referrerpolicy="no-referrer">' : ""; }
   function rich(t) {
     var out = "", list = false; String(t || "").split(/\n/).forEach(function (l) { l = l.trim(); var b = /^[-•*]\s+(.*)/.exec(l); if (b) { out += (list ? "" : "<ul>") + "<li>" + h(b[1]) + "</li>"; list = true; return; } if (list) { out += "</ul>"; list = false; } if (l) out += /:$/.test(l) ? "<h3>" + h(l.slice(0, -1)) + "</h3>" : "<p>" + h(l) + "</p>"; });
     return out + (list ? "</ul>" : "");
   }
-  // A learning step as a card on the programme overview
-  function unitCard(p, u) {
-    var d = isDone(p, u), R = p.resources.filter(function (r) { return r.unit === u.id; });
-    return '<a class="sd-card sd-unit' + (d ? " is-done" : "") + '" href="#/programmes/' + h(p.slug) + "/" + u.id + '"><span class="sd-unit__pic">' + thumb(vid(u.video)) + "<i>" + ico(d ? "check" : "play") + '</i></span><span class="sd-unit__in"><b>' + h(u.label) + "</b><strong>" + h(u.title || "") + '</strong><small class="sd-mute">' + [mins(u.minutes)].concat(R.map(function (r) { return h(r.title); })).filter(Boolean).join(" · ") + '</small></span><span class="sd-tag' + (d ? " is-good" : "") + '">' + (d ? "Done" : u.video ? "Watch" : "Open") + "</span></a>";
-  }
   function progress(p) {
-    var U = units(p).filter(function (u) { return u.video; }), n = U.filter(function (u) { return isDone(p, u); }).length; if (!U.length) return "";
-    return '<div class="sd-progress"><div class="sd-meter" role="img" aria-label="' + n + " of " + U.length + ' done"><span style="width:' + Math.round(n / U.length * 100) + '%"></span></div><p class="sd-mute sd-small">' + (n === U.length ? "You have finished every recording. Well done." : n + " of " + U.length + " done") + "</p></div>";
+    var A = units(p).filter(function (u) { return u.video; }), n = A.filter(function (u) { return isDone(p, u); }).length; if (!A.length) return "";
+    return '<div class="sd-progress"><div class="sd-meter" role="img" aria-label="' + n + " of " + A.length + ' done"><span style="width:' + Math.round(n / A.length * 100) + '%"></span></div><p class="sd-mute sd-small">' + (n === A.length ? "All lessons done. Well done." : n + " of " + A.length + " lessons done") + "</p></div>";
   }
-  // The full page for one step: watch, notes, workbook, resources
-  function unitPage(p, u) {
-    var R = p.resources.filter(function (r) { return r.unit === u.id; }), U = units(p), nx = U[U.indexOf(U.filter(function (x) { return x.id === u.id; })[0]) + 1], d = isDone(p, u);
-    return '<div class="sd-unithead"><h2>' + h(u.label) + "</h2>" + (u.title ? "<p>" + h(u.title) + "</p>" : "") + (u.minutes ? '<span class="sd-tag">' + mins(u.minutes) + "</span>" : "") + "</div>" + (u.s && !u.video ? sessionCard(u.s) : "") + (u.video ? player(u.video, u.label) : "") +
-      (u.video ? '<p class="sd-row sd-donebar"><button class="sd-btn' + (d ? " sd-btn--line" : "") + '" type="button" data-done="' + u.id + '" aria-pressed="' + d + '">' + ico("check") + (d ? "Done" : "Mark as done") + "</button>" + (nx ? '<a class="sd-btn sd-btn--line" href="#/programmes/' + h(p.slug) + "/" + nx.id + '">Next: ' + h(nx.label) + "</a>" : "") + "</p>" : "") +
-      (R.length ? '<section><h2 class="sd-sub">Workbook and resources</h2><div class="sd-stack">' + R.map(resCard).join("") + "</div></section>" : "") +
-      (u.notes ? '<section class="sd-card sd-notes"><h2>Notes</h2>' + rich(u.notes) + "</section>" : "");
+  function path(p, u) { return "#/programmes/" + h(p.slug) + (u ? "/" + u.id : ""); }
+  function unitTime(u) { return u.minutes ? mins(u.minutes) : u.s ? (u.video ? "Replay ready" : when(u.s.starts_at, { weekday: "short", day: "numeric", month: "short" }) + ", " + time(u.s.starts_at)) : ""; }
+  function lessonRow(p, u, i, now1) { var d = isDone(p, u); return '<li><a href="' + path(p, u) + '"' + (now1 ? ' aria-current="true"' : "") + (d ? ' class="is-done"' : "") + '><i>' + (d ? ico("check") : i + 1) + "</i><span><b>" + h(u.label) + "</b>" + (u.title ? "<span>" + h(u.title) + "</span>" : "") + "<small>" + h(unitTime(u)) + "</small></span></a></li>"; }
+  function cover(p) { var L = units(p).filter(function (u) { return vid(u.video); }), c = L[1] || L[0]; return '<div class="sd-hero__pic">' + (c ? thumb(vid(c.video), true) : "") + '<img class="sd-hero__logo" src="' + h(app.dataset.logoDark) + '" alt=""></div>'; }
+  function teacher(big) { var t = F.teacher || { name: "Janet Gathuru", bio: "" }; return '<div class="sd-teach' + (big ? " is-big" : "") + '"><img src="/assets/img/janet-small.webp" alt="" width="240" height="240" loading="lazy"><p>' + (big ? "" : "<span>Taught by</span> ") + "<b>" + h(t.name) + "</b><small>Founder and CEO of Confident Creator Academy (CCA)</small>" + (big && t.bio ? "<span>" + h(t.bio) + "</span>" : "") + "</p></div>"; }
+  function stats(a) { a = a.filter(function (x) { return x[1]; }); return a.length ? '<dl class="sd-stats">' + a.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl>" : ""; }
+  function ticks(a) { return '<ul class="sd-ticks">' + a.filter(Boolean).map(function (x) { return "<li>" + ico("check") + "<span>" + h(x) + "</span></li>"; }).join("") + "</ul>"; }
+  function sec(a, b) { return "<section><h2>" + a + "</h2>" + b + "</section>"; }
+  function others(skip) {
+    var own = D.programmes.concat(D.free).filter(function (p) { return p.open && p.slug !== skip; }), ex = explore().filter(function (p) { return p.slug !== skip; });
+    return own.length || ex.length ? '<section class="sd-section"><h2>More from CCA</h2><div class="sd-progs">' + ex.map(exCard).join("") + own.map(progCard).join("") + "</div></section>" : "";
   }
+  function owned(t) { t = t.toLowerCase(); return D.programmes.some(function (p) { return p.title.toLowerCase().indexOf(t) === 0 && p.status !== "recordings"; }); }
+  function explore() { return F.programmes.filter(function (p) { return !owned(p.title) && p.starts && +new Date(p.starts) > now(); }); }
+  function exCard(p) { return '<article class="sd-card sd-prog"><div class="sd-cover"><div><b>' + h(p.title) + "</b><small>" + h(p.kicker) + '</small></div><img src="' + h(app.dataset.logoDark) + '" alt="" loading="lazy"></div><div class="sd-prog__in"><span class="sd-tag">Open for registration</span><h3>' + h(p.subtitle) + '</h3><p class="sd-mute">' + h(p.summary) + '</p><a class="sd-btn sd-btn--line" href="#/explore/' + h(p.slug) + '">See what is inside</a></div></article>'; }
+
+  // The lesson screen: video, lesson list, notes, resources and discussion together
+  function lessonPage(p, u) {
+    var A = units(p), i = A.indexOf(A.filter(function (x) { return x.id === u.id; })[0]), pv = A[i - 1], nx = A[i + 1], d = isDone(p, u), R = p.resources.filter(function (r) { return r.unit === u.id; }), hide = false, W = R.concat(p.resources.filter(function (r) { return !r.unit && r.kind !== "replay" && r.kind !== "community"; }));
+    try { hide = localStorage.getItem("cca-list") === "off"; } catch (e) { /* shown */ }
+    U = { p: p, u: u, res: W, tab: U && U.u.id === u.id ? U.tab : "notes", data: U && U.u.id === u.id ? U.data : null };
+    return '<div class="sd-room' + (hide ? " is-wide" : "") + '"><div class="sd-room__bar"><a class="sd-iconbtn" href="' + path(p) + '" aria-label="Back to the programme page" title="Back to the programme page">' + ico("back") + "</a><div><b>" + h(names(p.title)[0]) + "</b>" + progress(p) + '</div><button class="sd-btn sd-btn--line" type="button" data-list aria-expanded="' + !hide + '">' + ico("list") + "<span>" + (hide ? "Show lessons" : "Hide lessons") + "</span></button></div>" +
+      '<div class="sd-room__main">' + (u.video ? player(u.video, u.label, u.id) : u.s ? sessionCard(u.s) : '<p class="sd-mute">The video is coming soon.</p>') +
+      '<div class="sd-room__head"><div><small>Lesson ' + (i + 1) + " of " + A.length + (unitTime(u) ? " · " + h(unitTime(u)) : "") + "</small><h1>" + h(u.label) + "</h1>" + (u.title ? "<p>" + h(u.title) + "</p>" : "") + '</div><div class="sd-room__go">' + (pv ? '<a class="sd-iconbtn sd-flip" href="' + path(p, pv) + '" aria-label="Previous lesson: ' + h(pv.label) + '">' + ico("next") + "</a>" : "") +
+      (u.video ? '<button class="sd-btn sd-btn--line' + (d ? " is-done" : "") + '" type="button" data-done="' + u.id + '" aria-pressed="' + d + '">' + ico("check") + "<span>" + (d ? "Completed" : "Mark complete") + "</span></button>" : "") + (nx ? '<a class="sd-btn" href="' + path(p, nx) + '">Next ' + ico("next") + "</a>" : "") + "</div></div>" +
+      '<div class="sd-tabs" role="tablist" aria-label="About this lesson">' + [["notes", "Lesson notes", 0], ["resources", "Resources", W.length], ["talk", "Discussion", 0], ["mine", "My notes", 0]].map(function (x) { return '<button type="button" role="tab" data-ltab="' + x[0] + '" aria-selected="' + (x[0] === U.tab) + '">' + x[1] + (x[0] === "talk" ? " <span data-talkn></span>" : x[2] ? " <span>" + x[2] + "</span>" : "") + "</button>"; }).join("") + '</div><div class="sd-panel" data-panel role="tabpanel"></div></div>' +
+      '<aside class="sd-room__list" aria-label="Lessons"><h2>Lessons</h2><ol class="sd-lessons">' + A.map(function (x, k) { return lessonRow(p, x, k, x.id === u.id); }).join("") + "</ol></aside></div>";
+  }
+  function panel() {
+    var b = app.querySelector("[data-panel]"); if (!b || !U) return; var u = U.u, R = U.p.resources.filter(function (r) { return r.unit === u.id; }), rest = U.res.filter(function (r) { return !r.unit; });
+    app.querySelectorAll("[data-ltab]").forEach(function (x) { x.setAttribute("aria-selected", String(x.dataset.ltab === U.tab)); });
+    var n = U.data ? U.data.comments.length : 0, c = app.querySelector("[data-talkn]"); if (c) c.textContent = n || "";
+    if (U.tab === "notes") b.innerHTML = u.notes ? '<div class="sd-notes">' + rich(u.notes) + "</div>" + (R.length ? '<div class="sd-stack">' + R.map(resCard).join("") + "</div>" : "") : '<p class="sd-mute">Notes for this lesson will appear here.</p>';
+    if (U.tab === "resources") b.innerHTML = (R.length ? "<h3>For this lesson</h3>" + '<div class="sd-stack">' + R.map(resCard).join("") + "</div>" : "") + (rest.length ? "<h3>" + (rest.every(function (r) { return r.kind === "bonus"; }) ? "Your bonuses" : "For the whole programme") + '</h3><div class="sd-stack">' + rest.map(resCard).join("") + "</div>" : "") || '<p class="sd-mute">Your workbook and resources will appear here.</p>';
+    if (U.tab === "mine") b.innerHTML = '<label class="sd-form"><span>Only you can see these. They save by themselves.</span><textarea data-note1 rows="9" maxlength="20000" placeholder="Write what you want to remember">' + h(U.data ? U.data.note : "") + '</textarea></label><p class="sd-mute sd-small" data-saved role="status"></p>';
+    if (U.tab === "talk") {
+      var all = U.data ? U.data.comments : [], tops = all.filter(function (x) { return !x.parent; });
+      var one = function (x) { return '<div class="sd-say' + (x.team ? " is-team" : "") + '"><i>' + h((x.name || "C")[0]) + "</i><div><p><b>" + h(x.name) + "</b> " + (x.team ? '<span class="sd-tag">Teacher</span> ' : "") + '<small class="sd-mute">' + dayOf(x.at) + ", " + time(x.at) + '</small></p><p class="sd-body">' + h(x.body) + "</p><p>" + (x.parent ? "" : '<button class="sd-link" type="button" data-reply="' + x.id + '">Reply</button>') + (x.can_remove ? '<button class="sd-link is-bad" type="button" data-unsay="' + x.id + '">Remove</button>' : "") + "</p></div></div>"; };
+      b.innerHTML = '<form class="sd-form" data-form="say"><div data-note></div><label>Ask a question or share what you learned<textarea name="body" rows="3" maxlength="2000" required></textarea><small>People in this programme see your message, first name and last initial.</small></label><div><button class="sd-btn" type="submit">Post</button></div></form><div class="sd-says">' + (tops.length ? tops.slice().reverse().map(function (x) { return "<article>" + one(x) + all.filter(function (y) { return y.parent === x.id; }).map(function (y) { return '<div class="sd-say__re">' + one(y) + "</div>"; }).join("") + '<div data-rebox="' + x.id + '"></div></article>'; }).join("") : '<p class="sd-mute">No messages yet. Be the first to say something.</p>') + "</div>";
+    }
+  }
+  function openUnit() { var id = U.u.id; sb.rpc("open_unit", { p_unit: id }).then(function (r) { if (!U || U.u.id !== id || r.error) return; U.data = r.data; if (U.tab !== "notes" && U.tab !== "resources") panel(); else { var c = app.querySelector("[data-talkn]"); if (c) c.textContent = r.data.comments.length || ""; } }); }
   // What is happening at CCA: the website's open programmes, plus what Janet posts in the Studio
   var TYPES = [["masterclass", "Masterclasses and live classes", "Upcoming class"], ["offer", "Offers", "Offer"], ["event", "Talks and public events", "Event"], ["resource", "New free resources", "Free resource"], ["news", "CCA news", "CCA news"], ["blog", "New articles", "New article"]];
   function typeOf(k) { return TYPES.filter(function (t) { return t[0] === k; })[0]; }
   function happening() {
-    var mine = function (t) { t = t.toLowerCase(); return D.programmes.some(function (p) { return p.title.toLowerCase().indexOf(t) === 0 && p.status !== "recordings"; }); };
-    return F.programmes.filter(function (p) { return p.starts && +new Date(p.starts) > now() && !mine(p.title); }).map(function (p) { return { k: "masterclass", title: p.title, text: p.subtitle || p.summary, extra: p.kicker + (p.sessions ? " · " + plural(p.sessions, "live session") : ""), link: p.url, label: "See the details" }; })
+    return explore().map(function (p) { return { k: "masterclass", title: p.title, text: p.subtitle || p.summary, extra: p.kicker + (p.sessions ? " · " + plural(p.sessions, "live session") : ""), link: "#/explore/" + p.slug, label: "See what is inside" }; })
       .concat(D.announcements.filter(function (a) { return a.category !== "update"; }).map(function (a) { return { k: a.category, title: a.title, text: a.body, link: a.link, label: a.link_label || "Open" }; })).filter(function (x) { return !hidden(x.k); });
   }
-  function onCard(x) { var t = typeOf(x.k); return '<article class="sd-card sd-on"><span class="sd-on__i">' + ico(x.k === "resource" ? "bonus" : x.k) + '</span><div><span class="sd-tag">' + t[2] + "</span><h3>" + h(x.title) + '</h3><p class="sd-body">' + h(x.text) + "</p>" + (x.extra ? '<p class="sd-mute sd-small">' + h(x.extra) + "</p>" : "") + (x.link ? '<p><a class="sd-more" href="' + url(x.link) + '" target="_blank" rel="noopener">' + h(x.label) + "</a></p>" : "") + "</div></article>"; }
+  function onCard(x) { var t = typeOf(x.k); return '<article class="sd-card sd-on"><span class="sd-on__i">' + ico(x.k === "resource" ? "bonus" : x.k) + '</span><div><span class="sd-tag">' + t[2] + "</span><h3>" + h(x.title) + '</h3><p class="sd-body">' + h(x.text) + "</p>" + (x.extra ? '<p class="sd-mute sd-small">' + h(x.extra) + "</p>" : "") + (x.link ? '<p><a class="sd-more" href="' + (x.link[0] === "#" ? h(x.link) + '"' : url(x.link) + '" target="_blank" rel="noopener"') + ">" + h(x.label) + "</a></p>" : "") + "</div></article>"; }
   function prefs() { return '<div class="sd-prefs">' + TYPES.map(function (t) { return '<label class="sd-switch"><input type="checkbox" data-pref="' + t[0] + '"' + (hidden(t[0]) ? "" : " checked") + "><i></i><span>" + t[1] + "</span></label>"; }).join("") + '<p class="sd-mute sd-small">Updates about programmes you joined always show.</p></div>'; }
   function annCard(a, isNew) { return '<article class="sd-card sd-ann' + (isNew ? " is-new" : "") + '"><span class="sd-tag">' + h(a.programme ? names(a.programme)[0] : "From CCA") + "</span> " + (isNew ? '<span class="sd-tag is-good">New</span> ' : "") + (a.pinned ? '<span class="sd-tag is-warn">Important</span> ' : "") + '<span class="sd-mute sd-small">' + dayOf(a.published_at) + "</span><h3>" + h(a.title) + '</h3><p class="sd-body">' + h(a.body) + "</p>" + (a.link ? '<p class="sd-row"><a class="sd-btn sd-btn--line" href="' + url(a.link) + '"' + (/^\//.test(a.link) ? "" : ' target="_blank" rel="noopener"') + ">" + h(a.link_label || "Open") + "</a></p>" : "") + "</article>"; }
   function balance(p) {
@@ -211,7 +253,7 @@
   function progCard(p) {
     var n = names(p.title), d = p.starts_on ? when(p.starts_on, { day: "numeric", month: "short" }) + (p.ends_on ? " to " + dayOf(p.ends_on) : "") : p.status === "recordings" ? "Recorded, watch any time" : "";
     var tag = p.free ? '<span class="sd-tag is-good">Free for you</span>' : !p.open ? '<span class="sd-tag is-warn">Payment not confirmed yet</span>' : p.balance > 0 ? '<span class="sd-tag is-warn">' + kes(p.balance) + " left to pay</span>" : { upcoming: '<span class="sd-tag">Starting soon</span>', live: '<span class="sd-tag is-good">In progress</span>', completed: '<span class="sd-tag">Completed</span>', recordings: '<span class="sd-tag is-good">Ready to watch</span>' }[p.status] || "";
-    return '<article class="sd-card sd-prog"><div class="sd-cover"><div><b>' + h(n[0]) + "</b><small>" + h(d) + '</small></div><img src="' + h(app.dataset.logoDark) + '" alt="" loading="lazy"></div><div class="sd-prog__in">' + tag + (n[1] ? "<h3>" + h(n[1]) + "</h3>" : "") + '<p class="sd-mute">' + h(p.summary || "") + "</p>" +
+    return '<article class="sd-card sd-prog"><div class="sd-cover"><div><b>' + h(n[0]) + "</b><small>" + h(d) + '</small></div><img src="' + h(app.dataset.logoDark) + '" alt="" loading="lazy"></div><div class="sd-prog__in">' + tag + (n[1] || p.subtitle ? "<h3>" + h(n[1] || p.subtitle) + "</h3>" : "") + '<p class="sd-mute">' + h(p.summary || "") + "</p>" +
       (p.open ? '' + (units(p).some(function (u) { return u.video; }) ? progress(p) : "") + '<a class="sd-btn" href="#/programmes/' + h(p.slug) + '">Open programme</a>' : '<a class="sd-btn sd-btn--line" target="_blank" rel="noopener" href="' + wa("I registered for " + n[0] + " and would like to check my payment.") + '">Check my payment</a>') + "</div></article>";
   }
 
@@ -230,37 +272,37 @@
       else if (open[0]) n = card("Your programme", h(names(open[0].title)[0]), h(open[0].summary || ""), open1(open[0], "Open programme"));
       else n = card("Your free CCA account", "Welcome to CCA", "New classes, free resources and articles show up here as they come out.", '<a class="sd-btn" href="/learn/">See what you can learn</a>');
       var on = happening(), ups = D.announcements.filter(function (a) { return a.category === "update"; }), posts = hidden("blog") ? [] : F.articles;
-      return title((hi + (first() ? ", " + h(first()) : "")) + ".", open.length ? "Here is what is happening in your CCA account." : "Welcome to CCA.") +
-        '<div class="sd-facts"><a href="#/programmes"><b>' + open.length + "</b>" + (open.length === 1 ? "Programme" : "Programmes") + '</a><a href="#/sessions"><b>' + up.length + "</b>Upcoming " + (up.length === 1 ? "session" : "sessions") + '</a><a href="#/certificates"><b>' + D.certificates.length + "</b>" + (D.certificates.length === 1 ? "Certificate" : "Certificates") + "</a></div>" +
-        '<div class="sd-stack">' + n + (owe ? balance(owe) : "") + "</div>" +
-        (ups.length ? '<section class="sd-section"><div class="sd-head"><h2>Updates for you</h2>' + (ups.length > 2 ? '<a href="#/announcements">See all</a>' : "") + '</div><div class="sd-stack">' + ups.slice(0, 2).map(function (a) { return annCard(a, +new Date(a.published_at) > seen()); }).join("") + "</div></section>" : "") +
-        (D.programmes.length ? '<section class="sd-section"><div class="sd-head"><h2>My programmes</h2>' + (D.programmes.length > 2 ? '<a href="#/programmes">See all</a>' : "") + '</div><div class="sd-progs">' + D.programmes.slice(0, 2).map(progCard).join("") + "</div></section>" : "") +
-        (D.free.length ? '<section class="sd-section"><div class="sd-head"><h2>Free for you</h2>' + (D.free.length > 2 ? '<a href="#/free">See all</a>' : "") + '</div><div class="sd-progs">' + D.free.slice(0, 2).map(progCard).join("") + "</div></section>" : "") +
-        '<section class="sd-section"><div class="sd-head"><h2>Happening at CCA</h2><button class="sd-link" type="button" data-prefs aria-expanded="' + prefsOpen + '">Choose what you see</button></div>' + (prefsOpen ? '<div class="sd-card">' + prefs() + "</div>" : "") + '<div class="sd-ons">' + (on.length ? on.slice(0, 4).map(onCard).join("") : '<p class="sd-mute">Nothing new right now. Classes, offers and events will appear here.</p>') + "</div></section>" +
-        (posts.length ? '<section class="sd-section"><div class="sd-head"><h2>New on the blog</h2><a href="/blog/" target="_blank">See all</a></div><div class="sd-posts">' + posts.map(function (a) { return '<a class="sd-card sd-post" href="' + url(a.url) + '" target="_blank">' + (a.image ? '<img src="' + url(a.image) + '" alt="" loading="lazy">' : '<span class="sd-post__no">' + ico("blog") + "</span>") + "<span><b>" + h(a.title) + '</b><small class="sd-mute">' + dayOf(a.published) + "</small></span></a>"; }).join("") + "</div></section>" : "") +
-        (D.programmes.length ? "" : none());
+      title((hi + (first() ? ", " + h(first()) : "")) + ".", open.length ? "Here is what is happening in your CCA account." : "Welcome to CCA.");
+      return '<div class="sd-hometop"><div class="sd-stack">' + n + (owe ? balance(owe) : "") + '</div><div class="sd-facts"><a href="#/programmes"><b>' + open.length + "</b>" + (open.length === 1 ? "Programme" : "Programmes") + '</a><a href="#/sessions"><b>' + up.length + "</b>Upcoming " + (up.length === 1 ? "session" : "sessions") + '</a><a href="#/certificates"><b>' + D.certificates.length + "</b>" + (D.certificates.length === 1 ? "Certificate" : "Certificates") + "</a></div></div>" +
+        '<div class="sd-split' + (D.programmes.length > 1 ? " is-rows" : "") + '">' + (D.programmes.length ? '<section><div class="sd-head"><h2>My programmes</h2>' + (D.programmes.length > 3 ? '<a href="#/programmes">See all</a>' : "") + '</div><div class="sd-progs">' + D.programmes.slice(0, 3).map(progCard).join("") + "</div></section>" : none()) +
+        '<section><div class="sd-head"><h2>Happening at CCA</h2><button class="sd-link" type="button" data-prefs aria-expanded="' + prefsOpen + '">Choose what you see</button></div>' + (prefsOpen ? '<div class="sd-card">' + prefs() + "</div>" : "") + '<div class="sd-stack">' + ups.slice(0, 2).map(function (a) { return annCard(a, +new Date(a.published_at) > seen()); }).join("") + (on.length ? on.slice(0, 4).map(onCard).join("") : ups.length ? "" : '<p class="sd-mute">Nothing new right now. Classes, offers and events will appear here.</p>') + "</div></section></div>" +
+        (D.free.length ? '<section class="sd-section"><div class="sd-head"><h2>Free for you</h2>' + (D.free.length > 3 ? '<a href="#/free">See all</a>' : "") + '</div><div class="sd-progs">' + D.free.slice(0, 3).map(progCard).join("") + "</div></section>" : "") +
+        (posts.length ? '<section class="sd-section"><div class="sd-head"><h2>Fresh from the desk</h2><a href="/blog/" target="_blank">See all</a></div></section><div class="cca-loop-carousel sd-desk" data-cca-carousel aria-label="Newest articles"><div data-cca-carousel-track>' + posts.map(function (a, k) { return '<article class="fresh__card fresh__card--' + k % 3 + '"><a href="' + url(a.url) + '" target="_blank"><span class="fresh__meta">' + h(a.kind) + '</span><span class="fresh__title">' + h(a.title) + '</span><span class="fresh__ex">' + h(a.summary) + '</span><span class="fresh__foot"><time>' + dayOf(a.published) + '</time><span class="fresh__go">Read</span></span></a></article>'; }).join("") + "</div></div>" : "");
     },
     programmes: function (slug, t) {
-      if (!slug) return title("My programmes", "Everything you have joined with CCA, in one place.") + (D.programmes.length ? '<div class="sd-progs">' + D.programmes.map(progCard).join("") + "</div>" : none());
+      if (!slug) { title("My programmes", "Everything you have joined with CCA, in one place."); return (D.programmes.length ? '<div class="sd-progs">' + D.programmes.map(progCard).join("") + "</div>" : none()) + (explore().length ? '<section class="sd-section"><h2>More from CCA</h2><div class="sd-progs">' + explore().map(exCard).join("") + "</div></section>" : ""); }
       var p = D.programmes.concat(D.free).filter(function (x) { return x.slug === slug && x.open; })[0];
-      if (!p) return title("Programme not found", "It may belong to another email address.") + none();
-      var n = names(p.title), U = units(p), L = U.slice(0, p.lessons.length), S = p.sessions.map(function (s) { return Object.assign({ p: p }, s); }), one = U.filter(function (u) { return u.id === t; })[0], body = ""; t = t || "overview";
-      var loose = p.resources.filter(function (r) { return !r.unit || !U.some(function (u) { return u.id === r.unit; }); }), rep = loose.filter(function (r) { return r.kind === "replay"; }), com = loose.filter(function (r) { return r.kind === "community"; }), dl = loose.filter(function (r) { return r.kind !== "replay" && r.kind !== "community"; });
-      var all = L.length ? dl : p.resources.filter(function (r) { return r.kind !== "replay" && r.kind !== "community"; }), bonus = dl.length && dl.every(function (r) { return r.kind === "bonus"; });
-      var nxt = S.filter(function (s) { var x = state(s); return x === "live" || x === "next"; }), past = U.filter(function (u) { return u.s && u.video; });
-      var tabs = [["overview", "Overview"]].concat(L.map(function (u) { return [u.id, u.label]; }), S.length ? [["sessions", "Sessions"]] : [], S.length || rep.length ? [["replays", "Replays"]] : [], [["resources", L.length && bonus ? "Bonuses" : "Resources"], ["community", "Community"]]);
-      if (!one && !tabs.some(function (x) { return x[0] === t; })) t = "overview";
-      function sec(a, b, l) { return '<section><div class="sd-head"><h2>' + a + "</h2>" + (l ? '<a href="#/programmes/' + h(slug) + "/" + l + '">See all</a>' : "") + "</div>" + b + "</section>"; }
-      if (one) body = unitPage(p, one);
-      else if (t === "sessions") body = S.map(function (s) { return sessionCard(s); }).join("");
-      else if (t === "replays") body = (past.length ? '<div class="sd-units">' + past.map(function (u) { return unitCard(p, u); }).join("") + "</div>" : "") + rep.map(function (r) { return "<h2>" + h(r.title) + "</h2>" + player(r.url, r.title); }).join("") || empty("No replays yet", "Each replay appears here after its live session.");
-      else if (t === "resources") body = all.map(resCard).join("") || empty("No resources yet", "Your workbook and templates will appear here.");
-      else if (t === "community") body = com.map(resCard).join("") || empty("Community link coming soon", "Your WhatsApp invitation will appear here.");
-      else body = balance(p) + (nxt[0] ? sec("Next session", sessionCard(nxt[0]), "sessions") : "") +
-        (L.length ? sec("Watch in this order", progress(p) + '<div class="sd-units">' + L.map(function (u) { return unitCard(p, u); }).join("") + "</div>") : "") + (past.length ? sec("Replays", '<div class="sd-units">' + past.map(function (u) { return unitCard(p, u); }).join("") + "</div>") : "") + (!L.length && rep[0] ? player(rep[0].url, rep[0].title) : "") +
-        (dl.length ? sec(bonus ? "Your bonuses" : "Resources", '<div class="sd-stack">' + dl.map(resCard).join("") + "</div>") : S.length ? sec("Workbook and templates", '<p class="sd-mute">Your workbook and templates will appear here, and inside each session.</p>') : "") +
-        (com.length ? sec("Community", com.map(resCard).join("")) : "") + D.announcements.filter(function (a) { return a.programme_slug === slug; }).slice(0, 2).map(function (a) { return annCard(a); }).join("");
-      return '<p><a href="#/' + (p.free ? "free" : "programmes") + '">' + (p.free ? "All free resources" : "All programmes") + "</a></p>" + title(h(n[0]), h(n[1] || p.summary || "")) + '<nav class="sd-tabs" aria-label="Inside this programme">' + tabs.map(function (x) { var on = one ? x[0] === one.id || (one.s && x[0] === "sessions") : x[0] === t; return '<a href="#/programmes/' + h(slug) + (x[0] === "overview" ? "" : "/" + x[0]) + '"' + (on ? ' aria-current="true"' : "") + ">" + h(x[1]) + "</a>"; }).join("") + '</nav><div class="sd-stack sd-inside">' + body + "</div>";
+      if (!p) { title("Programme not found", "It may belong to another email address."); return none(); }
+      var A = units(p), one = A.filter(function (u) { return u.id === t; })[0]; if (one) return lessonPage(p, one);
+      var n = names(p.title), nu = nextUp(p), S = p.sessions.map(function (s) { return Object.assign({ p: p }, s); }), nxt = S.filter(function (s) { var x = state(s); return x === "live" || x === "next"; })[0];
+      var tot = p.lessons.reduce(function (a, l) { return a + (l.minutes || 0); }, 0) + p.sessions.reduce(function (a, s) { return a + (s.status === "cancelled" ? 0 : (new Date(s.ends_at) - new Date(s.starts_at)) / 6e4); }, 0);
+      var com = p.resources.filter(function (r) { return r.kind === "community"; }), res = p.resources.filter(function (r) { return r.kind !== "community"; }), wb = res.filter(function (r) { return r.kind === "workbook"; }).length, bo = res.filter(function (r) { return r.kind === "bonus"; }).length, vids = A.some(function (u) { return u.video; });
+      var side = '<div class="sd-card sd-side1">' + (nxt && !nu ? "<p>" + (state(nxt) === "live" ? "Happening now" : "Next live session · " + away(nxt.starts_at)) + "</p><h2>" + h(nxt.title) + '</h2><p class="sd-mute">' + longDay(nxt.starts_at) + ", " + time(nxt.starts_at) + " EAT</p>" + (nxt.meet_url ? '<a class="sd-btn" target="_blank" rel="noopener" href="' + url(nxt.meet_url) + '">Join on Google Meet</a>' : '<p class="sd-mute sd-small">Your joining link will appear here.</p>')
+        : vids ? "<p>" + (p.free ? "Free for you" : "You own this programme") + "</p><h2>" + (nu ? p.done.length ? "Keep going" : "Ready when you are" : "You did it") + "</h2>" + progress(p) + (nu ? '<div class="sd-upnext"><small>Up next</small><b>' + h(nu.label) + "</b><span>" + h(nu.title) + '</span></div><a class="sd-btn" href="' + path(p, nu) + '">' + ico("play") + (p.done.length ? "Continue" : "Start") + "</a>" : '<a class="sd-btn sd-btn--line" href="' + path(p, A[0]) + '">Watch again</a>') : '<h2>Your lessons are coming</h2><p class="sd-mute">They will appear here.</p>') +
+        com.map(function (r) { return '<a class="sd-btn sd-btn--line" href="' + url(r.url) + '" target="_blank" rel="noopener">' + ico("community") + "Join the WhatsApp community</a>"; }).join("") + "</div>";
+      return '<p class="sd-crumb"><a href="#/' + (p.free ? "free" : "programmes") + '">' + (p.free ? "Free resources" : "My programmes") + '</a></p><section class="sd-hero"><div>' + (p.badge ? '<span class="sd-tag is-good">' + h(p.badge) + "</span>" : S.length ? '<span class="sd-tag is-good">Live on Google Meet</span>' : "") + "<h1>" + h(p.subtitle || n[1] || n[0]) + "</h1><p>" + h((p.subtitle || n[1] ? n[0] + ". " : "") + (p.summary || "")) + "</p>" + teacher() +
+        stats([[S.length && !p.lessons.length ? "Live sessions" : "Lessons", A.length], ["Class time", tot ? mins(Math.round(tot)) : ""], ["Workbooks", wb], ["Bonuses", bo]]) + "</div>" + cover(p) + "</section>" +
+        '<div class="sd-course"><div class="sd-inside">' + balance(p) + (p.about ? sec("About this programme", "<p>" + h(p.about) + "</p>") : "") + (p.outcomes ? sec("What you will be able to do", ticks(p.outcomes.split("\n"))) : "") +
+        sec(S.length && !p.lessons.length ? "Sessions" : "Lessons", '<ol class="sd-lessons is-page">' + A.map(function (u, k) { return lessonRow(p, u, k); }).join("") + "</ol>") + (res.length ? sec("Workbooks and resources", '<div class="sd-stack">' + res.map(resCard).join("") + "</div>") : "") + sec("Your teacher", teacher(true)) +
+        D.announcements.filter(function (a) { return a.programme_slug === slug; }).slice(0, 2).map(function (a) { return annCard(a); }).join("") + "</div><aside>" + side + "</aside></div>" + others(slug);
+    },
+    // A programme they have not joined yet. Everything here comes from the website's own programme page.
+    explore: function (slug) {
+      var p = F.programmes.filter(function (x) { return x.slug === slug; })[0]; if (!p) { title("Programme not found", "It may have closed."); return none(); }
+      var tot = p.list.reduce(function (a, s) { return a + (s.minutes || 0); }, 0);
+      return '<p class="sd-crumb"><a href="#/programmes">My programmes</a></p><section class="sd-hero"><div><span class="sd-tag is-good">' + h(p.kicker) + "</span><h1>" + h(p.title) + "</h1><p>" + h(p.subtitle) + "</p>" + teacher() + stats([["Live sessions", p.sessions], ["Class time", tot ? mins(tot) : ""], ["Where", "Google Meet"]]) + '</div><div class="sd-hero__pic"><img class="sd-hero__logo" src="' + h(app.dataset.logoDark) + '" alt=""></div></section>' +
+        '<div class="sd-course"><div class="sd-inside">' + sec("About this programme", "<p>" + h(p.summary) + "</p>") + (p.outcomes.length ? sec("What you will leave with", ticks(p.outcomes)) : "") + (p.list.length ? sec("Sessions", '<ol class="sd-lessons is-page is-locked">' + p.list.map(function (x, k) { return "<li><div><i>" + (k + 1) + "</i><span><b>" + h(x.title) + "</b><span>" + h(x.text) + "</span><small>" + longDay(x.starts) + ", " + time(x.starts) + " EAT</small></span></div></li>"; }).join("") + "</ol>") : "") + (p.includes.length ? sec("What is included", ticks(p.includes)) : "") + (p.audience ? sec("Who it is for", "<p>" + h(p.audience) + "</p>") : "") + sec("Your teacher", teacher(true)) +
+        '</div><aside><div class="sd-card sd-side1"><h2>Join this programme</h2>' + (p.price.length ? '<dl class="sd-price">' + p.price.map(function (x) { return "<dt>" + h(x.label) + "</dt><dd>" + h(x.text) + "</dd>"; }).join("") + "</dl>" : "") + (p.register ? '<a class="sd-btn" href="' + url(p.register) + '" target="_blank" rel="noopener">Register now</a>' : "") + '<a class="sd-btn sd-btn--line" target="_blank" rel="noopener" href="' + wa("I have a question about " + p.title + ".") + '">Ask a question</a><p class="sd-mute sd-small">Pay with ' + h((D.emails.filter(function (e) { return e.current; })[0] || {}).email || "your sign-in email") + " and it opens here by itself.</p></div></aside></div>" + others(slug);
     },
     free: function () { return title("Free resources", "Free webinars and resources, open to everyone with a CCA account.") + (D.free.length ? '<div class="sd-progs">' + D.free.map(progCard).join("") + "</div>" : empty("Nothing here yet", "Free webinars and resources will appear here.")); },
     sessions: function () {
@@ -281,12 +323,13 @@
     },
     settings: function () {
       var s = D.student;
-      return title("Settings", "Your details, your sign-in emails and your purchases.") + '<div class="sd-stack">' +
+      return title("Settings", "Your details, your sign-in emails and your purchases.") + '<div class="sd-cols">' +
         '<section class="sd-card"><h2>Your photo</h2><div class="sd-photo">' + face(true) + '<div><p class="sd-mute">Optional. Only you and CCA can see it.</p><div data-photonote></div><p class="sd-row"><label class="sd-btn sd-btn--line sd-file">' + ico("camera") + "<span>" + (s.photo_path ? "Change photo" : "Add a photo") + '</span><input type="file" accept="image/*" data-photo></label>' + (s.photo_path ? '<button class="sd-link" type="button" data-nophoto>Remove</button>' : "") + "</p></div></div></section>" +
         '<section class="sd-card"><h2>Your details</h2><form class="sd-form" data-form="details"><div data-note></div><label>Full name<input name="name" required minlength="2" maxlength="120" autocomplete="name" value="' + h(s.full_name) + '"><small>Changed your name? Update it here any time.</small></label>' +
-        '<label>Main phone number<input name="phone" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="07..." value="' + h(s.phone) + '"></label><label class="sd-check"><input type="checkbox" name="same"' + (s.whatsapp_same ? " checked" : "") + '><span>This is also my WhatsApp number</span></label><label data-wa' + (s.whatsapp_same ? " hidden" : "") + '>WhatsApp number<input name="whatsapp" maxlength="40" inputmode="tel" placeholder="07..." value="' + h(s.whatsapp) + '"></label>' +
-        '<label>Second phone number (optional)<input name="phone2" maxlength="40" inputmode="tel" placeholder="07..." value="' + h(s.phone2) + '"><small>To remove a number, clear the box and save. Outside Kenya, start with + and your country code.</small></label><p class="sd-mute sd-small">Certificates already issued, and the details you gave when you paid, stay the same.</p><div><button class="sd-btn" type="submit">Save my details</button></div></form></section>' +
+        '' + tel("phone", "Main phone number", s.phone) + '<label class="sd-check"><input type="checkbox" name="same"' + (s.whatsapp_same ? " checked" : "") + '><span>This is also my WhatsApp number</span></label><div data-wa' + (s.whatsapp_same ? " hidden" : "") + ">" + tel("whatsapp", "WhatsApp number", s.whatsapp) + "</div>" +
+        tel("phone2", "Second phone number (optional)", s.phone2) + '<p class="sd-mute sd-small">To remove a number, clear the box and save.</p><p class="sd-mute sd-small">Certificates already issued, and the details you gave when you paid, stay the same.</p><div><button class="sd-btn" type="submit">Save my details</button></div></form></section>' +
         '<section class="sd-card"><h2>Sign-in emails</h2><p class="sd-mute">Any of these opens this same account. Removing one never removes your purchases or certificates.</p><div data-emailnote></div><ul class="sd-list">' + D.emails.map(function (e) { return "<li><span>" + h(e.email) + "</span><span class=\"sd-listgo\">" + (e.current ? '<span class="sd-tag is-good">Signed in now</span>' : (e.confirmed ? "" : '<span class="sd-tag">From your purchase</span>') + (D.emails.length > 1 && !D.preview ? '<button class="sd-link is-bad" type="button" data-unmail="' + h(e.email) + '">Remove</button>' : "")) + "</span></li>"; }).join("") + "</ul>" + (D.emails.length > 1 ? '<p class="sd-mute sd-small">To remove the email you are signed in with, sign in with another one first.</p>' : "") + '<div class="sd-section" data-link style="margin-top:18px">' + linkBox() + "</div></section>" +
+        '<section class="sd-card"><h2>Your organisation (optional)</h2><p class="sd-mute">Learning as part of a business or team? Add the name people know it by. It does not need to be legally registered.</p><form class="sd-form" data-form="org" style="margin-top:14px"><div data-note></div><label>Organisation name<input name="org" maxlength="120" autocomplete="organization" value="' + h(ORG ? ORG.name : "") + '"' + (ORG && ORG.role === "member" ? " disabled" : "") + '></label><label>Type<select name="kind"' + (ORG && ORG.role === "member" ? " disabled" : "") + ">" + ORGS.map(function (o) { return '<option value="' + o[0] + '"' + (ORG && ORG.kind === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" + (ORG && ORG.role === "member" ? "" : '<div><button class="sd-btn" type="submit">Save</button></div>') + "</form></section>" +
         '<section class="sd-card"><h2>What shows on your Home page</h2>' + prefs() + "</section>" +
         '<section class="sd-card"><h2>Your purchases</h2>' + (D.purchases.length ? D.purchases.map(function (x) { return '<div style="padding:14px 0;border-top:1px solid var(--line);margin-top:14px"><h3>' + h(names(x.programme)[0]) + '</h3><dl class="sd-dl"><dt>Status</dt><dd>' + ({ paid: "Paid in full", partial: "Part paid", pending: "Payment not confirmed yet", refunded: "Refunded" }[x.status] || h(x.status)) + "</dd><dt>Amount paid</dt><dd>" + kes(x.amount_paid) + (x.total_fee ? " of " + kes(x.total_fee) : "") + "</dd><dt>Date</dt><dd>" + dayOf(x.date) + "</dd>" + (x.reference ? "<dt>Reference</dt><dd>" + h(x.reference) + "</dd>" : "") + "<dt>Name at checkout</dt><dd>" + h(x.name || "Not given") + "</dd><dt>Email at checkout</dt><dd>" + h(x.email) + "</dd><dt>Phone at checkout</dt><dd>" + h(x.phone || "Not given") + "</dd></dl></div>"; }).join("") : '<p class="sd-mute" style="margin-top:8px">No purchases on this account yet. Paid with a different email? Add it above.</p>') + "</section>" +
         (D.preview ? "" : '<section class="sd-card"><h2>Password (optional)</h2><p class="sd-mute">An email code always works. Set a password only if you prefer one.</p><form class="sd-form" data-form="password" style="margin-top:14px"><div data-note></div><input type="email" autocomplete="username" value="' + h(me) + '" hidden><label>New password<input type="password" name="pw" required minlength="10" autocomplete="new-password"><small>At least 10 characters.</small></label><div><button class="sd-btn sd-btn--line" type="submit">Save password</button></div></form></section>') +
@@ -294,35 +337,49 @@
     },
     help: function () {
       function q(a, b) { return '<details class="sd-card"><summary>' + a + "</summary><p>" + b + "</p></details>"; }
-      return title("Help", "Quick answers, and a direct line to us.") + '<section class="sd-card"><ol class="sd-steps"><li><h3>Open your programme</h3><p class="sd-mute">Go to My programmes and tap the one you want.</p></li><li><h3>Join live</h3><p class="sd-mute">Your Google Meet link is under Live sessions.</p></li><li><h3>Catch up</h3><p class="sd-mute">Replays and workbooks are inside each programme.</p></li><li><h3>Get your certificate</h3><p class="sd-mute">Once issued, find it under Certificates.</p></li></ol></section>' +
-        '<section class="sd-section"><h2>Common questions</h2><div class="sd-stack">' + q("I paid, but I can't see my programme", 'You may have signed in with a different email. Open <a href="#/settings">Settings</a>, go to "Add another email", and enter the one you used. If you paid by manual M-Pesa, your programme opens once we confirm the payment.') + q("How do I join a live session?", 'Open <a href="#/sessions">Live sessions</a> and tap the Google Meet link. On the day, a Join button also shows on your Home page.') + q("I missed a session", "Open your programme, then the session you missed. Its replay, notes and resources are together there. Replays appear after each live session.") + q("How do I sign in next time?", "Enter your email, then the code we send you. You don't need a password.") + q("Can someone check my certificate?", 'Yes. Anyone can enter its number at <a href="/verify/" target="_blank">our certificate checker</a>.') + "</div></section>" +
+      return title("Help", "Quick answers, and a direct line to us.") + '<section class="sd-card"><ol class="sd-steps"><li><h3>Open your programme</h3><p class="sd-mute">Go to My programmes and tap the one you want.</p></li><li><h3>Join live</h3><p class="sd-mute">Your Google Meet link is under Live sessions.</p></li><li><h3>Catch up</h3><p class="sd-mute">Each lesson has its video, notes and workbook together.</p></li><li><h3>Get your certificate</h3><p class="sd-mute">Once issued, find it under Certificates.</p></li></ol></section>' +
+        '<section class="sd-section"><h2>Common questions</h2><div class="sd-stack">' + q("I paid, but I can't see my programme", 'You may have signed in with a different email. Open <a href="#/settings">Settings</a>, go to "Add another email", and enter the one you used. If you paid by manual M-Pesa, your programme opens once we confirm the payment.') + q("How do I join a live session?", 'Open <a href="#/sessions">Live sessions</a> and tap the Google Meet link. On the day, a Join button also shows on your Home page.') + q("I missed a session", "Open your programme, then the session you missed. Its replay, notes and resources are together there.") + q("How do I sign in next time?", "Enter your email, then the code we send you. You don't need a password.") + q("Can someone check my certificate?", 'Yes. Anyone can enter its number at <a href="/verify/" target="_blank">our certificate checker</a>.') + "</div></section>" +
         '<section class="sd-section"><div class="sd-card sd-next"><p>Still stuck?</p><h2>Talk to us on WhatsApp</h2><p>Your name and email are added so we can find your account. Please never send a password or sign-in code.</p><div class="sd-row"><a class="sd-btn" target="_blank" rel="noopener" href="' + wa() + '">Open WhatsApp</a><a class="sd-btn sd-btn--line" href="mailto:' + MAIL + '">Email us</a></div></div></section>';
     },
     client: function () {
       return title("Client record", "Your project record with CCA.") + '<div class="sd-stack">' + D.client_records.map(function (c) { return '<section class="sd-card"><h2>' + h(c.name) + "</h2>" + (c.started_on ? '<p class="sd-mute">Working together since ' + dayOf(c.started_on) + "</p>" : "") + (c.touchpoints.length ? '<ol class="sd-timeline">' + c.touchpoints.map(function (t) { return '<li><span class="sd-mute sd-small">' + dayOf(t.happened_on) + " · " + h(t.kind) + "</span><h3>" + h(t.title) + "</h3>" + (t.details ? "<p>" + h(t.details) + "</p>" : "") + (t.link ? '<a href="' + url(t.link) + '" target="_blank" rel="noopener">Open</a>' : "") + "</li>"; }).join("") + "</ol>" : '<p class="sd-mute">Your project updates will appear here.</p>') + "</section>"; }).join("") + "</div>";
     }
   };
-  function title(t, p) { return '<div class="sd-title"><h1>' + t + '</h1><svg class="sd-ul" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 9C28 3 52 12 80 6s56 4 78-2" pathLength="1"/></svg><span class="sd-floats" aria-hidden="true"><i>' + ico("star") + "</i><i>" + ico("bulb") + "</i><i>" + ico("prog") + "</i></span>" + (p ? "<p>" + p + "</p>" : "") + "</div>"; }
+  var ORGS = [["business", "Business"], ["company", "Registered company"], ["nonprofit", "Non-profit"], ["school", "School or college"], ["faith", "Church or faith group"], ["government", "Government"], ["community", "Community or club"], ["other", "Other"]];
+  function title(t, p) { T = { t: t, p: p || "" }; return ""; }
+  // Country code list. Names come from the browser, so no names are kept here.
+  var CC = "KE254 UG256 TZ255 RW250 BI257 SS211 ET251 SO252 ZA27 NG234 GH233 ZM260 ZW263 MW265 MZ258 BW267 NA264 LS266 SZ268 AO244 CD243 CG242 CM237 CI225 SN221 ML223 BF226 BJ229 TG228 NE227 TD235 CF236 GA241 GQ240 GN224 GW245 SL232 LR231 GM220 CV238 ST239 MR222 MA212 DZ213 TN216 LY218 EG20 SD249 ER291 DJ253 KM269 MG261 MU230 SC248 GB44 US1 CA1 IE353 FR33 DE49 NL31 BE32 LU352 CH41 AT43 IT39 ES34 PT351 SE46 NO47 DK45 FI358 IS354 PL48 CZ420 SK421 HU36 RO40 BG359 GR30 CY357 MT356 HR385 SI386 RS381 BA387 ME382 MK389 AL355 EE372 LV371 LT370 UA380 BY375 MD373 RU7 GE995 AM374 AZ994 TR90 IL972 PS970 LB961 SY963 JO962 IQ964 IR98 SA966 YE967 OM968 AE971 QA974 BH973 KW965 IN91 PK92 BD880 LK94 NP977 BT975 MV960 AF93 KZ7 UZ998 TM993 KG996 TJ992 MN976 CN86 HK852 MO853 TW886 JP81 KR82 TH66 VN84 KH855 LA856 MM95 MY60 SG65 ID62 PH63 BN673 TL670 AU61 NZ64 PG675 FJ679 SB677 VU678 WS685 TO676 BR55 AR54 CL56 CO57 PE51 EC593 BO591 PY595 UY598 VE58 GY592 SR597 MX52 GT502 BZ501 SV503 HN504 NI505 CR506 PA507 CU53 HT509 DO1 JM1 TT1 BB1 BS1 GD1 LC1 VC1 AG1 DM1 KN1".split(" ").map(function (x) { return [x.slice(0, 2), x.slice(2)]; });
+  function tel(name, label, v) {
+    v = v || ""; var hit = CC.filter(function (c) { return v.indexOf("+" + c[1]) === 0; }).sort(function (a, b) { return b[1].length - a[1].length; })[0] || (v ? null : CC[0]), dn; try { dn = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { /* codes only */ }
+    if (!hit) hit = CC[0]; var nm = v.indexOf("+" + hit[1]) === 0 ? v.slice(hit[1].length + 1) : v.replace(/^\+/, "");
+    return '<fieldset class="sd-tel"><legend>' + label + '</legend><select name="' + name + '_cc" aria-label="Country code">' + CC.map(function (c, i) { return '<option value="' + c[1] + '"' + (c === hit ? " selected" : "") + ' data-short="+' + c[1] + '">+' + c[1] + " " + h(dn ? dn.of(c[0]) : c[0]) + "</option>" + (i === 5 ? "<hr>" : ""); }).join("") + '</select><input name="' + name + '" maxlength="24" autocomplete="tel-national" inputmode="tel" aria-label="' + label + '" placeholder="712 345 678" value="' + h(nm) + '"></fieldset>';
+  }
+  function full(f, name) { var v = f[name].value.replace(/[^\d+]/g, ""), cc = f[name + "_cc"].value; if (!v) return ""; if (v[0] === "+") return v; v = v.replace(/^0+/, ""); return "+" + (cc.length > 1 && v.indexOf(cc) === 0 && v.length > 10 ? "" : cc) + v; }
   function none() { return '<section class="sd-section" style="margin-top:16px">' + empty("No programmes on this account yet", 'Paid with a different email? Add it in Settings and your programme appears here.', '<div class="sd-row" style="justify-content:center"><a class="sd-btn" href="#/settings">I paid with a different email</a><a class="sd-btn sd-btn--line" href="/learn/">See what you can join</a></div>') + "</section>"; }
   function linkBox() { return D.preview ? '<p class="sd-mute">The student can add another email here.</p>' : '<h3>Add another email</h3><p class="sd-mute">Paid with a different email? Add it here. We send a code there to make sure it is yours, then its purchases join this account.</p><form class="sd-form" data-form="link" style="margin-top:12px"><div data-note></div><label>The other email<input type="email" name="email" required autocomplete="off" inputmode="email"></label><div><button class="sd-btn" type="submit">Send the code</button></div></form><p class="sd-mute sd-small" style="margin-top:10px">Can\'t open that inbox any more? <a target="_blank" rel="noopener" href="' + wa("I paid with an email I can no longer open. My payment reference is: ") + '">Send us your payment reference</a> and we will check it by hand.</p>'; }
 
   function route() { var m = location.hash.replace(/^#\/?/, "").split("/"); return pages[m[0]] ? [m[0], decodeURIComponent(m[1] || ""), decodeURIComponent(m[2] || "")] : ["", "", ""]; }
   function show(focus) {
     if (!D) return; if (!shell) frame();
-    var r = route(), v = app.querySelector(".sd-view"), page = r[0] + "/" + r[1], same = page === prev, enter = prev === "" || (focus && !same); prev = page;
-    v.innerHTML = (D.preview ? '<p class="sd-preview">Studio preview: this is what ' + h(D.student.full_name || "this student") + ' sees. <a href="/studio/">Back to Studio</a></p>' : "") + pages[r[0]](r[1], r[2]);
+    var r = route(), v = app.querySelector(".sd-view"), page = r[0] + "/" + r[1] + "/" + r[2], same = page === prev, enter = prev === "" || (focus && !same); prev = page;
+    T = null; var html = pages[r[0]](r[1], r[2]), top = app.querySelector(".sd-banner"), room = html.indexOf('<div class="sd-room') === 0;
+    v.innerHTML = (D.preview ? '<p class="sd-preview">Studio preview: this is what ' + h(D.student.full_name || "this student") + ' sees. <a href="/studio/">Back to Studio</a></p>' : "") + html;
+    top.hidden = !T; root.classList.toggle("in-room", !T); if (T) { top.querySelector("[data-h1]").innerHTML = T.t; top.querySelector("[data-lead]").innerHTML = T.p; }
+    if (enter && T) setTimeout(function () { window.dispatchEvent(new Event("cca:drop")); }, 30);
+    if (room) { panel(); openUnit(); } else U = null;
+    if (window.ccaCarousel) window.ccaCarousel();
     marks(); alive(v, enter, focus);
-    var tabs = v.querySelector(".sd-tabs"), on = tabs && tabs.querySelector("[aria-current]"); if (on) tabs.scrollLeft = on.offsetLeft - 24;
     if (!focus) return;
-    if (same && tabs) { if (tabs.getBoundingClientRect().top < 0) window.scrollTo(0, tabs.getBoundingClientRect().top + window.scrollY - 90); if (on) on.focus({ preventScroll: true }); } else { window.scrollTo(0, 0); v.focus({ preventScroll: true }); }
+    var tabs = null, on = null;
+    window.scrollTo(0, 0); v.focus({ preventScroll: true });
   }
   // Movement, as on the CCA website. Off for calm mode, reduced motion and data saver.
   function alive(v, enter, tabbed) {
     if (quiet) return;
     var L = v.querySelector("[data-loop]"), save = navigator.connection && navigator.connection.saveData;
     if (L && !save) { var m = document.createElement("video"); m.muted = m.loop = m.playsInline = true; m.setAttribute("aria-hidden", "true"); m.tabIndex = -1; m.src = "/assets/video/bg/" + L.dataset.loop + (innerWidth < 700 ? "-mobile" : "-desktop") + ".mp4?v=8"; L.insertBefore(m, L.firstChild); m.oncanplay = function () { L.classList.add("has-loop"); }; var pl = m.play(); if (pl && pl.catch) pl.catch(function () {}); }
-    if (!enter && !tabbed) return;
-    v.querySelectorAll((enter ? ".sd-title," : "") + ".sd-facts a, .sd-card, .sd-inside > section, .sd-video, .sd-unithead").forEach(function (el, i) {
+    if (!enter) return;
+    v.querySelectorAll(".sd-facts a, .sd-card, .sd-hero, .sd-inside > section").forEach(function (el, i) {
       if (el.parentElement.closest(".sd-rise")) return; el.classList.add("sd-rise"); el.style.animationDelay = Math.min(i * 55, 440) + "ms";
       el.addEventListener("animationend", function (e) { if (e.target === el) { el.classList.remove("sd-rise"); el.style.animationDelay = ""; } });
     });
@@ -335,6 +392,7 @@
   }
   // The website's own list of open programmes and new articles. The dashboard still opens if it is slow or missing.
   function feed() { return Promise.race([fetch("/dashboard-feed.json").then(function (r) { return r.json(); }).then(function (x) { F = x; }).catch(function () {}), new Promise(function (r) { setTimeout(r, 1800); })]); }
+  function org() { return viewAs ? Promise.resolve() : sb.rpc("my_organisation").then(function (r) { ORG = r.data || null; }); }
   function token() { return sb.auth.getSession().then(function (r) { return r.data.session && r.data.session.access_token; }); }
   function load() {
     return sb.rpc("student_portal", viewAs ? { p_view_as: viewAs } : {}).then(function (r) {
@@ -347,36 +405,60 @@
     var t = e.target;
     if (t.closest("[data-out]")) { sb.auth.signOut({ scope: "local" }).then(function () { location.href = "/dashboard/"; }); return; }
     if (t.closest("[data-more]")) { sheet(); return; }
-    if (t.closest("[data-mode]")) { var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("cca-theme", n); } catch (x) { /* not remembered */ } sideMark(); return; }
-    if (t.closest("[data-side]")) { var off = root.classList.toggle("side-off"); try { localStorage.setItem("cca-side", off ? "off" : "on"); } catch (x) { /* not remembered */ } sideMark(); return; }
+    if (t.closest("[data-mode]")) { var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("cca-theme", n); } catch (x) { /* not remembered */ } modeMark(); return; }
+    if (t.closest("[data-menu]")) { sheet(); return; }
+    if (t.closest("[data-list]")) { var rm = app.querySelector(".sd-room"), w = rm.classList.toggle("is-wide"), lb = t.closest("[data-list]"); lb.setAttribute("aria-expanded", String(!w)); lb.querySelector("span").textContent = w ? "Show lessons" : "Hide lessons"; try { localStorage.setItem("cca-list", w ? "off" : "on"); } catch (x) { /* not remembered */ } return; }
+    var lt = t.closest("[data-ltab]"); if (lt) { saveNote(); U.tab = lt.dataset.ltab; panel(); return; }
+    var rp = t.closest("[data-reply]"); if (rp) { var bx = app.querySelector('[data-rebox="' + rp.dataset.reply + '"]'); bx.innerHTML = '<form class="sd-form sd-say__re" data-form="say" data-parent="' + rp.dataset.reply + '"><div data-note></div><label>Your reply<textarea name="body" rows="2" maxlength="2000" required></textarea></label><div><button class="sd-btn" type="submit">Reply</button></div></form>'; bx.querySelector("textarea").focus(); return; }
+    var us = t.closest("[data-unsay]"); if (us) { ask("Remove this message?", "It will disappear for everyone in the programme.", "Yes, remove it", "Keep it").then(function (y) { if (y) sb.rpc("remove_comment", { p_id: us.dataset.unsay }).then(openUnit); }); return; }
+    if (t.closest("[data-stay]")) { clearInterval(auto); app.querySelector(".sd-video__out").remove(); return; }
     if (t.closest("[data-prefs]")) { prefsOpen = !prefsOpen; show(); app.querySelector("[data-prefs]").focus(); return; }
-    var fl = t.closest(".sd-floats i"); if (fl) { fl.classList.remove("hop"); void fl.offsetWidth; fl.classList.add("hop"); return; }
     var pl = t.closest("[data-play]"); if (pl) { play(pl.parentElement); return; }
-    var dn = t.closest("[data-done]"); if (dn) {
-      if (D.preview) return; var p = D.programmes.concat(D.free).filter(function (x) { return x.slug === route()[1]; })[0], id = dn.dataset.done, was = p.done.indexOf(id) > -1; dn.disabled = true;
-      sb.rpc("set_my_progress", { p_unit: id, p_done: !was }).then(function (r) { dn.disabled = false; if (r.error) return; if (was) p.done.splice(p.done.indexOf(id), 1); else { p.done.push(id); cheer(dn); } dn.setAttribute("aria-pressed", String(!was)); dn.classList.toggle("sd-btn--line", !was); dn.innerHTML = ico("check") + (was ? "Mark as done" : "Done"); });
-      return;
-    }
+    var dn = t.closest("[data-done]"); if (dn) { if (!D.preview) setDone(U.p.done.indexOf(U.u.id) < 0); return; }
     var um = t.closest("[data-unmail]"); if (um) {
-      if (!um.dataset.sure) { um.dataset.sure = "1"; um.textContent = "Tap again to remove"; setTimeout(function () { delete um.dataset.sure; um.textContent = "Remove"; }, 5000); return; }
-      um.disabled = true; sb.rpc("remove_my_email", { p_email: um.dataset.unmail }).then(function (r) { if (r.error) { um.disabled = false; return note(app.querySelector("[data-emailnote]"), r.error.message, true); } return load().then(function () { show(); note(app.querySelector("[data-emailnote]"), um.dataset.unmail + " no longer opens this account."); }); }); return;
+      ask("Remove " + um.dataset.unmail + "?", "This email will no longer open your account. Your purchases and certificates stay. You can add it again any time with a code.", "Yes, remove it", "Keep it").then(function (y) {
+        if (!y) return; um.disabled = true; sb.rpc("remove_my_email", { p_email: um.dataset.unmail }).then(function (r) { if (r.error) { um.disabled = false; return note(app.querySelector("[data-emailnote]"), r.error.message, true); } return load().then(function () { show(); note(app.querySelector("[data-emailnote]"), um.dataset.unmail + " no longer opens this account."); }); });
+      }); return;
     }
     if (t.closest("[data-nophoto]")) { var old = D.student.photo_path; if (D.preview) return; sb.rpc("set_my_photo", { p_path: null }).then(function (r) { if (r.error) return; sb.storage.from("student-photos").remove([old]); D.student.photo_path = null; photo = ""; faces(); show(); }); return; }
     var f = t.closest("[data-file]"); if (f) { busy(f, "Preparing…"); sb.storage.from("student-files").createSignedUrl(f.dataset.file, 300, { download: true }).then(function (r) { busy(f); if (r.error || !r.data) f.textContent = "Not available, please WhatsApp us"; else location.href = r.data.signedUrl; }); }
   });
+  var auto = 0, noteT = 0;
+  function setDone(on) {
+    var p = U.p, id = U.u.id, has = p.done.indexOf(id) > -1, b = app.querySelector("[data-done]"); if (on === has) return; if (b) b.disabled = true;
+    sb.rpc("set_my_progress", { p_unit: id, p_done: on }).then(function (r) {
+      if (b) b.disabled = false; if (r.error) return; if (on) { p.done.push(id); if (b) cheer(b); } else p.done.splice(p.done.indexOf(id), 1); if (!U || U.u.id !== id || !b) return;
+      b.setAttribute("aria-pressed", String(on)); b.classList.toggle("is-done", on); b.querySelector("span").textContent = on ? "Completed" : "Mark complete"; app.querySelector(".sd-room__bar .sd-progress").outerHTML = progress(p);
+      var A = units(p); app.querySelector(".sd-room__list ol").innerHTML = A.map(function (x, k) { return lessonRow(p, x, k, x.id === id); }).join("");
+    });
+  }
+  // When a video finishes: mark it complete, then offer the next lesson with a short countdown.
+  function ended(box) {
+    if (!U || box.dataset.unit !== U.u.id || box.querySelector(".sd-video__out")) return; keep(U.u.id, 0); if (!D.preview) setDone(true);
+    var A = units(U.p), nx = A[A.findIndex(function (x) { return x.id === U.u.id; }) + 1]; if (!nx || !nx.video) return; var n = 8, go = path(U.p, nx);
+    box.insertAdjacentHTML("beforeend", '<div class="sd-video__out"><p>Up next: <b>' + h(nx.label) + '</b><br><span data-in>Starting in 8 seconds</span></p><div class="sd-row"><a class="sd-btn" href="' + go + '">Watch now</a><button class="sd-btn sd-btn--line" type="button" data-stay>Stay here</button></div></div>');
+    clearInterval(auto); auto = setInterval(function () { var c = box.querySelector("[data-in]"); if (!c || !box.isConnected) return clearInterval(auto); n--; c.textContent = "Starting in " + n + " second" + (n === 1 ? "" : "s"); if (n < 1) { clearInterval(auto); location.hash = go; } }, 1000);
+  }
+  function saveNote() { clearTimeout(noteT); var t = app.querySelector("[data-note1]"), id = U && U.u.id; if (!t || D.preview || !U.data || t.value === U.data.note) return; var v = t.value, m = app.querySelector("[data-saved]"); U.data.note = v; sb.rpc("save_my_note", { p_unit: id, p_body: v }).then(function (r) { if (m) m.textContent = r.error ? "Not saved. Please check your connection." : "Saved"; }); }
+  app.addEventListener("input", function (e) { if ("note1" in e.target.dataset) { app.querySelector("[data-saved]").textContent = "Saving…"; clearTimeout(noteT); noteT = setTimeout(saveNote, 900); } });
+  window.addEventListener("pagehide", function () { if (U) saveNote(); });
+  document.addEventListener("click", function (e) { var m = app.querySelector(".sd-me[open]"); if (m && !m.contains(e.target)) m.open = false; });
+
   // Plays inside the dashboard. If YouTube does not allow that for a video, shows a clear button to watch it there.
   function play(box) {
     var m = box.dataset.video, f = document.createElement("iframe"); f.title = "Recording"; f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-    f.src = "https://www.youtube-nocookie.com/embed/" + m + (m.indexOf("?") > 0 ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    f.src = "https://www.youtube-nocookie.com/embed/" + m + (m.indexOf("?") > 0 ? "&" : "?") + (box.dataset.unit && spot(box.dataset.unit) ? "start=" + spot(box.dataset.unit) + "&" : "") + "autoplay=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     f.onload = function () { f.contentWindow.postMessage('{"event":"listening","id":1}', "*"); };
     box.querySelector("[data-play]").hidden = true; box.appendChild(f); f.focus();
   }
   window.addEventListener("message", function (e) {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return; var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    var fr = Array.prototype.filter.call(app.querySelectorAll(".sd-video iframe"), function (f) { return f.contentWindow === e.source; })[0], inf = d.info;
+    if (fr && fr.parentElement.dataset.unit) { var bx = fr.parentElement; if (d.event === "onStateChange" && inf === 0 || inf && inf.playerState === 0) ended(bx); else if (inf && inf.currentTime > 20) { var nowT = Math.floor(inf.currentTime / 5); if (bx.dataset.t !== String(nowT)) { bx.dataset.t = nowT; if (!inf.duration || inf.duration - inf.currentTime > 30) keep(bx.dataset.unit, inf.currentTime); } } }
     if (d.event !== "onError" || [100, 101, 150, 153].indexOf(+(d.info && d.info.errorCode || d.info)) < 0) return;
     app.querySelectorAll(".sd-video iframe").forEach(function (f) { if (f.contentWindow !== e.source) return; var b = f.parentElement; f.remove(); b.insertAdjacentHTML("beforeend", '<div class="sd-video__out"><p>This recording opens on YouTube.</p><a class="sd-btn" href="' + b.dataset.open + '" target="_blank" rel="noopener">Watch on YouTube</a></div>'); });
   });
-  app.addEventListener("error", function (e) { if (e.target.classList && e.target.classList.contains("sd-thumb")) e.target.remove(); }, true);
+  app.addEventListener("error", function (e) { var i = e.target; if (!i.classList || !i.classList.contains("sd-thumb")) return; if (/maxres/.test(i.src)) i.src = i.src.replace("maxresdefault", "hqdefault"); else i.remove(); }, true);
   app.addEventListener("change", function (e) {
     var t = e.target;
     if (t.name === "same") { var w = t.form.querySelector("[data-wa]"); w.hidden = t.checked; if (!t.checked) w.querySelector("input").focus(); }
@@ -403,7 +485,9 @@
     var n = f.querySelector("[data-note]"), b = f.querySelector('[type="submit"]'), k = f.dataset.form; note(n, "");
     if (D.preview) { note(n, "This is a preview, so nothing is saved.", true); return; }
     busy(b, "One moment…");
-    if (k === "details") sb.rpc("update_my_profile", { p_name: f.name.value, p_phone: f.phone.value, p_phone2: f.phone2.value, p_whatsapp_same: f.same.checked, p_whatsapp: f.whatsapp.value }).then(function (r) { busy(b); if (r.error) return note(n, r.error.message || "We could not save that. Please try again.", true); Object.assign(D.student, r.data); f.phone.value = r.data.phone || ""; f.phone2.value = r.data.phone2 || ""; f.whatsapp.value = r.data.whatsapp || ""; marks(); if (!photo) faces(); note(n, "Saved."); n.scrollIntoView({ block: "center" }); });
+    if (k === "details") sb.rpc("update_my_profile", { p_name: f.name.value, p_phone: full(f, "phone"), p_phone2: full(f, "phone2"), p_whatsapp_same: f.same.checked, p_whatsapp: full(f, "whatsapp") }).then(function (r) { busy(b); if (r.error) return note(n, r.error.message || "We could not save that. Please try again.", true); Object.assign(D.student, r.data); show(); if (!photo) faces(); n = app.querySelector('[data-form="details"] [data-note]'); note(n, "Saved."); n.scrollIntoView({ block: "center" }); });
+    if (k === "org") sb.rpc("save_my_organisation", { p_name: f.org.value, p_kind: f.kind.value }).then(function (r) { busy(b); if (r.error) return note(n, r.error.message, true); ORG = r.data; note(n, "Saved."); });
+    if (k === "say") { var uid = U.u.id; sb.rpc("add_comment", { p_unit: uid, p_body: f.body.value, p_parent: f.dataset.parent || null }).then(function (r) { busy(b); if (r.error) return note(n, r.error.message, true); if (U && U.u.id === uid) { U.data = r.data; panel(); } }); }
     if (k === "password") sb.auth.updateUser({ password: f.pw.value }).then(function (r) { busy(b); f.pw.value = ""; note(n, r.error ? r.error.message : "Password saved.", !!r.error); });
     if (k === "link") { var em = f.email.value.trim().toLowerCase(); if (D.emails.some(function (x) { return x.email === em && x.confirmed; })) { busy(b); return note(n, "That email is already on this account."); }
       token().then(function (t) { return call({ action: "link-start", email: em }, t); }).then(function () {
@@ -421,7 +505,7 @@
     me = (session.user.email || "").toLowerCase(); if (started === me) return; started = me; last = now();
     if (/access_token|error=/.test(location.hash) || location.pathname.indexOf("/account") === 0) history.replaceState(null, "", "/dashboard/" + location.search + (/^#\//.test(location.hash) ? location.hash : ""));
     app.innerHTML = '<p class="sd-wait" role="status">Opening your dashboard…</p>'; shell = false;
-    Promise.all([load(), feed()]).then(function () { show(); }).catch(function (e) {
+    Promise.all([load(), feed(), org()]).then(function () { show(); }).catch(function (e) {
       started = ""; if (/JWT|expired/i.test(e.message || "")) { sb.auth.signOut({ scope: "local" }); return; }
       app.innerHTML = '<p class="sd-wait">We could not open your dashboard just now.<br><button class="sd-link" type="button" onclick="location.reload()">Try again</button> or <a href="' + WA + '">WhatsApp us</a>.</p>';
     });

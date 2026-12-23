@@ -11,7 +11,7 @@
     if (originals.length < 2) { carousel.dataset.looping = 'false'; return; }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var clones = [], cycleWidth = 0, base = 0, position = 0, copies = 0;
-    var raf = 0, last = 0, speed = 24, dragging = false, startX = 0, startPosition = 0, moved = false, pointerId = null;
+    var raf = 0, last = 0, speed = 24, dragging = false, startX = 0, startPosition = 0, moved = false, pointerId = null, glide = 0, held = false;
     var resizeObserver = null, resizeTimer = 0;
     function clearClones() { clones.forEach(function (node) { node.remove(); }); clones = []; }
     function measure() {
@@ -25,7 +25,6 @@
         var clone = original.cloneNode(true);
         clone.setAttribute('data-cca-clone', '');
         clone.setAttribute('aria-hidden', 'true');
-        clone.setAttribute('inert', '');
         clone.querySelectorAll('a,button,[tabindex]').forEach(function (node) { node.setAttribute('tabindex', '-1'); });
         clone.querySelectorAll('img').forEach(function (img) { img.alt = ''; img.loading = 'eager'; img.decoding = 'async'; });
         clones.push(clone);
@@ -55,9 +54,11 @@
       carousel.dataset.looping = reduce ? 'static' : 'true';
     }
     function tick(now) {
+      if (!carousel.isConnected) { raf = 0; if (resizeObserver) resizeObserver.disconnect(); return; }
       if (!last) last = now;
       var dt = Math.min(50, now - last); last = now;
-      if (!reduce && !dragging && !document.hidden) {
+      if (glide) { var g = Math.abs(glide) < 1 ? glide : glide * Math.min(1, dt / 110); position += g; glide -= g; wrap(); paint(); }
+      else if (!reduce && !dragging && !held && !document.hidden) {
         position += speed * dt / 1000;
         if (position >= base + cycleWidth) position -= cycleWidth;
         paint();
@@ -68,14 +69,16 @@
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
     function down(e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true; moved = false; startX = e.clientX; startPosition = position; pointerId = e.pointerId;
-      carousel.classList.add('is-dragging');
-      if (carousel.setPointerCapture) { try { carousel.setPointerCapture(pointerId); } catch (_) {} }
+      dragging = true; moved = false; startX = e.clientX; startPosition = position; pointerId = e.pointerId; glide = 0;
     }
     function move(e) {
       if (!dragging || e.pointerId !== pointerId) return;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > 5) moved = true;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true; // Capturing only once it is a real drag keeps ordinary clicks on the card.
+        carousel.classList.add('is-dragging');
+        if (carousel.setPointerCapture) { try { carousel.setPointerCapture(pointerId); } catch (_) {} }
+      }
       if (moved) { position = startPosition - dx; wrap(); paint(); }
     }
     function up() {
@@ -89,10 +92,32 @@
     carousel.addEventListener('pointercancel', up);
     carousel.addEventListener('lostpointercapture', up);
     carousel.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    carousel.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // The whole card opens its article, not only its title.
+    carousel.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.target.closest('a,button,input,label')) return;
+      var card = e.target; while (card && card.parentNode !== track) card = card.parentNode;
+      var link = card && card.querySelector('a[href]'); if (!link) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) window.open(link.href, '_blank', 'noopener'); else link.click();
+    });
+    // Arrow buttons in the same section, where a page has them.
+    var section = carousel.closest('section');
+    if (section) section.querySelectorAll('[data-cca-step]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = originals[originals.length - 1].getBoundingClientRect().width + 20, by = step * Number(b.getAttribute('data-cca-step'));
+        if (reduce) { position += by; wrap(); paint(); } else glide += by;
+      });
+    });
     carousel.addEventListener('mouseenter', function () { carousel.dataset.paused = 'true'; });
     carousel.addEventListener('mouseleave', function () { carousel.dataset.paused = 'false'; });
-    carousel.addEventListener('focusin', function () { carousel.dataset.paused = 'true'; });
-    carousel.addEventListener('focusout', function () { carousel.dataset.paused = 'false'; });
+    carousel.addEventListener('focusin', function (e) {
+      carousel.dataset.paused = 'true';
+      if (!e.target.matches(':focus-visible')) return; // keyboard: bring the card into view and wait
+      held = true; carousel.scrollLeft = 0;
+      var card = e.target; while (card && card.parentNode !== track) card = card.parentNode;
+      if (card) { position = card.offsetLeft - originals[0].offsetLeft + base - 24; paint(); }
+    });
+    carousel.addEventListener('focusout', function () { carousel.dataset.paused = 'false'; held = false; wrap(); });
     carousel.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { position += e.key === 'ArrowRight' ? 280 : -280; wrap(); paint(); }
     });
@@ -116,5 +141,6 @@
     document.addEventListener('visibilitychange', function () { last = 0; });
   }
   function boot() { document.querySelectorAll(selector).forEach(init); }
+  window.ccaCarousel = boot; // the student dashboard draws its carousel after the page loads
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

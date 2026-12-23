@@ -23,10 +23,11 @@ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 
 mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
 calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 pen:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/>'};
-var sets={work:['megaphone','chart','chat','target'],learn:['book','bulb','play','star'],speaking:['mic','chat','star','calendar'],'case-studies':['chart','target','star','heart'],blog:['pen','book','bulb','chat'],contact:['chat','mail','heart','calendar'],start:['target','star','bulb','play'],resources:['book','bulb','star','pen'],waitlist:['calendar','star','heart','mail'],hub:['star','book','target','bulb']};
+var sets={dashboard:['book','play','star','bulb'],work:['megaphone','chart','chat','target'],learn:['book','bulb','play','star'],speaking:['mic','chat','star','calendar'],'case-studies':['chart','target','star','heart'],blog:['pen','book','bulb','chat'],contact:['chat','mail','heart','calendar'],start:['target','star','bulb','play'],resources:['book','bulb','star','pen'],waitlist:['calendar','star','heart','mail'],hub:['star','book','target','bulb']};
 var key=location.pathname.split('/')[1]||'';
 var names=sets[key]||['star','bulb','heart','chat'];
 var T={
+dashboard:['Everything for your programmes is in one place.','Pick up any lesson where you left off.','Finish every lesson. You are doing well.','Questions? Ask in the lesson discussion.'],
 work:['Speaking, training and advisory, led by Janet Gathuru.','Social media marketing that helps the right people find you.','Not sure which fits? Send an enquiry and we will point you right.','Start with what you want to be known for.'],
 learn:['Training for professionals, teams and organisations.','Learn the marketing that makes you discoverable.','Open a programme to see what it covers.','Start with the programme that fits where you are.'],
 speaking:['Janet speaks on social media marketing and visibility.','Want Janet at your event? Use the contact page.','Past stages include Rotaract and Rotary chapters.','Tell us your date and we will take it from there.'],
@@ -133,6 +134,7 @@ else{var want=r.bottom<-20;if(want!==docked){if(want)toDock();else toBanner();re
 if(docked){sc=Math.max(.5,.82-Math.max(0,-r.bottom)/3600);measure();items.forEach(function(it,i){if(it.rest&&!mar){it.y=floor();if(it.home)it.x=slotX(it.slot)}else if(it.y>floor())it.y=floor();place(it)});
 if(!homeT)homeT=setTimeout(function(){homeT=0;if(!docked||!tiltFlat)return;items.forEach(function(it){if(!it.drag){it.home=true;it.rest=false}});wake()},500)}})}
 window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('cca:drop',function(){if(docked)toBanner();else if(cling){toBannerQuiet();drop()}else if(started&&!rm){measure();drop()}});
 window.addEventListener('resize',function(){measure();items.forEach(function(it,i){it.x=Math.max(xmin(),Math.min(xmax(),it.x));if(it.rest){it.y=floor();if(docked&&it.home)it.x=slotX(it.slot)}else it.y=Math.min(it.y,floor());place(it)})});
 onScroll();
 })();

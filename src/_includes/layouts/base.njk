@@ -61,7 +61,7 @@ html.calm .ld,.ld-skip .ld{display:none}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261223a">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261223b">
 {%- if page.url == "/" or page.url == "/about/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -128,7 +128,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
       {%- set here = page.url or "" %}{% set current = (item.url == "/" and here == "/") or (item.url != "/" and here.startsWith(item.url)) %}
       <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
-      <a href="/account/">Sign in</a>
+      <a class="nav__dash" href="/dashboard/">My dashboard</a>
       <a class="btn btn--ghost nav__verify" href="/verify/">Verify a certificate</a>
       <div class="nav__note">
         <p>{{ site.footer_text }}</p>
@@ -171,7 +171,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
         {%- endif %}{% endfor %}
         <li><a href="/about/">About CCA</a></li>
         <li><a href="/hub/">Student hub</a></li>
-        <li><a href="/account/">Sign in</a></li>
+        <li><a href="/dashboard/">My dashboard</a></li>
         <li><a href="/verify/">Verify a certificate</a></li>
       </ul>
     </div>
@@ -201,8 +201,8 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
 <script src="/assets/js/site.js?v=4" defer></script>
 <script src="/assets/js/search.js?v=1" defer></script>
 <script src="/assets/js/read.js?v=5" defer></script>
-<script defer src="/assets/js/alive.js?v=18"></script>
-<script defer src="/assets/js/loop-carousel.js?v=3"></script>
+<script defer src="/assets/js/alive.js?v=19"></script>
+<script defer src="/assets/js/loop-carousel.js?v=4"></script>
 <script defer src="/assets/js/consent.js?v=2" data-ga="{{ site.analytics_id }}" data-cs="https://t.contentsquare.net/uxa/852959493bb30.js"></script>
 <script defer src="/assets/js/track.js?v=2"></script>
 <script defer src="/assets/js/gloss.js?v=2"></script>

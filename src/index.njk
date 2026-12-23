@@ -124,12 +124,13 @@ cms_entry: "#/collections/pages/entries/home"
         <p>The newest articles and case studies, in the order they were released.</p>
       </div>
       <div class="fresh__nav">
-        <button type="button" data-fresh="-1" aria-label="Previous">&#8592;</button>
-        <button type="button" data-fresh="1" aria-label="Next">&#8594;</button>
+        <button type="button" data-cca-step="-1" aria-label="Previous">&#8592;</button>
+        <button type="button" data-cca-step="1" aria-label="Next">&#8594;</button>
       </div>
     </div>
   </div>
-  <ol class="fresh__rail" data-fresh-rail>
+  <div class="cca-loop-carousel fresh__loop" data-cca-carousel aria-label="Newest articles and case studies">
+  <ol class="fresh__rail" data-cca-carousel-track>
     {%- for p in fresh %}
     {%- set img = p | coverImg if loop.first else "" %}
     {%- set kindLabel = "Case study" if p.data.kind == "case-study" else (p.data.series or "Article") %}
@@ -145,8 +146,8 @@ cms_entry: "#/collections/pages/entries/home"
     {%- endfor %}
     <li class="fresh__card fresh__card--all"><a href="/blog/"><span class="fresh__title">See everything on the blog</span><span class="fresh__go" aria-hidden="true">Open</span></a></li>
   </ol>
+  </div>
 </section>
-<script>(function(){var r=document.querySelector('[data-fresh-rail]');if(!r)return;var b=document.querySelectorAll('[data-fresh]');function st(){var m=r.scrollWidth-r.clientWidth-4;b[0].disabled=r.scrollLeft<=4;b[1].disabled=r.scrollLeft>=m}b.forEach(function(x){x.addEventListener('click',function(){var c=r.querySelector('.fresh__card');var w=c?c.getBoundingClientRect().width+20:320;r.scrollBy({left:w*+x.getAttribute('data-fresh'),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();</script>
 {%- endif %}
 
 {%- set desks = home.desks | liveLinks(collections.posts.length, resources.items.length, "title") %}

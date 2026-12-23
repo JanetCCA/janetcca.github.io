@@ -1,17 +1,23 @@
-// What the student dashboard shows from the website: programmes open for registration and the newest articles.
-// Rebuilt with every publish, so Home stays in step with the site. No author names: some articles have a contributing writer.
 import { ogPath } from "../og.js";
 
+// What the student dashboard shows from the website: programmes open for registration and the newest articles.
+// Rebuilt with every publish, so the dashboard stays in step with the site. No author names: some articles have a contributing writer.
 export default class {
   data() { return { permalink: "/dashboard-feed.json", eleventyExcludeFromCollections: true }; }
-  render({ collections }) {
+  render({ collections, founder }) {
     const plain = (t) => String(t || "").replace(/\s*—\s*/g, ", ");
     return JSON.stringify({
+      teacher: { name: founder.name, bio: plain(founder.bio_2) },
       programmes: collections.programmes.filter((p) => ["upcoming", "registration_open"].includes(p.status)).map((p) => {
-        const days = (p.sessions || []).map((s) => s.starts).filter(Boolean).sort();
-        return { title: p.title, subtitle: plain(p.subtitle), kicker: plain(p.kicker), summary: plain(p.summary), url: `/learn/${p.slug}/`, starts: days[0] || p.start_date || null, sessions: days.length, open: p.status === "registration_open" };
+        const S = (p.sessions || []).filter((s) => s.starts), days = S.map((s) => s.starts).sort();
+        return {
+          slug: p.slug, title: p.title, subtitle: plain(p.subtitle), kicker: plain(p.kicker), summary: plain(p.summary), url: `/learn/${p.slug}/`, starts: days[0] || p.start_date || null, sessions: S.length,
+          open: p.status === "registration_open", register: p.status === "registration_open" ? p.register_url || null : null, audience: plain(p.audience), outcomes: (p.objectives || []).map(plain), includes: (p.includes || []).map(plain),
+          price: (p.pricing_lines || []).map((l) => ({ label: plain(l.label), text: plain(l.text) })),
+          list: S.map((s) => ({ title: s.title, text: plain(s.description), starts: s.starts, minutes: s.duration_minutes || null })),
+        };
       }),
-      articles: collections.posts.filter((p) => p.data.kind !== "case-study").slice(0, 3).map((p) => ({ title: p.data.title, url: p.url, summary: plain(p.data.excerpt), image: ogPath(p.url) || null, published: new Date(p.date).toISOString() })),
+      articles: collections.posts.slice(0, 7).map((p) => ({ title: p.data.title, url: p.url, summary: plain(p.data.excerpt || p.data.seo_description), kind: p.data.kind === "case-study" ? "Case study" : p.data.series || "Article", image: ogPath(p.url), published: new Date(p.date).toISOString() })),
     });
   }
 }

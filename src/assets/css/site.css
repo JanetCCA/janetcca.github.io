@@ -1057,9 +1057,9 @@ html { scroll-behavior: smooth; }
 .fresh__nav button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--c-brown); background: none; color: var(--c-brown); font-size: 1.2rem; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
 .fresh__nav button:hover:not(:disabled) { background: var(--c-brown); color: #fff; }
 .fresh__nav button:disabled { opacity: .3; cursor: default; }
-.fresh__rail { list-style: none; margin: 0; padding: 4px max(20px, calc((100vw - var(--wrap, 1120px)) / 2 + 20px)) 18px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, calc((100vw - var(--wrap, 1120px)) / 2 + 20px)); scrollbar-width: none; overscroll-behavior-x: contain; }
-.fresh__rail::-webkit-scrollbar { display: none; }
-.fresh__card { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
+.fresh__loop { overflow-x: auto; padding: 8px 0 20px; } .fresh__loop[data-looping] { overflow: hidden; }
+.fresh__rail { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 20px; width: max-content; will-change: transform; backface-visibility: hidden; }
+.fresh__card { flex: 0 0 min(300px, 78vw); }
 .fresh__card--feature { flex-basis: min(560px, 86vw); }
 .fresh__card a { position: relative; display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 380px; padding: 26px 24px 22px; border-radius: 22px; text-decoration: none; color: var(--c-espresso); background: var(--c-peach); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
 .fresh__card a:hover, .fresh__card a:focus-visible { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(35,24,16,.18); }
@@ -1322,8 +1322,10 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 
 
 /* CCA editorial loop carousel: use the same restrained hover language as Start Here. */
-.cca-loop-carousel { cursor: grab; touch-action: pan-x; overscroll-behavior-x: contain; }
+.cca-loop-carousel { cursor: grab; touch-action: pan-y; overscroll-behavior-x: contain; }
 .cca-loop-carousel.is-dragging { cursor: grabbing; user-select: none; }
+.cca-loop-carousel.is-dragging a { pointer-events: none; }
+.cca-loop-carousel [data-cca-carousel-track] > *, .cca-loop-carousel .clinic-carousel__track > * { cursor: pointer; }
 .clinic-edition-card { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease; }
 @media (hover: hover) {
   .clinic-edition-card:hover { transform: translateY(-5px); border-color: var(--c-brown); box-shadow: 0 0 0 1px var(--c-brown), 0 0 28px 3px color-mix(in srgb, var(--c-peach) 55%, transparent), 0 16px 32px -16px color-mix(in srgb, var(--c-brown) 45%, transparent); }
@@ -1800,3 +1802,13 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 /* Series day label */
 .series-card__day { margin: 0; font-size: .95rem; font-weight: 700; color: var(--c-brown); }
 [data-theme="dark"] .series-card__day { color: var(--c-peach); }
+
+/* My dashboard in the main menu */
+.nav a.nav__dash { color: var(--c-brown); } [data-theme="dark"] .nav a.nav__dash { color: var(--c-peach); }
+@media (min-width: 861px) { .nav a.nav__dash { margin-left: 8px; padding: 10px 18px; border-radius: 999px; background: var(--c-brown); color: #fff !important; } .nav a.nav__dash:hover { background: var(--c-espresso); } [data-theme="dark"] .nav a.nav__dash { background: var(--c-peach); color: var(--c-espresso) !important; } }
+@media (min-width: 861px) and (max-width: 1180px) { .nav a.nav__dash { margin-left: 2px; padding: 8px 11px; } }
+@media (max-width: 860px) { .nav a.nav__dash { color: var(--c-peach); } }
+.site-head .theme-toggle, .site-head .site-search-trigger { flex-shrink: 0; }
+@media (min-width: 1181px) and (max-width: 1480px) { .site-head .wrap { gap: 10px; padding: 0 28px; } .brand { flex-shrink: 0; } .nav a { font-size: 1rem; padding: 9px 7px; } .nav a.nav__dash, .nav a.nav__verify { margin-left: 5px; padding: 9px 13px; font-size: .96rem; } }
+@media (min-width: 861px) and (max-width: 1180px) { .brand { flex-shrink: 0; } }
+@media (min-width: 861px) and (max-width: 1110px) { .nav { flex-wrap: wrap; justify-content: flex-end; flex: 1 1 0; min-width: 0; padding: 6px 0; } }
