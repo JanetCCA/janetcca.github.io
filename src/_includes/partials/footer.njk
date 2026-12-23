@@ -44,7 +44,7 @@
   </div>
   <div class="cf__end">
     <p>&copy; {{ "" | year }} {{ site.name }}</p>
-    <ul><li><a href="/brand/">Logo</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li>{% if not portal %}<li><a href="#" data-consent-open>Cookie settings</a></li>{% endif %}<li><button type="button" class="calm-toggle" data-calm-toggle aria-pressed="false">Calm mode: off</button></li>{% if not portal %}<li><a href="/studio/" rel="nofollow">Studio</a></li>{% endif %}</ul>
+    <ul><li><a href="/brand/">Logo</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/terms/">Terms</a></li><li><a href="/instalment-policy/">Instalment Policy</a></li><li><a href="/disclaimer/">Disclaimer</a></li>{% if not portal %}<li><a href="#" data-consent-open>Cookie settings</a></li>{% endif %}<li><button type="button" class="calm-toggle" data-calm-toggle aria-pressed="false">Calm mode: off</button></li>{% if not portal %}<li><a href="/studio/" rel="nofollow">Studio</a></li>{% endif %}</ul>
   </div>
 </footer>
 <script>(function(){var b=document.querySelector("[data-calm-toggle]");if(!b)return;var h=document.documentElement;function sync(){var on=h.classList.contains("calm");b.setAttribute("aria-pressed",on?"true":"false");b.textContent="Calm mode: "+(on?"on":"off")}sync();b.addEventListener("click",function(){var on=h.classList.toggle("calm");try{localStorage.setItem("cca-calm",on?"1":"0")}catch(e){}sync()})})();</script>

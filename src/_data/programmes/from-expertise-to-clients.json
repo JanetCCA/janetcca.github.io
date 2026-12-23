@@ -23,7 +23,7 @@
     "25 seats only",
     "Workbook and templates"
   ],
-  "pricing": "Early bird KES 7,500: first 10 seats or until 31 December, whichever comes first. Standard KES 9,500. Prefer to split it? Pay in two instalments (Lipa Mdogo Mdogo): early bird 2 × KES 4,000, standard 2 × KES 5,000, balance due Sunday 10 January 2027, 7:00 PM EAT.",
+  "pricing": "Early bird KES 7,500: first 10 seats or until 31 December, whichever comes first. Standard KES 9,500. Prefer to split it? Pay in two instalments (Lipa Mdogo Mdogo): early bird 2 × KES 4,000, standard 2 × KES 5,000, balance due Sunday 10 January 2027, 11:59 PM EAT. Full payment opens the masterclass.",
   "register_label": "Register now",
   "register_url": "https://expertise.confidentcreatoracademy.com",
   "image": "/assets/img/programmes/from-expertise-to-clients.svg",
@@ -133,7 +133,9 @@
     },
     {
       "label": "Balance due",
-      "text": "Sunday 10 January 2027, 7:00 PM EAT.",
+      "text": "Sunday 10 January 2027, 11:59 PM EAT. The masterclass opens once you have paid in full.",
+      "link": "/instalment-policy/",
+      "link_label": "Read the Instalment Policy",
       "class": "pricing-note"
     }
   ],
