@@ -1,0 +1,114 @@
+---
+layout: layouts/base.njk
+permalink: /digital-marketing-training-nairobi/
+title: "Digital marketing training in Nairobi"
+seo_title: "Digital Marketing Training in Nairobi for Coaches and Consultants | CCA"
+seo_description: "Digital marketing training in Nairobi for coaches, consultants and trainers: live masterclasses, one-to-one sessions and team workshops, with formats, prices and results."
+---
+{%- set mc = programmes | featuredProgramme -%}
+<section class="page-top page-top--film" data-bgvid="learn">
+  <div class="wrap">
+    <p class="meta"><a class="meta__tag" href="/learn/">Learn with us</a></p>
+    <h1>Digital marketing training in Nairobi for coaches and consultants.</h1>
+    <p class="lead">Confident Creator Academy (CCA) is a Nairobi digital marketing training business led by Janet Gathuru. We teach coaches, consultants and trainers to explain their expertise clearly, create content that builds trust, and use Meta ads to bring in enquiries.</p>
+    <div class="btns">
+      {%- if mc %}<a class="btn" href="/learn/{{ mc.slug }}/">See the next masterclass</a>{% else %}<a class="btn" href="/learn/">See our programmes</a>{% endif %}
+      <a class="btn btn--ghost" href="{{ site.contact.whatsapp_link }}" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-label="Who the training is for and what it covers">
+  <div class="cols svc-detail">
+    <div class="panel">
+      <h2>Who it's for</h2>
+      <p>People in Nairobi and across Kenya who sell what they know: coaches, consultants, trainers, educators and mentors.</p>
+      <p>It fits best if you already have paying clients, mostly through referrals, and you want a more predictable way for new clients to find you.</p>
+    </div>
+    <div class="panel">
+      <h2>What you can learn</h2>
+      <ul class="tn-list">
+        <li>Positioning: who you help, with what, and why you</li>
+        <li>Content that starts on LinkedIn and adapts to Instagram or Facebook</li>
+        <li>Meta ads: planning, setting up and reading a campaign</li>
+        <li>Using AI to plan and organise content without sounding generic</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="tn-ways">
+  <h2 class="sec" id="tn-ways">Four ways to train with CCA</h2>
+  <ul class="stack">
+    {%- if mc %}
+    <li><a class="row" href="/learn/{{ mc.slug }}/"><div><h3>Live masterclass: {{ mc.title }}</h3><p>{{ mc.sessions.length }} live evening sessions on Google Meet, starting {{ mc.start_date | dateLong }}. You work on your own business with a workbook and templates.{% if mc.earlybird_note %} {{ mc.earlybird_note }}{% endif %}</p></div><span class="row__meta">Online, live</span></a></li>
+    {%- else %}
+    <li><a class="row" href="/learn/live-masterclasses/"><div><h3>Live masterclasses</h3><p>Small live cohorts, taught online in the evening, East Africa Time.</p></div><span class="row__meta">Online, live</span></a></li>
+    {%- endif %}
+    <li><a class="row" href="/learn/recorded-masterclasses/"><div><h3>Recorded masterclass</h3><p>Brand positioning, audience mapping and a repeatable digital marketing system, in two parts you can start any time.</p></div><span class="row__meta">Online, self-paced</span></a></li>
+    {%- for s in services %}{% if s.slug == "one-to-one-strategy-consultation" %}
+    <li><a class="row" href="/work/{{ s.slug }}/"><div><h3>{{ s.name }}</h3><p>{{ s.lead }}{% if s.price %} {{ s.price }} for 60 minutes.{% endif %}</p></div><span class="row__meta">Online, one-to-one</span></a></li>
+    {%- endif %}{% endfor %}
+    <li><a class="row" href="/work/team-training-and-workshops/"><div><h3>Team training and workshops</h3><p>For companies, NGOs, institutions and professional networks. Planned around your team and priced after a short call.</p></div><span class="row__meta">Online or at your venue</span></a></li>
+  </ul>
+</section>
+
+<section class="band-dark section--tight" aria-labelledby="tn-results">
+  <div class="wrap">
+    <h2 class="sec" id="tn-results">Results from work with coaches, consultants and trainers</h2>
+    <p style="max-width:60ch">We teach what we do for clients. These are results from campaigns and accounts we managed, not promises about what a student will get.</p>
+    <ul class="proof-grid proof-grid--dark">
+      <li><a class="proof-card" href="/case-studies/generating-142-leads-meta-advertising/"><b class="proof-card__v">142 leads</b><p>in 14 days from three Meta ad campaigns, for a digital education and coaching business</p><span class="proof-card__go">Read the case study</span></a></li>
+      <li><a class="proof-card" href="/case-studies/paid-social-programme-sales/"><b class="proof-card__v">6.00x</b><p>return on ad spend and 24 programme purchases in 14 days, for a leadership development consultancy</p><span class="proof-card__go">Read the case study</span></a></li>
+      <li><a class="proof-card" href="/case-studies/social-media-management-instagram-growth/"><b class="proof-card__v">+38%</b><p>Instagram followers in 90 days, for a brand strategist who works with founders</p><span class="proof-card__go">Read the case study</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="tn-who">
+  <div class="cols">
+    <div>
+      <h2 class="sec" id="tn-who">Who teaches you</h2>
+      <p>{{ founder.bio }}</p>
+      <p>Janet holds a Bachelor of Commerce in Marketing from the Catholic University of Eastern Africa, Nairobi, and Google Ads Search and Display certifications. She designs every CCA programme.</p>
+      <p><a href="/case-studies/">See results and credentials</a></p>
+    </div>
+    {%- if founder.photo %}
+    <div class="founder__img"><img src="{{ founder.photo }}" alt="{{ founder.photo_alt }}" width="1000" height="666" loading="lazy"></div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="wrap section--tight" aria-labelledby="tn-choose">
+  <h2 class="sec" id="tn-choose">How to choose a digital marketing trainer in Nairobi</h2>
+  <p class="sec-note">Ask these questions of any trainer you are considering, including us.</p>
+  <ol class="steps">
+    <li><h3>Is it built for services?</h3><p>Selling expertise is different from selling products. Ask for examples from coaches or consultants.</p></li>
+    <li><h3>Will you work on your own business?</h3><p>You should finish with your own plan or campaign, not only notes.</p></li>
+    <li><h3>Can you see the numbers?</h3><p>Ask for results with a time frame and context, and who did the work.</p></li>
+  </ol>
+</section>
+
+{%- set faqs = [
+  { q: "Is the training in person or online?", a: "Live masterclasses are online on Google Meet, in the evening, East Africa Time. One-to-one consultations are also online. Team training can be online or at your venue; for in-person sessions, travel and venue costs may apply." },
+  { q: "Do I need to be in Nairobi?", a: "No. CCA is based in Westlands, Nairobi, and the online masterclasses are open to you wherever you are." },
+  { q: "Will I leave with a Meta ads campaign?", a: "In From Expertise to Clients, you work on your own business using the templates and workbook. If you complete the steps, you leave with a campaign that is ready to launch. We do not guarantee leads, clients or revenue." },
+  { q: "Is it suitable for complete beginners?", a: "From Expertise to Clients is for people who already have an offer and paying clients. If you are earlier than that, message us and we will point you to a better first step." }
+] %}
+<section class="wrap section--tight" aria-labelledby="tn-faq" style="padding-bottom:64px">
+  <h2 class="sec" id="tn-faq">Common questions</h2>
+  <div class="faq">{% for f in faqs %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+  <div class="btns" style="margin-top:26px"><a class="btn" href="/contact/">Contact us</a><a class="btn btn--ghost" href="{{ site.contact.whatsapp_link }}" rel="noopener">WhatsApp {{ site.contact.whatsapp_display }}</a></div>
+</section>
+{%- set qa = [] %}{% for f in faqs %}{% set qa = (qa.push({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }), qa) %}{% endfor %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Service", "name": "Digital marketing training for coaches and consultants", "serviceType": "Digital marketing training",
+      "url": site.url ~ page.url, "areaServed": [{ "@type": "City", "name": "Nairobi" }, { "@type": "Country", "name": "Kenya" }],
+      "audience": { "@type": "Audience", "audienceType": "Coaches, consultants, trainers and educators" },
+      "provider": { "@type": "Organization", "@id": site.url ~ "/#org", "name": site.name, "url": site.url ~ "/",
+        "address": { "@type": "PostalAddress", "streetAddress": "General Mathenge Drive, Westlands", "addressLocality": "Nairobi", "addressCountry": "KE" } } },
+    { "@type": "FAQPage", "mainEntity": qa }
+  ]
+} | jsonld | safe }}</script>
