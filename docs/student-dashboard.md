@@ -69,3 +69,13 @@
 - **Calendar**: function `calendar`, one private address per enrolment (`enrolments.calendar_key`). Meet links appear only when paid in full. Sessions, times and links come from `programme_sessions`, so change them in the Studio. The matching Google Calendar "From Expertise to Clients | CCA Masterclass" is in Janet's account and must be changed by hand if a date moves.
 - **Session reminder emails**: function `session-reminders`, every 10 minutes; 9 PM the evening before and one hour before, to people with full access, once each. Log: `session_reminders`.
 - **Sample students** (`source_ref` `sample-paid` and `sample-half`, example.com addresses, `is_test`): for previewing the January dashboard. Not counted, never emailed.
+
+## Top Up Balance, 23 December 2026
+
+- The payment card (`balance()` in student.js) shows the exact balance, the date to pay by and **Top Up Balance**. The browser sends only which programme it is; the server works out the amount.
+- Path: dashboard > Supabase function `balance-payment` > checkout `/api/public/studio-balance` > Paystack. Only the checkout holds the Paystack key. The Paystack window offers M-Pesa (prompt to the phone) and card.
+- **Registered at the checkout** (`source` = `january-checkout`): charged and recorded in the checkout, then copied here. **Everyone else** (July, or added by hand): recorded here in `balance_checkouts` and `payment_entries`, and `enrolments.amount_paid` goes up by itself.
+- Paid only changes after Paystack confirms, through its own message to the checkout, the dashboard asking, or the 10-minute recheck (cron `recheck-balance-payments`). `settle_balance_checkout()` adds a payment once, however often it is told.
+- One open checkout per balance, offered again for an hour. A payment that arrives when nothing is owed is not added; it shows as a problem on the Studio overview so it can be refunded.
+- Dates come from the programme (`balance_due_at`, `grace_ends_at`) and `enrolments.extended_until`, set in the Studio. A seat past its grace period cannot be topped up unless more time is approved.
+- The till route is still there ("Pay to our M-Pesa till instead") with approval in the checkout admin.

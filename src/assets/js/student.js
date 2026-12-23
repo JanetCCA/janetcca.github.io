@@ -274,7 +274,63 @@
     if (!(p.balance > 0)) return "";
     var pct = p.total_fee ? Math.min(100, Math.round(p.amount_paid / p.total_fee * 100)) : 0;
     var closed = p.pay_state === "forfeited", last = p.extended_until || p.grace_ends_at, say = { due: "", grace: "Your payment date has passed. You have a grace period until <b>" + fullTime(last) + "</b>.", extended: "We agreed more time for you, until <b>" + fullTime(last) + "</b>.", review: "Your payment date has passed. Please talk to us about your seat.", forfeited: "The grace period ended on " + fullTime(last) + ", so your reserved seat has been released." }[p.pay_state] || "";
-    return '<div class="sd-card sd-plancard' + (p.pay_state === "grace" || closed ? " is-late" : "") + '"><h3>Your payment plan' + (named ? ": " + h(names(p.title)[0]) : "") + '</h3><div class="sd-meter" role="img" aria-label="' + pct + ' percent paid"><span style="width:' + pct + '%"></span></div><p>' + kes(p.amount_paid) + " paid of " + kes(p.total_fee) + ". <b>" + kes(p.balance) + " left" + (p.balance_due_at && !say ? ", due " + fullTime(p.balance_due_at) : "") + ".</b></p>" + (say ? "<p>" + say + "</p>" : "") + (p.held && !closed ? '<p class="sd-mute">Your seat is reserved. Your joining links, workbook and replays open as soon as your balance is paid.</p>' : "") + (closed ? '<p class="sd-row"><a class="sd-btn" target="_blank" rel="noopener" href="' + wa("My seat for " + names(p.title)[0] + " was released and I would like to talk about it.") + '">Talk to us</a>' : '<p class="sd-row"><a class="sd-btn" target="_blank" rel="noopener" href="' + (p.balance_url ? url(p.balance_url) : wa("I would like to pay my balance for " + names(p.title)[0] + ".")) + '">' + (p.balance_url ? "Pay my balance" : "Ask how to pay") + "</a>" + (p.pay_state === "due" ? '<a class="sd-btn sd-btn--line" target="_blank" rel="noopener" href="' + wa("I would like to ask for more time to pay my balance for " + names(p.title)[0] + ".") + '">Ask for more time</a>' : "")) + (p.held ? '<a class="sd-link" href="/instalment-policy/" target="_blank">Instalment Policy</a>' : "") + "</p></div>";
+    var by = p.pay_state === "grace" || p.pay_state === "extended" ? last : p.balance_due_at;
+    return '<div class="sd-card sd-plancard' + (p.pay_state === "grace" || closed ? " is-late" : "") + '"><h3>Your payment plan' + (named ? ": " + h(names(p.title)[0]) : "") + '</h3><dl class="sd-owed"><div><dt>' + (closed ? "Unpaid balance" : "Balance to pay") + "</dt><dd>" + kes(p.balance) + "</dd></div>" + (closed ? "" : "<div><dt>" + (p.pay_state === "review" ? "Payment date was" : "Pay by") + "</dt><dd>" + (by ? longDay(by) + "<small>" + time(by) + " EAT</small>" : "No date set yet") + "</dd></div>") + '</dl><div class="sd-meter" role="img" aria-label="' + pct + ' percent paid"><span style="width:' + pct + '%"></span></div><p>' + kes(p.amount_paid) + " paid of " + kes(p.total_fee) + ".</p>" + (say ? "<p>" + say + "</p>" : "") + (p.held && !closed ? '<p class="sd-mute">Your seat is reserved. Your joining links, workbook and replays open as soon as your balance is paid.</p>' : "") +
+      (closed ? '<p class="sd-row"><a class="sd-btn" target="_blank" rel="noopener" href="' + wa("My seat for " + names(p.title)[0] + " was released and I would like to talk about it.") + '">Talk to us</a>' : '<div data-paynote="' + h(p.id) + '"></div><p class="sd-row"><button class="sd-btn" type="button" data-topup="' + h(p.id) + '">' + ico("wallet") + "Top Up Balance</button>" + (p.pay_state === "due" ? '<a class="sd-btn sd-btn--line" target="_blank" rel="noopener" href="' + wa("I would like to ask for more time to pay my balance for " + names(p.title)[0] + ".") + '">Ask for more time</a>' : "") + '</p><p class="sd-mute sd-small sd-payhow">Pay with M-Pesa or card, secured by Paystack. With M-Pesa, a prompt comes to your phone.</p><p class="sd-row">' + (p.balance_url ? '<a class="sd-link" target="_blank" rel="noopener" href="' + url(p.balance_url) + '">Pay to our M-Pesa till instead</a>' : "")) + (p.held ? '<a class="sd-link" href="/instalment-policy/" target="_blank">Instalment Policy</a>' : "") + "</p></div>";
+  }
+  // ── Top Up Balance ──
+  // The server works out the amount and opens the payment. Here we only show Paystack's window, then ask the server what Paystack confirmed.
+  var paying = false;
+  function payCall(body) {
+    return token().then(function (t) { return fetch(API + "/functions/v1/balance-payment", { method: "POST", headers: { "content-type": "application/json", apikey: KEY, authorization: "Bearer " + t }, body: JSON.stringify(body) }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) throw new Error(b.error || "Something went wrong. Please try again."); return b; }); }, function () { throw new Error("We could not connect. Please check your internet and try again."); });
+  }
+  function paystack() {
+    return new Promise(function (ok, no) {
+      if (window.PaystackPop) return ok(); var s = document.createElement("script"); s.src = "https://js.paystack.co/v2/inline.js";
+      s.onload = function () { if (window.PaystackPop) ok(); else s.onerror(); }; s.onerror = function () { s.remove(); no(new Error("The payment window did not open. Please check your internet and try again.")); }; document.head.appendChild(s);
+    });
+  }
+  function payNote(id, t, bad) { var n = app.querySelector('[data-paynote="' + id + '"]'); if (n) note(n, t, bad); }
+  function payDone() { paying = false; app.querySelectorAll("[data-topup]").forEach(function (b) { b.disabled = false; }); }
+  function remember(x) { try { if (x) localStorage.setItem("cca-topup", JSON.stringify(x)); else localStorage.removeItem("cca-topup"); } catch (e) { /* the server also checks by itself */ } }
+  function nameOf(id) { var p = D.programmes.filter(function (x) { return x.id === id; })[0]; return p ? names(p.title)[0] : "Your programme"; }
+  function owes(id) { var p = D.programmes.filter(function (x) { return x.id === id; })[0]; return p ? p.balance || 0 : 0; }
+  // Paystack has confirmed it: read the account again, so the balance, history and access all come from the saved record.
+  function paidUp(id, before, n) {
+    return load().then(function () {
+      if (owes(id) >= before && n < 4) return new Promise(function (r) { setTimeout(r, 3000); }).then(function () { return paidUp(id, before, n + 1); });
+      remember(null); payDone(); var late = owes(id) >= before; show(); if (late) return payNote(id, "Your payment is confirmed. Your balance here updates within a few minutes. Please don't pay again.");
+      var v = app.querySelector(".sd-view"), m = document.createElement("div"); m.className = "sd-paidnote"; note(m, "Payment confirmed. Thank you! " + (owes(id) > 0 ? "Your new balance is " + kes(owes(id)) + "." : nameOf(id) + " is paid in full.")); v.insertBefore(m, v.firstChild); m.scrollIntoView({ block: "center" }); cheer(m);
+    });
+  }
+  function follow(x, sent, n) {
+    return payCall({ action: "check", programme_id: x.id, reference: x.ref }).then(function (r) { return r.status; }, function () { return "pending"; }).then(function (s) {
+      if (s === "verified") return paidUp(x.id, x.owed, 0);
+      if (s === "rejected" || s === "none") { remember(null); payDone(); return payNote(x.id, "We could not match this payment to your balance. If money left your account, please WhatsApp us and we will sort it out.", true); }
+      if (!sent && s === "cancelled") { payDone(); return payNote(x.id, "Payment not completed, so your balance has not changed. If you did approve an M-Pesa prompt, it updates here by itself in a few minutes.", true); }
+      if (!sent && s === "failed") { remember(null); payDone(); return payNote(x.id, "The payment did not go through, so your balance has not changed. You can try again.", true); }
+      if (n >= 25) { payDone(); return payNote(x.id, "We are still waiting for Paystack to confirm your payment. Your balance updates by itself, so please don't pay again."); }
+      payNote(x.id, "Confirming your payment…"); return new Promise(function (r) { setTimeout(r, n < 5 ? 2500 : 5000); }).then(function () { return follow(x, sent, n + 1); });
+    }).catch(function () { payDone(); payNote(x.id, "We could not refresh your balance. Please reload this page before paying again.", true); });
+  }
+  function topUp(id) {
+    if (D.preview) return payNote(id, "This is a preview. The student pays here.");
+    if (paying) return; paying = true; app.querySelectorAll("[data-topup]").forEach(function (b) { b.disabled = true; }); payNote(id, "Opening your secure payment…");
+    var x = { id: id, owed: owes(id), at: now() };
+    Promise.all([payCall({ action: "start", programme_id: id }), paystack()]).then(function (r) {
+      if (r[0].paid) return paidUp(id, x.owed, 0);
+      x.ref = r[0].reference; remember(x); payNote(id, "");
+      if (r[0].amount !== x.owed) payNote(id, "Your balance has been updated to " + kes(r[0].amount) + ".");
+      var over = false, end = function (sent) { return function () { if (over) return; over = true; follow(x, sent, 0); }; };
+      new window.PaystackPop().resumeTransaction(r[0].access_code, { onSuccess: end(true), onCancel: end(false), onError: end(false) });
+    }).catch(function (e) { payDone(); payNote(id, e.message, true); });
+  }
+  // Someone who left while M-Pesa was still confirming: look again when they come back.
+  function resumePay() {
+    var x = null; try { x = JSON.parse(localStorage.getItem("cca-topup")); } catch (e) { /* nothing saved */ }
+    if (!x || !x.ref || D.preview || paying) return; if (now() - x.at > 1728e5 || !owes(x.id)) return remember(null);
+    payCall({ action: "check", programme_id: x.id, reference: x.ref }).then(function (r) { if (r.status === "verified") paidUp(x.id, x.owed, 0); else if (r.status === "pending") payNote(x.id, "Your last payment is still being confirmed. Your balance updates by itself."); else if (r.status !== "cancelled") remember(null); }).catch(function () {});
   }
   function fullTime(d) { return d ? longDay(d) + ", " + time(d) + " EAT" : ""; }
   // Small, always at the top right: what is still to pay, or that everything is paid. Opens the payment history.
@@ -297,11 +353,12 @@
   }
   // ── payments ──
   var HOW = { paystack: "Paystack", mpesa_manual: "M-Pesa till" }, WHAT = { initial: "First payment", balance: "Second instalment" };
-  function payRows(x) { return x.payments && x.payments.length ? x.payments : x.amount_paid ? [{ kind: "full", method: x.method, code: x.reference, amount: x.amount_paid, status: "verified", date: x.paid_on || x.date }] : []; }
+  // Payments Janet recorded by hand have no line of their own, so they show as one earlier payment.
+  function payRows(x) { var R = x.payments || [], sum = R.reduce(function (n, r) { return n + (r.status === "verified" ? r.amount : 0); }, 0), more = (x.amount_paid || 0) - sum; return R.length ? (more > 0 ? [{ kind: "earlier", method: x.method, code: sum ? "" : x.reference, amount: more, status: "verified", date: x.paid_on || x.date }] : []).concat(R) : x.amount_paid ? [{ kind: "full", method: x.method, code: x.reference, amount: x.amount_paid, status: "verified", date: x.paid_on || x.date }] : []; }
   function payCard(x) {
     var owed = x.status === "partial" ? Math.max(0, (x.total_fee || 0) - (x.amount_paid || 0)) : 0, R = payRows(x), parts = x.plan === "installments";
     return '<section class="sd-card sd-pay"><div class="sd-head"><h2>' + h(names(x.programme)[0]) + '</h2><span class="sd-tag ' + (x.status === "paid" ? "is-good" : "is-warn") + '">' + ({ paid: "Paid in full", partial: kes(owed) + " left", pending: "Payment not confirmed yet", refunded: "Refunded" }[x.status] || h(x.status)) + '</span></div><p class="sd-mute">' + (parts ? "Paid in 2 instalments (Lipa Mdogo Mdogo)" : x.status === "partial" ? "Part paid" : "One payment") + (x.total_fee ? " · Fee " + kes(x.total_fee) : "") + "</p>" +
-      (R.length ? '<ul class="sd-payrows">' + R.map(function (r) { var ok = r.status === "verified", no = r.status === "rejected"; return '<li><span class="sd-paydot' + (ok ? " is-ok" : no ? " is-no" : "") + '" aria-hidden="true">' + (ok ? ico("check") : "") + "</span><div><b>" + kes(r.amount) + "</b> <span>" + (parts ? r.kind === "balance" ? "Second instalment" : "First instalment" : WHAT[r.kind] && r.kind === "balance" ? WHAT.balance : x.status === "partial" ? "Part payment" : "Full payment") + "</span><small>" + dayOf(r.date) + (HOW[r.method] ? " · " + HOW[r.method] : "") + (ok ? "" : no ? " · Not confirmed" : " · Being confirmed") + "</small></div>" + (r.code ? '<div class="sd-code"><small>Transaction code</small><code>' + h(r.code) + '</code><button class="sd-link" type="button" data-copy="' + h(r.code) + '">Copy</button></div>' : "") + "</li>"; }).join("") + "</ul>" : '<p>No payment has been confirmed yet.</p><p class="sd-row"><a class="sd-btn sd-btn--line" target="_blank" rel="noopener" href="' + wa("I registered for " + names(x.programme)[0] + " and would like to check my payment.") + '">Check my payment</a></p>') + '<p class="sd-mute sd-small">Paid as ' + h(x.name || "Not given") + ", " + h(x.email) + "</p></section>";
+      (R.length ? '<ul class="sd-payrows">' + R.map(function (r) { var ok = r.status === "verified", no = r.status === "rejected"; return '<li><span class="sd-paydot' + (ok ? " is-ok" : no ? " is-no" : "") + '" aria-hidden="true">' + (ok ? ico("check") : "") + "</span><div><b>" + kes(r.amount) + "</b> <span>" + (parts ? r.kind === "balance" ? "Second instalment" : "First instalment" : r.kind === "balance" ? "Balance payment" : r.kind === "earlier" ? WHAT.initial : x.status === "partial" ? "Part payment" : "Full payment") + "</span><small>" + dayOf(r.date) + (HOW[r.method] ? " · " + HOW[r.method] : "") + (ok ? "" : no ? r.method === "paystack" ? " · Not added to your balance" : " · Not confirmed" : " · Being confirmed") + "</small></div>" + (r.code ? '<div class="sd-code"><small>Transaction code</small><code>' + h(r.code) + '</code><button class="sd-link" type="button" data-copy="' + h(r.code) + '">Copy</button></div>' : "") + "</li>"; }).join("") + "</ul>" : '<p>No payment has been confirmed yet.</p><p class="sd-row"><a class="sd-btn sd-btn--line" target="_blank" rel="noopener" href="' + wa("I registered for " + names(x.programme)[0] + " and would like to check my payment.") + '">Check my payment</a></p>') + '<p class="sd-mute sd-small">Paid as ' + h(x.name || "Not given") + ", " + h(x.email) + "</p></section>";
   }
   // What to do next in this programme. Lives on the programme's own card, never at the top of Home.
   function cardNext(p) {
@@ -419,7 +476,7 @@
     help: function () {
       function q(a, b) { return '<details class="sd-card"><summary>' + a + "</summary><p>" + b + "</p></details>"; }
       return title("Help", "Quick answers, and a direct line to us.") + '<section class="sd-card"><ol class="sd-steps"><li><h3>Open your programme</h3><p class="sd-mute">Go to My programmes and tap the one you want.</p></li><li><h3>Join live</h3><p class="sd-mute">Your Google Meet link is under Live sessions. You can add every date to your calendar there too.</p></li><li><h3>Catch up</h3><p class="sd-mute">Each lesson has its video, notes and workbook together.</p></li><li><h3>Get your certificate</h3><p class="sd-mute">Once issued, find it under Certificates.</p></li></ol></section>' +
-        '<section class="sd-section"><h2>Common questions</h2><div class="sd-stack">' + q("I paid, but I can't see my programme", 'You may have signed in with a different email. Open <a href="#/settings">Settings</a>, go to "Add another email", and enter the one you used. If you paid by manual M-Pesa, your programme opens once we confirm the payment.') + q("How do I join a live session?", 'Open <a href="#/sessions">Live sessions</a> and tap the Google Meet link. On the day, a Join button also shows on your Home page.') + q("Where can I see my balance and payments?", 'Tap your balance at the top right, or open <a href="#/payments">Payments</a>. Every payment is listed with its date and transaction code.') + q("I missed a session", "Open your programme, then the session you missed. Its replay, notes and resources are together there.") + q("How do I sign in next time?", "Enter your email, then the code we send you. You don't need a password.") + q("Can someone check my certificate?", 'Yes. Anyone can enter its number at <a href="/verify/" target="_blank">our certificate checker</a>.') + "</div></section>" +
+        '<section class="sd-section"><h2>Common questions</h2><div class="sd-stack">' + q("I paid, but I can't see my programme", 'You may have signed in with a different email. Open <a href="#/settings">Settings</a>, go to "Add another email", and enter the one you used. If you paid by manual M-Pesa, your programme opens once we confirm the payment.') + q("How do I join a live session?", 'Open <a href="#/sessions">Live sessions</a> and tap the Google Meet link. On the day, a Join button also shows on your Home page.') + q("Where can I see my balance and payments?", 'Tap your balance at the top right, or open <a href="#/payments">Payments</a>. To pay what is left, tap Top Up Balance. Every payment is listed with its date and transaction code.') + q("I missed a session", "Open your programme, then the session you missed. Its replay, notes and resources are together there.") + q("How do I sign in next time?", "Enter your email, then the code we send you. You don't need a password.") + q("Can someone check my certificate?", 'Yes. Anyone can enter its number at <a href="/verify/" target="_blank">our certificate checker</a>.') + "</div></section>" +
         '<section class="sd-section"><div class="sd-card sd-next"><p>Still stuck?</p><h2>Talk to us on WhatsApp</h2><p>Your name and email are added so we can find your account. Please never send a password or sign-in code.</p><div class="sd-row"><a class="sd-btn" target="_blank" rel="noopener" href="' + wa() + '">Open WhatsApp</a><a class="sd-btn sd-btn--line" href="mailto:' + MAIL + '">Email us</a></div></div></section>';
     },
     client: function () {
@@ -498,6 +555,7 @@
   // ── actions ──
   app.addEventListener("click", function (e) {
     var cp = e.target.closest("[data-copy]"), one = e.target.closest("[data-calone]");
+    var tu = e.target.closest("[data-topup]"); if (tu) { topUp(tu.dataset.topup); return; }
     if (cp) { var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy"; }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.copy).then(done, function () {}); return; }
     if (one) { e.preventDefault(); one.closest(".sd-cal").querySelector("[data-calbox]").open = true; return; }
     var t = e.target;
@@ -597,7 +655,7 @@
     if (k === "code") token().then(function (t) { return call({ action: "link-confirm", email: f.dataset.email, code: f.code.value }, t); }).then(load).then(function () { show(); note(app.querySelector("[data-link] [data-note]"), f.dataset.email + " is now connected. Any purchases on it are in My programmes."); }).catch(function (x) { busy(b); note(n, x.message || "Please try again.", true); });
   });
   window.addEventListener("hashchange", function () { show(true); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && D && !D.preview && now() - last > 300000) { last = now(); load().then(function () { if (["settings"].indexOf(route()[0]) < 0) show(); }).catch(function () {}); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && D && !D.preview && !paying && now() - last > 300000) { last = now(); load().then(function () { if (["settings"].indexOf(route()[0]) < 0) show(); resumePay(); }).catch(function () {}); } });
 
   var topBtn = document.querySelector("[data-to-top]");
   if (topBtn) {
@@ -612,7 +670,7 @@
     me = (session.user.email || "").toLowerCase(); if (started === me) return; started = me; last = now();
     if (/access_token|error=/.test(location.hash) || location.pathname.indexOf("/account") === 0) history.replaceState(null, "", "/dashboard/" + location.search + (/^#\//.test(location.hash) ? location.hash : ""));
     app.innerHTML = '<p class="sd-wait" role="status">Opening your CCA dashboard…</p>'; shell = false;
-    Promise.all([load(), feed(), org()]).then(function () { show(); }).catch(function (e) {
+    Promise.all([load(), feed(), org()]).then(function () { show(); resumePay(); }).catch(function (e) {
       started = ""; if (/JWT|expired/i.test(e.message || "")) { sb.auth.signOut({ scope: "local" }); return; }
       lift(); app.innerHTML = '<p class="sd-wait">We could not open your dashboard just now.<br><button class="sd-link" type="button" onclick="location.reload()">Try again</button> or <a href="' + WA + '">WhatsApp us</a>.</p>';
     });
