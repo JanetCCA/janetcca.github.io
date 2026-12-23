@@ -69,6 +69,9 @@
 - **Calendar**: function `calendar`, one private address per enrolment (`enrolments.calendar_key`). Meet links appear only when paid in full. Sessions, times and links come from `programme_sessions`, so change them in the Studio. The matching Google Calendar "From Expertise to Clients | CCA Masterclass" is in Janet's account and must be changed by hand if a date moves.
 - **Session reminder emails**: function `session-reminders`, every 10 minutes; 9 PM the evening before and one hour before, to people with full access, once each. Log: `session_reminders`.
 - **Sample students** (`source_ref` `sample-paid` and `sample-half`, example.com addresses, `is_test`): for previewing the January dashboard. Not counted, never emailed.
+- **Lesson page on phones**: the lesson list is folded behind "Show lessons", above the lesson. On computers it stays beside the video.
+- **Calendar card**: always adds the whole programme (sessions and implementation days). Computers and iPhones follow the calendar; Google Calendar on phones takes it as a file, because its phone app cannot follow one.
+- **Masterclass artwork** (23 December): same fingerprint and door as the landing page cover. Files in `src/assets/img/programmes/`; bump `?v=` in the programme file when they change.
 
 ## Top Up Balance, 23 December 2026
 

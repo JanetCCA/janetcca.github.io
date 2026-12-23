@@ -171,11 +171,11 @@
   }
 
   // ── pieces ──
-  function sessionCard(s, showProg) {
+  function sessionCard(s, showProg, here) {
     var st = state(s), go = "";
     if (st === "live" || st === "next") go = s.meet_url ? '<a class="sd-btn' + (st === "live" ? "" : " sd-btn--line") + '" href="' + url(s.meet_url) + '" target="_blank" rel="noopener">' + (st === "live" ? "Join now" : "Google Meet link") + "</a>" : '<span class="sd-mute sd-small">Joining link coming soon</span>';
     if (st === "past") go = s.replay_url ? '<a class="sd-btn" href="#/programmes/' + h(s.p.slug) + "/" + s.id + '">Watch replay</a>' : '<span class="sd-mute sd-small">Replay coming soon</span>';
-    if (st !== "cancelled") go += '<a class="sd-more" href="#/programmes/' + h(s.p.slug) + "/" + s.id + '">' + (st === "past" ? "Open the lesson" : "Open the lesson page") + "</a>";
+    if (st !== "cancelled" && !here) go += '<a class="sd-more" href="#/programmes/' + h(s.p.slug) + "/" + s.id + '">' + (st === "past" ? "Open the lesson" : "Open the lesson page") + "</a>";
     return '<article class="sd-card sd-ses"><div class="sd-date">' + when(s.starts_at, { weekday: "short" }) + "<b>" + when(s.starts_at, { day: "numeric" }) + "</b>" + when(s.starts_at, { month: "short" }) + "</div><div>" +
       (st === "live" ? '<span class="sd-tag is-good">Happening now</span>' : st === "cancelled" ? '<span class="sd-tag is-warn">Cancelled</span>' : key(s.starts_at) === key(now()) && st === "next" ? '<span class="sd-tag is-good">Today</span>' : "") +
       "<h3>" + h(s.title) + '</h3><p class="sd-mute">' + time(s.starts_at) + " to " + time(s.ends_at) + " EAT" + (showProg ? " · " + h(names(s.p.title)[0]) : "") + "</p>" + (s.description ? '<p class="sd-mute sd-small">' + h(s.description) + "</p>" : "") + '</div><div class="sd-ses__go">' + go + "</div></article>";
@@ -238,13 +238,15 @@
   function explore() { return F.programmes.filter(function (p) { return !owned(p.title) && p.starts && +new Date(p.starts) > now(); }); }
 
 
+  // On phones and tablets the lesson list stays folded away until it is asked for.
+  function small() { return matchMedia("(max-width: 1080px)").matches; }
   // The lesson screen: video, lesson list, notes, resources and discussion together
   function lessonPage(p, u) {
     var A = units(p), i = A.indexOf(A.filter(function (x) { return x.id === u.id; })[0]), pv = A[i - 1], nx = A[i + 1], d = isDone(p, u), R = p.resources.filter(function (r) { return r.unit === u.id; }), hide = false, W = R.concat(p.resources.filter(function (r) { return !r.unit && r.kind !== "replay" && r.kind !== "community"; }));
-    try { hide = localStorage.getItem("cca-list") === "off"; } catch (e) { /* shown */ }
+    if (small()) hide = true; else try { hide = localStorage.getItem("cca-list") === "off"; } catch (e) { /* shown */ }
     U = { p: p, u: u, res: W, tab: U && U.u.id === u.id ? U.tab : "notes", data: U && U.u.id === u.id ? U.data : null };
     return '<div class="sd-room' + (hide ? " is-wide" : "") + '"><div class="sd-room__bar"><a class="sd-iconbtn" href="' + path(p) + '" aria-label="Back to the programme page" title="Back to the programme page">' + ico("back") + "</a><div><b>" + h(names(p.title)[0]) + "</b>" + progress(p) + '</div><button class="sd-btn sd-btn--line" type="button" data-list aria-expanded="' + !hide + '">' + ico("list") + "<span>" + (hide ? "Show lessons" : "Hide lessons") + "</span></button></div>" +
-      '<div class="sd-room__main">' + (u.video ? player(u.video, u.label, u.id) : u.s ? sessionCard(u.s) : '<p class="sd-mute">The video is coming soon.</p>') +
+      '<div class="sd-room__main">' + (u.video ? player(u.video, u.label, u.id) : u.s ? sessionCard(u.s, false, true) : '<p class="sd-mute">The video is coming soon.</p>') +
       '<div class="sd-room__head"><div><small>Lesson ' + (i + 1) + " of " + A.length + (unitTime(u) ? " · " + h(unitTime(u)) : "") + "</small><h1>" + h(u.label) + "</h1>" + (u.title ? "<p>" + h(u.title) + "</p>" : "") + '</div><div class="sd-room__go">' + (pv ? '<a class="sd-iconbtn sd-flip" href="' + path(p, pv) + '" aria-label="Previous lesson: ' + h(pv.label) + '">' + ico("next") + "</a>" : "") +
       (u.video ? '<button class="sd-btn sd-btn--line' + (d ? " is-done" : "") + '" type="button" data-done="' + u.id + '" aria-pressed="' + d + '">' + ico("check") + "<span>" + (d ? "Completed" : "Mark complete") + "</span></button>" : "") + (nx ? '<a class="sd-btn" href="' + path(p, nx) + '">Next ' + ico("next") + "</a>" : "") + "</div></div>" +
       '<div class="sd-tabs" role="tablist" aria-label="About this lesson">' + [["notes", "Lesson notes", 0], ["resources", "Resources", W.length], ["talk", "Discussion", 0], ["mine", "My notes", 0]].map(function (x) { return '<button type="button" role="tab" data-ltab="' + x[0] + '" aria-selected="' + (x[0] === U.tab) + '">' + x[1] + (x[0] === "talk" ? " <span data-talkn></span>" : x[2] ? " <span>" + x[2] + "</span>" : "") + "</button>"; }).join("") + '</div><div class="sd-panel" data-panel role="tabpanel"></div></div>' +
@@ -341,15 +343,15 @@
   }
   // ── calendars ──
   var FEED = "https://ooffjecrfouhrlttonft.supabase.co/functions/v1/calendar/";
-  function stamp(d) { return new Date(d).toISOString().replace(/[-:]|\.\d+/g, ""); }
-  function gAdd(p, s) { return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("CCA " + s.title) + "&dates=" + stamp(s.starts_at) + "/" + stamp(s.ends_at) + "&ctz=" + encodeURIComponent(TZ) + "&location=" + encodeURIComponent(s.meet_url || "Google Meet") + "&details=" + encodeURIComponent((s.description ? s.description + "\n\n" : "") + (s.meet_url ? "Join on Google Meet: " + s.meet_url : "Your joining link is in your dashboard.") + "\n\nhttps://confidentcreatoracademy.com/dashboard/"); }
   function calCard(p) {
     var S = p.sessions.filter(function (s) { return s.status !== "cancelled" && +new Date(s.ends_at) > now(); }); if (!p.calendar_key || !S.length) return "";
     var feed = FEED + p.calendar_key + ".ics", ua = navigator.userAgent, droid = /Android/i.test(ua), phone = droid || /iPhone|iPad/i.test(ua), n = S.length;
-    return '<section class="sd-card sd-cal"><span class="sd-cal__ic" aria-hidden="true">' + when(S[0].starts_at, { month: "short" }) + "<b>" + when(S[0].starts_at, { day: "numeric" }) + "</b></span><div><h2>Put " + (n > 1 ? "all " + n + " sessions" : "your session") + " on your calendar</h2><p>" + (p.held ? "Your dates go in now. Your Google Meet links are added by themselves once your balance is paid." : "Each one comes with its Google Meet link, and dates update by themselves if anything changes.") + '</p><div class="sd-row">' +
-      '<a class="sd-btn" ' + (phone ? 'href="#one" data-calone' : 'target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(feed.replace("https:", "webcal:")) + '"') + ">" + ico("cal") + 'Google Calendar</a><a class="sd-btn' + (/iPhone|iPad|Macintosh/i.test(ua) ? "" : " sd-btn--line") + '" href="' + feed.replace("https:", "webcal:") + '">' + ico("cal") + "Apple Calendar</a></div>" +
-      '<details data-calbox><summary>' + (phone ? "Add to Google Calendar on your phone" : "Add one session at a time") + '</summary><p class="sd-mute sd-small">Tap each one, then Save.</p><ul>' + S.map(function (s) { return '<li><a target="_blank" rel="noopener" href="' + h(gAdd(p, s)) + '">' + ico("cal") + "<span><b>" + h(s.title) + "</b>" + longDay(s.starts_at) + ", " + time(s.starts_at) + "</span></a></li>"; }).join("") + "</ul>" + (droid ? '<p class="sd-small">Or <a href="' + feed + '?save=1">download all ' + n + ' at once</a>, open the file and tap Add.</p>' : "") + (phone ? '<p class="sd-mute sd-small">On a computer, one tap adds them all together.</p>' : "") + "</details>" +
-      '<p class="sd-mute sd-small">Reminders: Apple Calendar alerts you the day before, that morning, one hour before and 5 minutes before. Google Calendar uses your own alert settings.' + (p.held ? "" : " We also email you the evening before and one hour before each session.") + '</p></div></section>';
+    var ios = /iPhone|iPad/i.test(ua), sub = feed.replace("https:", "webcal:"), all = (n > 1 ? "all " + n + " sessions" : "your session"), X = p.extra || [], file = ' href="' + feed + (ios ? "" : "?save=1") + '"';
+    // One tap for the whole calendar. Computers and iPhones follow it, so changes arrive by themselves. Google's phone app can only take it as a file.
+    var B = droid ? [["Add to Google Calendar", file]] : ios ? [["Apple Calendar", ' href="' + sub + '"'], ["Google Calendar", file]] : [["Google Calendar", ' target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(sub) + '"'], ["Apple Calendar", ' href="' + sub + '"']];
+    return '<section class="sd-card sd-cal"><span class="sd-cal__ic" aria-hidden="true">' + when(S[0].starts_at, { month: "short" }) + "<b>" + when(S[0].starts_at, { day: "numeric" }) + "</b></span><div><h2>Put the whole programme on your calendar</h2><p>One tap adds " + all + (X.length ? " and your implementation days" : "") + (p.held ? ". Your Google Meet links open once your balance is paid." : ", with every Google Meet link inside.") + '</p><div class="sd-row">' +
+      B.map(function (b, k) { return '<a class="sd-btn' + (k ? " sd-btn--line" : "") + '"' + b[1] + ">" + ico("cal") + b[0] + "</a>"; }).join("") + "</div>" +
+      '<p class="sd-mute sd-small">' + (droid ? "Open the file that downloads, then tap Add all." : ios ? "For Apple Calendar, tap Subscribe. For Google Calendar, tap Add All and choose your Google calendar." : "In Google Calendar, tap Add. It then shows on your phone too.") + (droid ? " Google Calendar uses your own alert settings." : " Apple Calendar reminds you by itself. Google Calendar uses your own alert settings.") + (p.held ? "" : " We also email you the evening before and one hour before each session.") + "</p></div></section>";
   }
   // ── payments ──
   var HOW = { paystack: "Paystack", mpesa_manual: "M-Pesa till" }, WHAT = { initial: "First payment", balance: "Second instalment" };
@@ -554,10 +556,9 @@
 
   // ── actions ──
   app.addEventListener("click", function (e) {
-    var cp = e.target.closest("[data-copy]"), one = e.target.closest("[data-calone]");
+    var cp = e.target.closest("[data-copy]");
     var tu = e.target.closest("[data-topup]"); if (tu) { topUp(tu.dataset.topup); return; }
     if (cp) { var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy"; }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.copy).then(done, function () {}); return; }
-    if (one) { e.preventDefault(); one.closest(".sd-cal").querySelector("[data-calbox]").open = true; return; }
     var t = e.target;
     if (t.closest("[data-out]")) { sb.auth.signOut({ scope: "local" }).then(function () { location.href = "/dashboard/"; }); return; }
     if (t.closest("[data-more]")) { sheet(); return; }
@@ -566,7 +567,7 @@
     var here = t.closest("[data-nav]"); if (here && here.dataset.nav === location.hash.replace(/^#\/?/, "")) window.scrollTo({ top: 0, behavior: quiet ? "auto" : "smooth" });
     if (t.closest("[data-swap]")) { MODE = MODE === "client" ? "student" : "client"; try { localStorage.setItem("cca-mode", MODE); } catch (x) { /* this visit only */ } location.hash = "#/"; location.reload(); return; }
     if (t.closest("[data-menu]")) { sheet(); return; }
-    if (t.closest("[data-list]")) { var rm = app.querySelector(".sd-room"), w = rm.classList.toggle("is-wide"), lb = t.closest("[data-list]"); lb.setAttribute("aria-expanded", String(!w)); lb.querySelector("span").textContent = w ? "Show lessons" : "Hide lessons"; try { localStorage.setItem("cca-list", w ? "off" : "on"); } catch (x) { /* not remembered */ } return; }
+    if (t.closest("[data-list]")) { var rm = app.querySelector(".sd-room"), w = rm.classList.toggle("is-wide"), lb = t.closest("[data-list]"); lb.setAttribute("aria-expanded", String(!w)); lb.querySelector("span").textContent = w ? "Show lessons" : "Hide lessons"; if (!small()) try { localStorage.setItem("cca-list", w ? "off" : "on"); } catch (x) { /* not remembered */ } return; }
     var lt = t.closest("[data-ltab]"); if (lt) { saveNote(); U.tab = lt.dataset.ltab; panel(); return; }
     var rp = t.closest("[data-reply]"); if (rp) { var bx = app.querySelector('[data-rebox="' + rp.dataset.reply + '"]'); bx.innerHTML = '<form class="sd-form sd-say__re" data-form="say" data-parent="' + rp.dataset.reply + '"><div data-note></div><label>Your reply<textarea name="body" rows="2" maxlength="2000" required></textarea></label><div><button class="sd-btn" type="submit">Reply</button></div></form>'; bx.querySelector("textarea").focus(); return; }
     var us = t.closest("[data-unsay]"); if (us) { ask("Remove this message?", "It will disappear for everyone in the programme.", "Yes, remove it", "Keep it").then(function (y) { if (y) sb.rpc("remove_comment", { p_id: us.dataset.unsay }).then(openUnit); }); return; }
