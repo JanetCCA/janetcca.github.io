@@ -24,8 +24,16 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
-  <h2 id="clinic-letter-title">“People respond to my posts, but they still don't see me as someone to hire. What am I missing?”</h2>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: People enjoy my posts, but I am not sure they see me as a professional they can hire</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>People seem to enjoy what I share online. They comment, agree with my opinions, share my posts and sometimes come back to tell me that a particular post resonated with them. But very few of those interactions turn into conversations about my actual services.</p>
+<p>I am beginning to wonder whether people see me more as someone who creates interesting content than as a professional they could bring in to solve a business problem. I have experience and I know the work I do is valuable, but I do not think that comes across clearly enough online.</p>
+<p>I do not want to start constantly talking about my qualifications or telling people to hire me. That feels forced, and I worry it could make my content less relatable. But I also do not want to keep building an audience that knows my posts without understanding what they could actually work with me on.</p>
+<p>How do I make my expertise and the value of my services more obvious without turning every post into self-promotion?</p>
+<p>Thank you,<br>[Name]</p>
+  </div>
 </aside>
 
 ## Janet says
