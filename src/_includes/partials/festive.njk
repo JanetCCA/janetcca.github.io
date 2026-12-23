@@ -1,0 +1,17 @@
+{# Festive logo. Turns itself on and off by date (Nairobi time), nothing to undo by hand.
+   Christmas: now to 30 December. New Year: 31 December to the end of 6 January.
+   To preview at any time, add ?festive=christmas or ?festive=newyear to a page address. #}
+<script>(function(){try{var n=Date.now(),p=(location.search.match(/[?&]festive=(christmas|newyear)\b/)||[])[1],ny=Date.parse("2026-12-31T00:00:00+03:00"),end=Date.parse("2027-01-07T00:00:00+03:00");
+if(!p&&n>=Date.parse("2026-12-23T00:00:00+03:00")&&n<end)p=n<ny?"christmas":"newyear";if(p)document.documentElement.classList.add("festive","festive--"+p)}catch(e){}})();</script>
+<style>
+.festive--christmas{--fest:url(/assets/img/festive/christmas.svg);--fest-say:"Merry Christmas"}
+.festive--newyear{--fest:url(/assets/img/festive/new-year.svg);--fest-say:"Happy New Year"}
+.festive--christmas.calm{--fest:url(/assets/img/festive/christmas.svg#calm)}
+.festive--newyear.calm{--fest:url(/assets/img/festive/new-year.svg#calm)}
+.festive .site-head .brand,.festive .sd-bar .sd-logo,.festive .ld__in{position:relative}
+.festive .site-head .brand::after,.festive .sd-bar .sd-logo::after,.festive .ld__in::before{content:"";position:absolute;z-index:2;left:-4.36%;width:108.93%;aspect-ratio:500/214;background:var(--fest) center/100% 100% no-repeat;pointer-events:none}
+.festive .site-head .brand::after,.festive .sd-bar .sd-logo::after{top:-24.4%}
+.festive .ld__in::before{top:0;transform:translateY(-18.69%)}
+.festive .ld__in::after{content:var(--fest-say);display:block;margin-top:16px;font:italic 600 clamp(1.5rem,6vw,2rem)/1.2 "Cormorant Garamond",Georgia,serif}
+@media print{.festive .brand::after,.festive .sd-logo::after{display:none!important}}
+</style>
