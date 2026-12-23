@@ -23,17 +23,16 @@ seo:
   seo_description: "Understand the difference between content that earns interaction and content that helps potential clients recognise your value and enquire."
 ---
 
+<p class="clinic-anonymous-note">All submissions to The Clarity Clinic are anonymous.</p>
+
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
-  <h2 id="clinic-letter-title">Subject: My posts get reactions, but I cannot tell if they are helping my business</h2>
-  <div class="clinic-letter__body">
-    <p>Hey Clarity Clinic,</p>
-<p>I get a decent amount of engagement on my posts. People comment, share their opinions, save some of the tips and often tell me that they enjoy what I put out. But when I look at the actual business side, I am not seeing the same level of interest in my services.</p>
-<p>I am starting to wonder whether I have built an audience that likes my content but does not really see me as someone they would pay to work with. I do not want to turn every post into a sales pitch or make my page feel like I am constantly asking people to buy something.</p>
-<p>But I also cannot keep spending time creating content without knowing whether it is moving anything forward. I have considered changing my content completely, although I am worried I might lose the people who currently engage with it.</p>
-<p>How do I balance content people enjoy interacting with and content that helps the right potential clients understand my work and consider hiring me?</p>
-<p>Best,<br>[Name]</p>
-  </div>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
+  <h2 id="clinic-letter-title">“Why do people engage with my content but rarely ask about working with me?”</h2>
+  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
+  <blockquote>
+    <p>I get a fair amount of engagement on my posts. People comment, save the tips, share them and sometimes tell me how helpful my content is. From the outside, it probably looks like my marketing is going well. But when it comes to actual enquiries for my services, there is very little happening.</p>\n    <p>I'm starting to wonder whether people enjoy following me but don't really see me as someone they would pay to work with. I don't want to turn every post into a sales pitch or make my page feel like one long advert. At the same time, I can't keep putting so much time into content without knowing whether it is helping the business.</p>\n    <p>Should I change the kind of content I'm creating, or am I missing something between getting people interested and helping them understand why they might need my services?</p>
+  </blockquote>
+  <p class="clinic-letter__signature">— A service provider whose engagement is not translating into enquiries.</p>
 </aside>
 
 ## Janet says
