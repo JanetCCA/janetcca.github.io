@@ -23,17 +23,16 @@ seo:
   seo_description: "Learn how to attract more suitable client enquiries by clarifying your audience, offer, messaging, pricing context and qualification process."
 ---
 
+<p class="clinic-anonymous-note">All submissions to The Clarity Clinic are anonymous.</p>
+
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
-  <h2 id="clinic-letter-title">Subject: I keep getting enquiries, but they are rarely the right people</h2>
-  <div class="clinic-letter__body">
-    <p>Hey Clarity Clinic,</p>
-<p>I run a consulting business and most of my enquiries come from people who seem interested at first, but then the conversation goes in a different direction. Some are looking for a much cheaper service, some expect me to do things that are not part of what I offer, and others are not really at the stage where they can use the support I provide.</p>
-<p>I know I cannot expect every enquiry to become a client, but it is becoming tiring having the same conversations and feeling like I have to explain why my work costs what it does. I want to attract people who understand the value of the work and are a better fit from the beginning.</p>
-<p>At the same time, I worry that being too specific about who I work with will make me miss out on opportunities. I have also wondered whether I simply need more leads, or whether I should spend money on ads, but I do not want to pay to attract even more of the wrong people.</p>
-<p>How do I make it clearer who my service is actually for without making my business sound closed off?</p>
-<p>Thank you,<br>[Name]</p>
-  </div>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
+  <h2 id="clinic-letter-title">“How do I stop attracting enquiries from people who are not the right fit?”</h2>
+  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
+  <blockquote>
+    <p>I've been getting enquiries, but quite a few of them turn into conversations that go nowhere. Some people are looking for something completely different from what I offer, while others seem surprised by my prices or expect a lot more than the service actually includes. I spend time explaining what I do, only to realise we were never a good fit in the first place.</p>\n    <p>I want to attract clients who understand the kind of work I do and are ready for the level of support I offer. But I'm worried that if I get too specific about who I work with, I'll narrow things down so much that I miss out on good opportunities.</p>\n    <p>I've even wondered whether I just need more leads, but I don't want to spend more time and money bringing in people who were never likely to become clients. How do I make it clearer who my services are for without making my business feel closed off?</p>
+  </blockquote>
+  <p class="clinic-letter__signature">— A consultant tired of explaining their offer to the wrong enquiries.</p>
 </aside>
 
 ## Janet says
