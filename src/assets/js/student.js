@@ -371,7 +371,7 @@
     marks(); alive(v, enter, focus);
     if (!focus) return;
     var tabs = null, on = null;
-    window.scrollTo(0, 0); v.focus({ preventScroll: true });
+    v.focus({ preventScroll: true }); window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); });
   }
   // Movement, as on the CCA website. Off for calm mode, reduced motion and data saver.
   function alive(v, enter, tabbed) {

@@ -225,3 +225,4 @@ details.sd-card summary { cursor: pointer; font: 600 1.25rem/1.25 var(--f-headin
 .calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .sd-head .sd-link { white-space: nowrap; }
+html, body { overflow-x: clip; } #app { overflow-anchor: none; }
