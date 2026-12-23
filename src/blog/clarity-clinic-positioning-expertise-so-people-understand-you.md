@@ -23,17 +23,16 @@ seo:
   seo_description: "Learn how to explain who you help, the problem you solve and the value of your expertise without relying on vague professional labels."
 ---
 
+<p class="clinic-anonymous-note">All submissions to The Clarity Clinic are anonymous.</p>
+
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
-  <h2 id="clinic-letter-title">Subject: I know what I do, but I struggle to explain it clearly online</h2>
-  <div class="clinic-letter__body">
-    <p>Hey Clarity Clinic,</p>
-<p>I have been working in my field for a number of years and I know I have useful experience, but whenever someone asks what I do, I find myself giving a long explanation. I offer a few related services, and I am worried that if I focus on one particular audience or problem, people will assume I cannot help with anything else.</p>
-<p>My online profiles are not much better. I have listed my qualifications, experience and services, but I am not sure a person visiting my page can quickly understand why they should contact me. I see other professionals explaining their work so simply, and sometimes I feel like I am making something I know very well sound confusing.</p>
-<p>I want the right people to recognise that I can help them, without making my work sound smaller than it is or using those generic statements everyone in my industry seems to use.</p>
-<p>How do I communicate what I do in a way that is clear and specific, without feeling like I am boxing myself in?</p>
-<p>Regards,<br>[Name]</p>
-  </div>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
+  <h2 id="clinic-letter-title">“How do I explain what I do without giving people a whole speech?”</h2>
+  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
+  <blockquote>
+    <p>I've been working in my field for years and I know I have valuable experience, but I still struggle when someone asks me what I do. I usually end up listing several services, explaining my background and giving so much context that I can see people getting lost.</p>\n    <p>I know I need to be clearer online too. My profiles mention my qualifications and what I offer, but I'm not sure a potential client can quickly tell whether I'm the right person to help them. At the same time, I'm nervous about focusing on one audience or one problem because I don't want people to think that's all I'm capable of doing.</p>\n    <p>I want the right people to recognise the value of my work without making my experience sound smaller or squeezing everything into another generic bio. How do I explain what I do in a way that actually makes sense to the people I want to work with?</p>
+  </blockquote>
+  <p class="clinic-letter__signature">— An experienced professional who wants their value to be easier to understand.</p>
 </aside>
 
 ## Janet says
