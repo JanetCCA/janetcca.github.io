@@ -36,16 +36,16 @@ html[data-theme="dark"] .article .prose .cca-clinic-sprint__week b,html[data-the
 @media(max-width:620px){.article .prose .cca-clinic-sprint{grid-template-columns:1fr;}}
 </style>
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
-  <h2 id="clinic-letter-title">“My posts are reaching people. How do I turn that attention into income?”</h2>
-  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
-  <blockquote>
-    <p>I've been posting consistently, and a few of my posts have reached far more people than I expected. The views are real, the engagement is strong, and people are discovering me.</p>
-    <p>But I keep asking myself: what am I supposed to do with all this attention?</p>
-    <p>I want to start earning from my online presence. I'm interested in working with brands and exploring other ways to make money from the audience I'm building. I also have ideas and skills of my own that I would love to develop.</p>
-    <p>The problem is that I don't know where to start. How do I turn views into actual income without making random moves or trying to become a completely different person online?</p>
-  </blockquote>
-  <p class="clinic-letter__signature">— A creator looking for a clearer way to make the numbers work.</p>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: My content is reaching people, but I have not figured out how to earn from it</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>Some of my posts have started reaching a lot more people than I expected. The views are coming in, I am gaining followers and people are sharing my content, but I still have not figured out how to turn that attention into a reliable source of income.</p>
+<p>I have thought about approaching brands, creating a product or offering a service, but I am not sure which direction actually makes sense for the audience I am attracting. I do not want to start promoting random things just because a brand might pay me, or launch something that nobody is interested in buying.</p>
+<p>Part of me feels that I should be further ahead financially by now, especially when I see other creators talking about how much they earn. But I also know that views do not necessarily mean people are ready to buy. I would rather build something sustainable than chase another viral post.</p>
+<p>How do I work out what my audience could realistically pay for, and what needs to be in place before I try to monetise this attention?</p>
+<p>Best,<br>[Name]</p>
+  </div>
 </aside>
 
 ---
