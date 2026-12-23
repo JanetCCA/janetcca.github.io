@@ -23,17 +23,16 @@ seo:
   seo_description: "Improve your professional profile so visitors can understand who you help, what you offer, why they should trust you and how to enquire."
 ---
 
+<p class="clinic-anonymous-note">All submissions to The Clarity Clinic are anonymous.</p>
+
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
-  <h2 id="clinic-letter-title">Subject: People visit my profile, but hardly anyone asks about my services</h2>
-  <div class="clinic-letter__body">
-    <p>Hey Clarity Clinic,</p>
-<p>I have noticed that people are viewing my profile, following me and occasionally reacting to my posts, but very few actually enquire about the services I offer. I have tried changing my bio a few times. At the moment it mentions my professional title, qualifications and the different things I do, but I am beginning to think it still does not tell people enough.</p>
-<p>I do not want my profile to sound like an advert, and I am not comfortable making big claims just to convince someone to contact me. I also offer more than one service, so I am not sure how much I should include without making the whole thing confusing.</p>
-<p>When someone lands on my page, I want them to understand whether I can help with their problem and what they should do next. But I am not sure if the issue is my wording, the way I present my services or the fact that I do not have a clear next step.</p>
-<p>What should I prioritise so my profile does more than just look professional?</p>
-<p>Thank you,<br>[Name]</p>
-  </div>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
+  <h2 id="clinic-letter-title">“People visit my profile, but hardly anyone asks about my services. What am I missing?”</h2>
+  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
+  <blockquote>
+    <p>I've noticed that people are visiting my profile and some are even following me, but very few ask about the services I offer. I've changed my bio a couple of times and added my qualifications, job title and services, but I'm still not sure it tells a new visitor why they should contact me.</p>\n    <p>I don't want my profile to sound like an advert or make big promises just to get attention. I also do a few related things, so I'm worried that if I simplify the message too much, I'll leave out something important.</p>\n    <p>When someone lands on my page, I want them to understand whether I can help with their problem and what to do next. Right now, I'm not sure if the issue is my wording, how I'm presenting my services or whether I haven't made the next step clear enough. What should I fix first?</p>
+  </blockquote>
+  <p class="clinic-letter__signature">— A business owner whose profile gets visits but not meaningful enquiries.</p>
 </aside>
 
 ## Janet says
