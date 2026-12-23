@@ -23,17 +23,16 @@ seo:
   seo_description: "Choose the right next step for interested prospects, from a service page to email, WhatsApp or a booked call, without creating a confusing enquiry journey."
 ---
 
+<p class="clinic-anonymous-note">All submissions to The Clarity Clinic are anonymous.</p>
+
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
-  <h2 id="clinic-letter-title">Subject: I get interest in my posts, but I am not sure where to send people next</h2>
-  <div class="clinic-letter__body">
-    <p>Hey Clarity Clinic,</p>
-<p>When I share something about my services, people sometimes reply with questions or ask me to send them more information. I usually tell them to DM me, but then I end up having long conversations in my inbox, repeating the same explanations and trying to work out whether the person is actually interested in becoming a client.</p>
-<p>I have considered sending people straight to WhatsApp, asking them to book a call or directing them to my website, but I am not sure what makes the most sense. I do not want to make it difficult for someone who is genuinely interested, but I also do not want to spend hours chatting with people who are only browsing or looking for free advice.</p>
-<p>My services can require a bit of explanation, so I worry that sending someone to a booking link too early might put them off. At the same time, keeping everything in DMs does not feel like a proper process.</p>
-<p>How do I decide what the next step should be after someone shows interest in my content?</p>
-<p>Regards,<br>[Name]</p>
-  </div>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · THE READER'S QUESTION</p>
+  <h2 id="clinic-letter-title">“Where should I send people when they show interest in my services?”</h2>
+  <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
+  <blockquote>
+    <p>When I post about my services, people sometimes reply asking for more information. I usually tell them to DM me, but that often turns into a long back-and-forth where I'm explaining the same things and trying to figure out whether they're actually interested in becoming a client.</p>\n    <p>I've thought about sending people to WhatsApp, my website or a booking link instead, but I'm not sure what makes the most sense. I don't want to make it difficult for someone who is genuinely interested, but I also can't keep spending hours chatting with people who are only looking for free advice.</p>\n    <p>My work sometimes needs a bit of explanation, so I'm worried that sending someone straight to a booking page might feel too abrupt. How do I decide what the next step should be after someone shows interest, without making the process complicated for either of us?</p>
+  </blockquote>
+  <p class="clinic-letter__signature">— A service-based founder trying to make the enquiry process less exhausting.</p>
 </aside>
 
 ## Janet says
