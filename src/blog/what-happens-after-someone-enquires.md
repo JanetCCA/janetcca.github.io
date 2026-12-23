@@ -6,6 +6,7 @@ date: 2026-11-20T09:00:00+03:00
 excerpt: "An enquiry is the start of a conversation, not a completed sale. A simple, respectful follow-up process keeps good-fit opportunities from fading away."
 category: Content to clients
 series: Inside the Growth System
+pillar: "Sustainable Marketing Systems"
 post_tags:
   - "client experience"
   - "client acquisition"

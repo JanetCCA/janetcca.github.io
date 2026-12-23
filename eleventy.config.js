@@ -18,6 +18,24 @@ export function isLive(data, now = new Date()) {
   return d.getTime() <= now.getTime();
 }
 
+/** When a post last changed: its "Updated" date if that is after publishing and not in the future. */
+export function modified(data, date, now = new Date()) {
+  const d = new Date(date), u = data && data.updated ? new Date(data.updated) : null;
+  return u && !Number.isNaN(u.getTime()) && u > d && u <= now ? u : d;
+}
+
+/** Home > section > page, for search engines. Returns null for top-level pages. */
+const SECTIONS = { blog: "Blog", "case-studies": "Results", work: "Work with us", learn: "Learn with us", speaking: "Speaking" };
+export function crumbs(url, name, base) {
+  const parts = String(url || "").split("/").filter(Boolean);
+  if (parts.length < 2 || !SECTIONS[parts[0]] || !name) return null;
+  if (parts[0] === "blog" && (parts[1] === "page" || parts[1] === "series")) return null; // series pages carry their own
+  const root = String(base || "").replace(/\/$/, "");
+  const list = [["Home", "/"], [SECTIONS[parts[0]], `/${parts[0]}/`], [String(name).split(" | ")[0], url]];
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: list.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: root + u })) };
+}
+
 const slugify = (s) =>
   String(s || "")
     .normalize("NFKD")
@@ -133,6 +151,18 @@ export default function (eleventyConfig) {
     }));
   });
 
+  // CCA's five focus areas (set under Pages → Focus areas). Each lists its live articles and case studies.
+  eleventyConfig.addCollection("pillarList", (api) => {
+    let defs = [];
+    try { defs = JSON.parse(readFileSync("src/_data/pillars.json", "utf8")).pillars || []; } catch (e) { defs = []; }
+    const posts = api.getFilteredByGlob("src/blog/*.md").filter((p) => isLive(p.data, BUILD_TIME));
+    return defs.filter((d) => d && d.name).map((d) => ({
+      ...d,
+      slug: d.slug || slugify(d.name),
+      posts: posts.filter((p) => (p.data.pillar || "").trim() === d.name).sort((a, b) => b.date - a.date),
+    })).filter((d) => d.posts.length);
+  });
+
   eleventyConfig.addCollection("postTags", (api) => {
     const map = new Map();
     api.getFilteredByGlob("src/blog/*.md")
@@ -210,20 +240,30 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("related", (posts, current, n = 3) => {
     if (!current || !posts) return [];
     const cat = (current.data.category || "").trim();
+    const pillar = (current.data.pillar || "").trim();
     const tags = new Set((current.data.post_tags || []).map((t) => slugify(t)));
-    return posts
-      .filter((p) => p.url !== current.url)
+    // Articles chosen by hand in the editor come first; the rest are matched automatically.
+    const picks = (current.data.related_posts || []).map((s) => String(s || "").trim());
+    const chosen = picks.map((s) => posts.find((p) => p.fileSlug === s && p.url !== current.url)).filter(Boolean);
+    const auto = posts
+      .filter((p) => p.url !== current.url && !chosen.includes(p))
       .map((p) => {
         let score = 0;
         if (cat && (p.data.category || "").trim() === cat) score += 2;
+        if (pillar && (p.data.pillar || "").trim() === pillar) score += 2;
         (p.data.post_tags || []).forEach((t) => { if (tags.has(slugify(t))) score += 1; });
         return { p, score };
       })
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score || b.p.date - a.p.date)
-      .slice(0, n)
       .map((x) => x.p);
+    return [...chosen, ...auto].slice(0, n);
   });
+  // The date a post last changed: its "Updated" date when that is later than its publish date.
+  eleventyConfig.addFilter("lastChanged", (p) => modified(p.data, p.date));
+  eleventyConfig.addFilter("newest", (posts) =>
+    (posts || []).reduce((m, p) => { const d = modified(p.data, p.date); return !m || d > m ? d : m; }, null));
+  eleventyConfig.addFilter("crumbs", crumbs);
   eleventyConfig.addFilter("upcoming", (items) => {
     const now = BUILD_TIME.getTime();
     return (items || [])
@@ -315,7 +355,7 @@ export default function (eleventyConfig) {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     markdownTemplateEngine: false, // post text is never run as code
     htmlTemplateEngine: "njk",
-    templateFormats: ["njk", "md"],
+    templateFormats: ["njk", "md", "11ty.js"],
   };
 }
 

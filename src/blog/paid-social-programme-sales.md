@@ -5,6 +5,7 @@ status: published
 date: 2026-06-14T09:00:00+03:00
 excerpt: "A Meta ad plan brought 24 purchases and a 6.00x return on ad spend in 14 days for a leadership development consultancy."
 show_toc: true
+pillar: "Leads & Client Conversion"
 post_tags:
   - "paid advertising"
   - "case study"

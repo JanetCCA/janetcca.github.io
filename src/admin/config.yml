@@ -263,6 +263,28 @@ collections:
         search_fields: ["series.*.name"]
         display_fields: ["series.*.name"]
         hint: "Which recurring series this article belongs to. Manage the list under Pages → Blog series."
+      - name: pillar
+        label: Focus area
+        widget: relation
+        required: false
+        collection: pages
+        file: pillars
+        value_field: "pillars.*.name"
+        search_fields: ["pillars.*.name"]
+        display_fields: ["pillars.*.name"]
+        hint: "Which of CCA's five focus areas this article supports."
+      - { name: updated, label: Updated on, widget: datetime, required: false, format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Only fill this in after a real change to a live article. Readers and Google will see it." }
+      - name: related_posts
+        label: Related articles (optional)
+        widget: relation
+        required: false
+        multiple: true
+        max: 3
+        collection: blog
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        hint: "Pick up to three. Leave empty and the site chooses for you."
       - name: author
         label: Author
         widget: relation
@@ -304,6 +326,7 @@ collections:
           - { name: seo_title, label: Search title, widget: string, required: false, hint: "Optional. About 60 characters. The post title is used if empty." }
           - { name: seo_description, label: Search description, widget: text, required: false, hint: "Optional. About 150 characters. The short summary is used if empty." }
           - { name: share_image, label: Social share image, widget: image, required: false, hint: "Optional. 1200 × 630 works best. The featured image is used if empty." }
+          - { name: canonical_url, label: Original web address, widget: string, required: false, hint: "Leave empty. Only for an article first published on another website: paste its full address there." }
 
   - name: programmes
     label: Programmes and masterclasses
@@ -715,6 +738,23 @@ collections:
               - { name: name, label: Series name, widget: string, hint: "Exactly as you want it shown. Posts match on this name." }
               - { name: slug, label: Web address ending, widget: string, hint: "Lower-case, with dashes. Example: the-visibility-edit" }
               - { name: description, label: Short description, widget: text }
+              - { name: day, label: Day, widget: string, required: false, hint: "For example: Mondays. Leave empty if there is no set day." }
+
+      - name: pillars
+        label: Focus areas
+        file: src/_data/pillars.json
+        fields:
+          - { name: heading, label: Heading on the Blog page, widget: string }
+          - name: pillars
+            label: Focus areas
+            widget: list
+            summary: "{{name}}"
+            hint: "CCA's five content pillars. Articles match on the exact name."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: slug, label: Web address ending, widget: string }
+              - { name: description, label: Short description, widget: text }
+              - { name: services, label: Related services (web address endings), widget: list, required: false }
 
       - name: contact
         label: Contact

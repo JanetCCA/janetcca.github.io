@@ -6,6 +6,7 @@ date: 2026-05-12T09:00:00+03:00
 excerpt: "Getting more clients online is not simply about posting more often. Build a clear path that helps the right people discover your expertise, understand your offer and feel confident enquiring."
 category: Content to clients
 series: The Visibility Edit
+pillar: "Leads & Client Conversion"
 post_tags:
   - client acquisition
   - how to get more clients

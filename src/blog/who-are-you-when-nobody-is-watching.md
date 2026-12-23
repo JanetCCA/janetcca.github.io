@@ -5,6 +5,7 @@ status: published
 date: 2026-12-20T22:45:00+03:00
 excerpt: "A client asks you to cross a line. A valuable opportunity comes with uncomfortable conditions. Someone misrepresents your work. How do you protect the reputation you have worked hard to build? Joseph's story in the Bible offers a useful perspective."
 series: The Biblical Blueprint
+pillar: "Visibility & Positioning"
 post_tags:
   - professional reputation
   - business integrity

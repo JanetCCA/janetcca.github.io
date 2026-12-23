@@ -6,6 +6,7 @@ date: 2026-10-11T09:00:00+03:00
 excerpt: "Viral views can create opportunity, but attention alone does not pay the bills. Learn how to identify the right audience, choose a revenue model and build a clear path from content to income."
 category: Content to clients
 series: The Clarity Clinic
+pillar: "Business Growth & Opportunities"
 post_tags:
   - The Clarity Clinic
   - monetising content

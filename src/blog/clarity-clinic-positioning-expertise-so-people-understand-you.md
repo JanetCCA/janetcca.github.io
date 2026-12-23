@@ -9,6 +9,7 @@ featured_alt: "A clear optical lens catching warm light, a visual metaphor for b
 featured_caption: "A clearer view changes the next step."
 category: Visibility & Positioning
 series: The Clarity Clinic
+pillar: "Visibility & Positioning"
 post_tags:
   - The Clarity Clinic
   - positioning

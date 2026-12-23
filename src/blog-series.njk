@@ -4,6 +4,7 @@ pagination:
   data: collections.seriesList
   size: 1
   alias: s
+  addAllPagesToCollections: true
 permalink: "/blog/series/{{ s.slug }}/"
 cms_entry: "#/collections/pages/entries/blogseries"
 ---
@@ -34,7 +35,7 @@ cms_entry: "#/collections/pages/entries/blogseries"
     <p class="meta"><a href="/blog/#series-h">&larr; All series</a></p>
     <h1>{{ s.name }}</h1>
     <p class="lead">{{ s.description }}</p>
-    <p class="meta"><span>{% if s.posts.length %}{{ s.posts.length }} article{% if s.posts.length != 1 %}s{% endif %}{% else %}First edition coming soon{% endif %}</span></p>
+    <p class="meta">{% if s.day %}<span>{{ s.day }}</span>{% endif %}<span>{% if s.posts.length %}{{ s.posts.length }} article{% if s.posts.length != 1 %}s{% endif %}{% else %}First edition coming soon{% endif %}</span></p>
   </div>
 </section>
 <div class="wrap" style="padding-bottom:64px">
@@ -42,7 +43,7 @@ cms_entry: "#/collections/pages/entries/blogseries"
   <h2 class="sec">More series</h2>
   <ul class="series-grid">
     {%- for o in collections.seriesList %}{% if o.slug != s.slug %}
-    <li><a class="series-card" href="/blog/series/{{ o.slug }}/"><h3>{{ o.name }}</h3><p>{{ o.description }}</p></a></li>
+    <li><a class="series-card" href="/blog/series/{{ o.slug }}/">{% if o.day %}<p class="series-card__day">{{ o.day }}</p>{% endif %}<h3>{{ o.name }}</h3><p>{{ o.description }}</p></a></li>
     {%- endif %}{% endfor %}
   </ul>
 </div>

@@ -21,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      fresh: ${{ steps.fresh.outputs.urls }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,6 +30,16 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      # Which pages are new or newly dated since the site was last published (for example a scheduled article).
+      - id: fresh
+        run: |
+          list() { grep -o '<loc>[^<]*</loc>\(<lastmod>[^<]*\)\?' "$1" | sort; }
+          urls=""
+          if curl -fsS https://confidentcreatoracademy.com/sitemap.xml -o live.xml; then
+            list live.xml > live.txt; list _site/sitemap.xml > next.txt
+            urls=$(comm -13 live.txt next.txt | sed 's/<loc>//; s/<\/loc>.*//' | tr '\n' ' ')
+          fi
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
@@ -42,16 +54,24 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Tell Bing (which also feeds ChatGPT search) and other IndexNow engines about every page.
-  # Runs only after an edit is saved, not on the hourly rebuild.
+  # Tell Bing (which also feeds other search tools) and other IndexNow engines.
+  # After an edit is saved: every page. On the hourly rebuild: only pages that have just gone live or changed.
   notify-search:
-    needs: deploy
-    if: github.event_name == 'push'
+    needs: [build, deploy]
+    if: github.event_name == 'push' || needs.build.outputs.fresh != ''
     runs-on: ubuntu-latest
     steps:
-      - name: Send the sitemap to IndexNow
+      - name: Send pages to IndexNow
+        env:
+          FRESH: ${{ needs.build.outputs.fresh }}
+          EVENT: ${{ github.event_name }}
         run: |
           sleep 30
-          urls=$(curl -fsS https://confidentcreatoracademy.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | head -n 1000 | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          if [ "$EVENT" = "push" ]; then
+            list=$(curl -fsS https://confidentcreatoracademy.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | head -n 1000)
+          else
+            list=$(printf '%s' "$FRESH" | tr ' ' '\n')
+          fi
+          urls=$(printf '%s\n' "$list" | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
             -d "{\"host\":\"confidentcreatoracademy.com\",\"key\":\"29de36f8fac8bb53356bab07a240675c\",\"keyLocation\":\"https://confidentcreatoracademy.com/29de36f8fac8bb53356bab07a240675c.txt\",\"urlList\":$urls}" -o /dev/null -w 'IndexNow answered %{http_code}\n' || echo "IndexNow did not answer; the site is still live."

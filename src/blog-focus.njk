@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.pillarList
+  size: 1
+  alias: pl
+  addAllPagesToCollections: true
+permalink: "/blog/focus/{{ pl.slug }}/"
+eleventyComputed:
+  title: "{{ pl.name | safe }}"
+  seo_description: "{{ pl.description | safe }} Articles and case studies from {{ site.name | safe }}."
+cms_entry: "#/collections/pages/entries/pillars"
+---
+{%- set posts = pl.posts %}
+<section class="page-top page-top--film" data-bgvid="blog"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>{{ pl.name }}</h1><p class="lead">{{ pl.description }}</p></div></section>
+<div class="wrap" style="padding-top:28px;padding-bottom:64px">
+  <nav class="filters" aria-label="Focus areas">
+    {%- for o in collections.pillarList %}<a class="pill" href="/blog/focus/{{ o.slug }}/"{% if o.slug == pl.slug %} aria-current="page"{% endif %}>{{ o.name }}</a>{% endfor %}
+  </nav>
+  {%- include "partials/post-list.njk" %}
+  {%- if pl.services and pl.services.length %}
+  <h2 class="sec" style="margin-top:40px">Get help with this</h2>
+  <ul class="stack">
+    {%- for slug in pl.services %}{% for svc in services %}{% if svc.slug == slug %}
+    <li><a class="row" href="/work/{{ svc.slug }}/"><div><h3>{{ svc.name }}</h3><p>{{ svc.lead }}</p></div></a></li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+  {%- endif %}
+</div>

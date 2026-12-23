@@ -6,6 +6,7 @@ date: 2026-11-27T09:00:00+03:00
 excerpt: A practical buying-process audit for service businesses. Review offer clarity, scope, timelines, payment and next steps to reduce avoidable friction.
 category: Content to clients
 series: Inside the Growth System
+pillar: "Sustainable Marketing Systems"
 post_tags:
   - "client acquisition"
   - "client experience"

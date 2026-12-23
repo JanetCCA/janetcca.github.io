@@ -1,6 +1,9 @@
+# Search engines and AI search assistants are welcome to read every public page.
+# Private pages carry their own "do not list" instruction, which crawlers must be able to read.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
 User-agent: *
 Disallow: /admin/
-Disallow: /studio/
-Disallow: /account/
-Disallow: /dashboard/
+
 Sitemap: https://confidentcreatoracademy.com/sitemap.xml

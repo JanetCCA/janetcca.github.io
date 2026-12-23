@@ -8,22 +8,26 @@
     {
       "name": "The Visibility Edit",
       "slug": "the-visibility-edit",
-      "description": "A CCA series about making your online presence clearer, more intentional and more useful to the people you want to reach."
+      "description": "A CCA series about making your online presence clearer, more intentional and more useful to the people you want to reach.",
+      "day": "Mondays"
     },
     {
       "name": "Inside the Growth System",
       "slug": "inside-the-growth-system",
-      "description": "A CCA series exploring the practical systems behind visibility, enquiries and sustainable client acquisition."
+      "description": "A CCA series exploring the practical systems behind visibility, enquiries and sustainable client acquisition.",
+      "day": "Fridays"
     },
     {
       "name": "The AI Marketing Brief",
       "slug": "the-ai-marketing-brief",
-      "description": "A CCA series exploring practical ways to use AI to make marketing more thoughtful, efficient and effective."
+      "description": "A CCA series exploring practical ways to use AI to make marketing more thoughtful, efficient and effective.",
+      "day": "Wednesdays"
     },
     {
       "name": "The Biblical Blueprint",
       "slug": "the-biblical-blueprint",
-      "description": "A CCA series exploring faith, life, leadership and growth through thoughtful reflections grounded in Scripture."
+      "description": "A CCA series exploring faith, life, leadership and growth through thoughtful reflections grounded in Scripture.",
+      "day": "Sundays"
     }
   ]
 }

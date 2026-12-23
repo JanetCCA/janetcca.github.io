@@ -5,6 +5,7 @@ status: published
 date: 2026-07-29T09:00:00+03:00
 excerpt: "Over 90 days, a structured Instagram strategy reached 126,400 accounts and grew a brand strategist's following by 38%."
 show_toc: true
+pillar: "Visibility & Positioning"
 post_tags:
   - "social media"
   - "positioning"

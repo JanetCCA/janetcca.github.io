@@ -1,5 +1,5 @@
 // Settings shared by every blog post. You never need to edit this file.
-import { isLive } from "../../eleventy.config.js";
+import { isLive, modified } from "../../eleventy.config.js";
 
 // The article's own opening, as plain text, for search results when no summary was written.
 function opening(d, max = 158) {
@@ -23,6 +23,8 @@ export default {
     seo_description: (d) => (d.seo && d.seo.seo_description) || d.seo_description || d.excerpt || opening(d),
     share_image: (d) => (d.seo && d.seo.share_image) || d.share_image || d.featured_image || "",
     published_iso: (d) => (d.page && d.page.date ? new Date(d.page.date).toISOString() : ""),
+    modified_iso: (d) => (d.page && d.page.date ? modified(d, d.page.date).toISOString() : ""),
+    canonical_url: (d) => (d.seo && d.seo.canonical_url) || "",
     cms_entry: (d) => (d.page ? `#/collections/blog/entries/${d.page.fileSlug}` : ""),
     jsonld: (d) => ({
       "@context": "https://schema.org",
@@ -32,12 +34,14 @@ export default {
       keywords: (d.post_tags && d.post_tags.length) ? d.post_tags.join(", ") : undefined,
       inLanguage: "en-KE",
       datePublished: d.page && d.page.date ? new Date(d.page.date).toISOString() : undefined,
+      dateModified: d.page && d.page.date ? modified(d, d.page.date).toISOString() : undefined,
+      ...(d.pillar ? { about: { "@type": "Thing", name: d.pillar } } : {}),
       ...(d.series ? { isPartOf: { "@type": "CreativeWorkSeries", name: d.series } } : {}),
       ...(d.category ? { articleSection: d.category } : {}),
       author: (d.author && d.author !== (d.founder && d.founder.name))
         ? { "@type": "Person", name: d.author }
-        : { "@type": "Person", name: (d.founder && d.founder.name) || d.site.founder, url: new URL("/#founder", d.site.url).href },
-      publisher: { "@type": "Organization", name: d.site.name, url: d.site.url },
+        : { "@type": "Person", "@id": `${d.site.url}/#founder`, name: (d.founder && d.founder.name) || d.site.founder, jobTitle: "Founder and CEO of Confident Creator Academy (CCA)", url: `${d.site.url}/about/` },
+      publisher: { "@type": "Organization", "@id": `${d.site.url}/#org`, name: d.site.name, url: `${d.site.url}/`, logo: { "@type": "ImageObject", url: `${d.site.url}/assets/img/cca-logo-light.png` } },
       image: new URL((d.seo && d.seo.share_image) || d.featured_image || `/assets/og/${(d.page.url || "/").replace(/^\/|\/$/g, "").replace(/\//g, "-")}.png`, d.site.url).href,
       mainEntityOfPage: d.page && d.page.url ? new URL(d.page.url, d.site.url).href : undefined,
     }),

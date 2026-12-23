@@ -9,6 +9,7 @@ featured_alt: "A clear optical lens catching warm light, a visual metaphor for b
 featured_caption: "A clearer view changes the next step."
 category: Authority Content & Strategy
 series: The Clarity Clinic
+pillar: "Authority Content & Strategy"
 post_tags:
   - The Clarity Clinic
   - engagement

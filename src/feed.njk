@@ -3,19 +3,30 @@ permalink: /feed.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>{{ site.name }}</title>
   <link>{{ site.url }}/blog/</link>
   <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
   <description>{{ blog.seo_description }}</description>
   <language>en</language>
+  {%- set latest = collections.posts | newest %}
+  {%- if latest %}
+  <lastBuildDate>{{ latest | rfc822 }}</lastBuildDate>
+  {%- endif %}
   {%- for p in collections.posts | head(20) %}
   <item>
     <title>{{ p.data.title }}</title>
     <link>{{ p.url | absUrl(site.url) }}</link>
-    <guid>{{ p.url | absUrl(site.url) }}</guid>
+    <guid isPermaLink="true">{{ p.url | absUrl(site.url) }}</guid>
     <pubDate>{{ p.date | rfc822 }}</pubDate>
+    <dc:creator>{{ p.data.author or founder.name }}</dc:creator>
+    {%- if p.data.series %}
+    <category>{{ p.data.series }}</category>
+    {%- endif %}
+    {%- if p.data.pillar %}
+    <category>{{ p.data.pillar }}</category>
+    {%- endif %}
     <description>{{ p | excerpt }}</description>
   </item>
   {%- endfor %}

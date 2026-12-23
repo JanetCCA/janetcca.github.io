@@ -5,6 +5,7 @@ status: published
 date: 2026-12-17T08:00:00+03:00
 excerpt: "You can be skilled, well liked and encouraged by everyone you know, and still have no new clients. Here is why, and what to do differently in 2027."
 category: Content to clients
+pillar: "Visibility & Positioning"
 post_tags:
   - "content strategy"
   - "client acquisition"

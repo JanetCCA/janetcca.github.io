@@ -6,12 +6,13 @@ eleventyExcludeFromCollections: true
 
 > {{ home.seo_description | safe }}
 
-{{ site.name }} (CCA) is based in {{ site.location }}. It is led by its founder, {{ founder.name }} ({{ founder.role | safe }}). {{ founder.bio | safe }}
+{{ site.name }} (CCA) is based in {{ site.location }}. It is led by {{ founder.name }}, Founder and CEO of Confident Creator Academy (CCA). {{ founder.bio | safe }}
 
 Contact: {{ site.contact.email }}
 
 ## Main pages
 
+- [About CCA]({{ site.url }}/about/): who we are, who we help and who leads the Academy
 - [Home]({{ site.url }}/): who CCA helps and what it offers
 - [Work with us]({{ site.url }}/work/): speaking, moderating, training, consulting and coaching
 - [Speaking & Media Kit]({{ site.url }}/speaking/): topics, formats and booking for events
@@ -19,6 +20,21 @@ Contact: {{ site.contact.email }}
 - [Results]({{ site.url }}/case-studies/): case studies with real campaign numbers
 - [Blog]({{ site.url }}/blog/): articles on positioning, content and turning attention into clients
 - [Contact]({{ site.url }}/contact/)
+
+## Services
+{%- for s in services %}
+- [{{ s.name | safe }}]({{ site.url }}/work/{{ s.slug }}/): {{ s.seo | safe }}
+{%- endfor %}
+
+## Weekly series
+{%- for s in collections.seriesList %}
+- [{{ s.name | safe }}]({{ site.url }}/blog/series/{{ s.slug }}/){% if s.day %} ({{ s.day }}){% endif %}: {{ s.description | safe }}
+{%- endfor %}
+
+## Focus areas
+{%- for p in collections.pillarList %}
+- [{{ p.name | safe }}]({{ site.url }}/blog/focus/{{ p.slug }}/): {{ p.description | safe }}
+{%- endfor %}
 
 ## Articles and case studies
 {%- for post in collections.posts %}

@@ -4,10 +4,13 @@ pagination:
   data: collections.postCategories
   size: 1
   alias: cat
+  addAllPagesToCollections: true
 permalink: "/blog/category/{{ cat.slug }}/"
 eleventyComputed:
   title: "{{ cat.name | safe }}"
   seo_description: "Articles on {{ cat.name | safe }} from {{ site.name | safe }}."
+  # A category that shares its name with a focus area points search engines to the fuller focus page.
+  canonical_url: "{% for pl in collections.pillarList %}{% if pl.slug == cat.slug %}{{ site.url }}/blog/focus/{{ pl.slug }}/{% endif %}{% endfor %}"
 ---
 {%- set posts = cat.posts %}
 <section class="page-top page-top--film" data-bgvid="blog"><div class="wrap"><p class="meta"><a href="/blog/">All articles</a></p><h1>{{ cat.name }}</h1></div></section>

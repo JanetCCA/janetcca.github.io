@@ -3,6 +3,7 @@ title: "Keep It Simple, Stupid: The Marketing Lesson I Learned Before I Knew It 
 kind: article
 status: published
 date: 2026-12-17T09:00:00+03:00
+pillar: "Sustainable Marketing Systems"
 post_tags:
   - "simplicity"
   - "positioning"

@@ -1,0 +1,50 @@
+{
+  "heading": "Browse by focus area",
+  "pillars": [
+    {
+      "name": "Visibility & Positioning",
+      "slug": "visibility-positioning",
+      "description": "Help the right people find you, understand what you do and remember you for it.",
+      "services": [
+        "one-to-one-strategy-consultation",
+        "speaking"
+      ]
+    },
+    {
+      "name": "Authority Content & Strategy",
+      "slug": "authority-content-strategy",
+      "description": "Plan and create content that shows how you think and why your expertise matters.",
+      "services": [
+        "digital-marketing-strategy-development",
+        "team-training-and-workshops"
+      ]
+    },
+    {
+      "name": "Leads & Client Conversion",
+      "slug": "leads-client-conversion",
+      "description": "Turn attention into enquiries, and enquiries into clients who are a good fit.",
+      "services": [
+        "digital-marketing-audit",
+        "one-to-one-strategy-consultation"
+      ]
+    },
+    {
+      "name": "Sustainable Marketing Systems",
+      "slug": "sustainable-marketing-systems",
+      "description": "Build simple, repeatable ways of working so your marketing does not depend on constant effort.",
+      "services": [
+        "digital-marketing-strategy-development",
+        "digital-marketing-audit"
+      ]
+    },
+    {
+      "name": "Business Growth & Opportunities",
+      "slug": "business-growth-opportunities",
+      "description": "Make steady decisions, follow through and be ready for the opportunities you want.",
+      "services": [
+        "coaching",
+        "one-to-one-strategy-consultation"
+      ]
+    }
+  ]
+}

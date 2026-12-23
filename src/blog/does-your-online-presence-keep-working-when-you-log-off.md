@@ -6,6 +6,7 @@ date: 2026-11-23T09:00:00+03:00
 excerpt: "A potential client finds you at 10:30 p.m. and you are offline. Can they still understand your offer and find the next step?"
 category: Positioning and personal branding
 series: The Visibility Edit
+pillar: "Visibility & Positioning"
 post_tags:
   - "positioning"
   - "client acquisition"

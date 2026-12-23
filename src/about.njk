@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: /about/
+seo_title: "About Confident Creator Academy (CCA) and Janet Gathuru"
+seo_description: "Confident Creator Academy (CCA) in Nairobi helps professionals, consultants and founders turn their expertise into visible authority online. Meet Janet Gathuru, Founder and CEO."
+cms_entry: "#/singletons/founder"
+---
+<section class="page-top page-top--film" data-bgvid="work">
+  <div class="wrap">
+    <h1>About CCA.</h1>
+    <p class="lead">{{ home.hero.text }}</p>
+  </div>
+</section>
+<section class="wrap section--tight" aria-labelledby="ab-lead">
+  <div class="cols">
+    <div>
+      <h2 class="sec" id="ab-lead">Who leads CCA</h2>
+      <p><b>{{ founder.name }}</b><br>Founder and CEO of Confident Creator Academy (CCA)</p>
+      <p>{{ founder.bio }}</p>
+      {%- if founder.bio_2 %}<p>{{ founder.bio_2 }}</p>{% endif %}
+      <ul class="pill-list" aria-label="Areas of expertise">{% for e in founder.expertise %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {%- if founder.photo %}
+    <div class="founder__img"><img src="{{ founder.photo }}" alt="{{ founder.photo_alt }}" width="1000" height="666"></div>
+    {%- endif %}
+  </div>
+</section>
+<section class="wrap section--tight" aria-labelledby="ab-how">
+  <h2 class="sec" id="ab-how">How we help</h2>
+  <ul class="stack">
+    {%- for d in home.desks | liveLinks(collections.posts.length, resources.items.length, "title") %}
+    <li><a class="row" href="{{ d.url }}"><div><h3>{{ d.title }}</h3><p>{{ d.text }}</p></div></a></li>
+    {%- endfor %}
+    <li><a class="row" href="/case-studies/"><div><h3>Results</h3><p>{{ results.intro }}</p></div></a></li>
+  </ul>
+</section>
+<section class="wrap section--tight" aria-labelledby="ab-focus" style="padding-bottom:64px">
+  <h2 class="sec" id="ab-focus">What we write and teach about</h2>
+  <ul class="stack">
+    {%- for pl in collections.pillarList %}
+    <li><a class="row" href="/blog/focus/{{ pl.slug }}/"><div><h3>{{ pl.name }}</h3><p>{{ pl.description }}</p></div></a></li>
+    {%- endfor %}
+  </ul>
+  <div class="btns" style="margin-top:26px"><a class="btn" href="/contact/">Contact us</a><a class="btn btn--ghost" href="/start/">See every way to work with us</a></div>
+</section>

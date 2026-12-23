@@ -3,6 +3,7 @@ title: "The 80/20 Rule: Why a Few Things Often Drive Most of Your Results"
 kind: article
 status: published
 date: 2026-12-17T09:00:00+03:00
+pillar: "Sustainable Marketing Systems"
 post_tags:
   - "simplicity"
   - "productivity"

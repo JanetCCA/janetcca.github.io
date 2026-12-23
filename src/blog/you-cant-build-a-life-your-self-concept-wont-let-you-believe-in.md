@@ -6,6 +6,7 @@ date: 2026-12-21T09:00:00+03:00
 excerpt: "For coaches, consultants, trainers and service-based business owners who have the expertise to grow but still struggle with self-doubt, visibility and putting themselves out there."
 category: Personal growth & faith
 series: The Biblical Blueprint
+pillar: "Business Growth & Opportunities"
 post_tags:
   - The Biblical Blueprint
   - business mindset

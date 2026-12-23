@@ -4,11 +4,12 @@ pagination:
   data: collections.articles
   size: 10
   alias: posts
+  addAllPagesToCollections: true
   generatePageOnEmptyData: true
 permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 eleventyComputed:
-  seo_title: "{{ blog.seo_title | safe }}"
-  seo_description: "Explore CCA's editorial series, practical guides and The Clarity Clinic answers on visibility, content, clients, business growth, AI in marketing and more. Useful reading for professionals, creators and founders."
+  seo_title: "{{ blog.seo_title | safe }}{% if pagination.pageNumber > 0 %} | Page {{ pagination.pageNumber + 1 }}{% endif %}"
+  seo_description: "Explore CCA's editorial series, practical guides and The Clarity Clinic answers on visibility, content, clients, business growth, AI in marketing and more.{% if pagination.pageNumber > 0 %} Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}.{% endif %} Useful reading for professionals, creators and founders."
 cms_entry: "#/collections/blog"
 ---
 <section class="page-top page-top--film" data-bgvid="blog">
@@ -24,7 +25,7 @@ cms_entry: "#/collections/blog"
     <ul class="series-grid">
       {%- for s in collections.seriesList %}
       <li><a class="series-card" href="/blog/series/{{ s.slug }}/">
-        <h3>{{ s.name }}</h3>
+        {% if s.day %}<p class="series-card__day">{{ s.day }}</p>{% endif %}<h3>{{ s.name }}</h3>
         <p>{{ s.description }}</p>
         <span class="series-card__n">{% if s.posts.length %}{{ s.posts.length }} article{% if s.posts.length != 1 %}s{% endif %}{% else %}First edition coming soon{% endif %}</span>
       </a></li>
@@ -32,11 +33,19 @@ cms_entry: "#/collections/blog"
     </ul>
   </section>
   {%- endif %}
+  {%- if pagination.pageNumber == 0 and collections.pillarList.length %}
+  <section aria-labelledby="focus-h">
+    <h2 class="sec" id="focus-h">{{ pillars.heading }}</h2>
+    <nav class="filters" aria-label="Focus areas">
+      {%- for pl in collections.pillarList %}<a class="pill" href="/blog/focus/{{ pl.slug }}/">{{ pl.name }}</a>{% endfor %}
+    </nav>
+  </section>
+  {%- endif %}
   <h2 class="sec">{{ blog.latest_heading or "Latest articles" }}</h2>
   {%- if collections.postCategories.length > 1 %}
   <nav class="filters" aria-label="Categories">
     <a class="pill" href="/blog/" aria-current="page">All</a>
-    {%- for c in collections.postCategories %}<a class="pill" href="/blog/category/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}
+    {%- for c in collections.postCategories %}{% set twin = false %}{% for pl in collections.pillarList %}{% if pl.slug == c.slug %}{% set twin = true %}{% endif %}{% endfor %}{% if not twin %}<a class="pill" href="/blog/category/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}
   </nav>
   {%- endif %}
   {%- include "partials/post-list.njk" %}

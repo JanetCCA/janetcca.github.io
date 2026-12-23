@@ -4,7 +4,18 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for p in collections.all %}{% if p.url and not p.url.endsWith(".xml") and not p.url.endsWith(".txt") and p.url != "/404.html" and not p.url.startsWith("/admin") and not p.url.startsWith("/assets") and not p.url.startsWith("/studio") and not p.url.startsWith("/account") and not p.url.startsWith("/dashboard") and not p.data.noindex %}
-  <url><loc>{{ p.url | absUrl(site.url) }}</loc><lastmod>{{ p.date | isoDate }}</lastmod></url>
+{#- Articles carry the date they last changed; list pages carry the date of their newest article.
+    Other pages have no date, because a wrong date is worse than none. -#}
+{%- for p in collections.all %}{% if p.url and p.url.endsWith("/") and not p.data.noindex and not p.data.canonical_url and not p.url.startsWith("/blog/tag/") and not p.url.startsWith("/admin") %}
+{%- set when = null %}
+{%- if p.url.startsWith("/blog/series/") %}{% set when = p.data.s.posts | newest %}
+{%- elif p.url.startsWith("/blog/focus/") %}{% set when = p.data.pl.posts | newest %}
+{%- elif p.url.startsWith("/blog/category/") %}{% set when = p.data.cat.posts | newest %}
+{%- elif p.url == "/blog/" %}{% set when = collections.articles | newest %}
+{%- elif p.data.published_iso %}{% set when = p | lastChanged %}{% endif %}
+  <url><loc>{{ p.url | absUrl(site.url) }}</loc>{% if when %}<lastmod>{{ when | isoDate }}</lastmod>{% endif %}</url>
 {%- endif %}{% endfor %}
+{%- for p in collections.programmes %}
+  <url><loc>{{ site.url }}/learn/{{ p.slug }}/</loc></url>
+{%- endfor %}
 </urlset>

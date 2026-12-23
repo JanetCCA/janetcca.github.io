@@ -36,6 +36,9 @@ The draft *How to write a post* shows every block.
 GitHub Pages hosts the site for free. Every save, and once an hour for scheduled posts,
 GitHub rebuilds it (see the **Actions** tab). The domain's DNS is at Hostinger.
 
+## Search and measurement
+What we count, and how to use Google Search Console and Bing, is in `docs/search-and-measurement.md`.
+
 ## Good to know
 - This repository is public, so a saved draft can be read on GitHub even though it is
   hidden on the website. A paid GitHub plan makes the repository private.

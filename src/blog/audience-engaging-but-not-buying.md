@@ -6,6 +6,7 @@ date: 2026-11-16T09:00:00+03:00
 excerpt: "Likes, saves and comments show that something resonated. They do not show that someone understands your offer, trusts you or knows how to enquire."
 category: Content to clients
 series: The Visibility Edit
+pillar: "Leads & Client Conversion"
 post_tags:
   - "positioning"
   - "client acquisition"

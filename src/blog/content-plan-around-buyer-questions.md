@@ -6,6 +6,7 @@ date: 2026-11-25T09:00:00+03:00
 excerpt: "A full content calendar can still leave key questions unanswered. Six buyer questions, and a prompt, to plan content that helps people decide."
 category: AI in digital marketing
 series: The AI Marketing Brief
+pillar: "Authority Content & Strategy"
 post_tags:
   - "content strategy"
   - "AI in marketing"

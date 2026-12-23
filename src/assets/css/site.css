@@ -1796,3 +1796,7 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
     margin: 0 0 8px !important;
   }
 }
+
+/* Series day label */
+.series-card__day { margin: 0; font-size: .95rem; font-weight: 700; color: var(--c-brown); }
+[data-theme="dark"] .series-card__day { color: var(--c-peach); }

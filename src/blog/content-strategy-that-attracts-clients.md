@@ -6,6 +6,7 @@ date: 2026-07-07T09:00:00+03:00
 excerpt: "A useful content strategy starts with your audience and business objectives, not a list of post ideas. Learn how to plan content that attracts, educates, builds trust and creates a path to enquiry."
 category: Content strategy
 series: The Visibility Edit
+pillar: "Authority Content & Strategy"
 post_tags:
   - content strategy
   - content marketing

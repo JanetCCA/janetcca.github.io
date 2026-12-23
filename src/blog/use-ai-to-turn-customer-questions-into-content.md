@@ -6,6 +6,7 @@ date: 2026-11-18T09:00:00+03:00
 excerpt: "Your enquiries already show what people need clarified before they buy. How to collect those questions and use AI to organise them, not invent them."
 category: AI in digital marketing
 series: The AI Marketing Brief
+pillar: "Authority Content & Strategy"
 post_tags:
   - "AI in marketing"
   - "content strategy"

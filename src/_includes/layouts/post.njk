@@ -13,6 +13,7 @@ og_type: article
   <header class="article__head">
     <p class="meta">
       <time datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time>
+      {%- if modified_iso and modified_iso != published_iso %}<span>Updated <time datetime="{{ modified_iso }}">{{ modified_iso | dateLong }}</time></span>{% endif %}
       <span>{{ mins }} min read</span>
       {%- if series and not isCase and series != "The Clarity Clinic" %}<a class="meta__tag" href="/blog/series/{{ series | slug }}/">{{ series }}</a>{% endif %}
       {%- if isCase %}{% if case_study.service %}<a class="meta__tag" href="/case-studies/?service={{ case_study.service | slug }}">{{ case_study.service }}</a>{% else %}<a href="/case-studies/">Case study</a>{% endif %}{% elif category %}<a class="meta__tag" href="/blog/category/{{ category | slug }}/">{{ category }}</a>{% endif %}
@@ -76,6 +77,9 @@ html[data-theme="dark"] .article .prose .clinic-letter__eyebrow,html[data-theme=
       {%- for t in post_tags %}<li><a href="/blog/tag/{{ t | slug }}/">{{ t }}</a></li>{% endfor %}
     </ul>
     {%- endif %}
+    {%- for pl in collections.pillarList %}{% if pl.name == pillar %}
+    <p class="meta">Part of our work on <a href="/blog/focus/{{ pl.slug }}/">{{ pl.name }}</a></p>
+    {%- endif %}{% endfor %}
     <div class="share">
       <span>Share:</span>
       {%- set u = page.url | absUrl(site.url) %}
@@ -94,7 +98,7 @@ html[data-theme="dark"] .article .prose .clinic-letter__eyebrow,html[data-theme=
       <p class="author__label">Written by</p>
       <p class="author__name">{{ a.name }} <span>{{ founder.role if isF else a.role }}</span></p>
       {%- if isF %}<p>{{ founder.bio }}</p>{% elif a.bio %}<p>{{ a.bio }}</p>{% endif %}
-      <p><a href="/speaking/">Speaking &amp; Media Kit</a> &middot; <a href="/work/">Work with us</a></p>
+      <p><a href="/about/">About CCA</a> &middot; <a href="/speaking/">Speaking &amp; Media Kit</a> &middot; <a href="/work/">Work with us</a></p>
     </div>
   </aside>
   {%- endif %}{% endfor %}
