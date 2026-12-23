@@ -24,8 +24,16 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
-  <h2 id="clinic-letter-title">“Where should my content direct people if I want them to enquire — my DMs, WhatsApp, email or a call?”</h2>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: I get interest in my posts, but I am not sure where to send people next</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>When I share something about my services, people sometimes reply with questions or ask me to send them more information. I usually tell them to DM me, but then I end up having long conversations in my inbox, repeating the same explanations and trying to work out whether the person is actually interested in becoming a client.</p>
+<p>I have considered sending people straight to WhatsApp, asking them to book a call or directing them to my website, but I am not sure what makes the most sense. I do not want to make it difficult for someone who is genuinely interested, but I also do not want to spend hours chatting with people who are only browsing or looking for free advice.</p>
+<p>My services can require a bit of explanation, so I worry that sending someone to a booking link too early might put them off. At the same time, keeping everything in DMs does not feel like a proper process.</p>
+<p>How do I decide what the next step should be after someone shows interest in my content?</p>
+<p>Regards,<br>[Name]</p>
+  </div>
 </aside>
 
 ## Janet says
