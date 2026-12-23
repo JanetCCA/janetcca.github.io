@@ -179,13 +179,13 @@
     root.dataset.ready = "1";
     sb.rpc("is_admin").then(function (r) {
       if (r.data !== true) { root.innerHTML = bar(email) + '<div class="pt-card"><h2>This page is private</h2><p>It opens only for Janet. Looking for your own account? <a href="/dashboard/">Open your student dashboard</a>.</p></div>'; return; }
-      var tabs = [["overview", "Overview"], ["people", "People"], ["programmes", "Programmes"], ["announce", "Announcements"], ["talk", "Discussions"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"], ["cases", "Case studies"]];
-      var cur = sessionStorage.getItem("stTab") || "overview", state = { prog: "", client: null };
+      var tabs = [["overview", "Overview"], ["payments", "Payments"], ["people", "People"], ["programmes", "Programmes"], ["announce", "Announcements"], ["talk", "Discussions"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"], ["cases", "Case studies"]];
+      var cur = location.hash === "#payments" ? "payments" : sessionStorage.getItem("stTab") || "overview", state = { prog: "", client: null };
       root.innerHTML = bar(email, '<a class="pt-link" href="/dashboard/">My student view</a><a class="pt-link" href="/dashboard/#/settings/security">Sign-in security</a>') +
         '<div class="pt-switch pt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '<a class="pt-link" href="/admin/" style="margin-left:auto;align-self:center">Website admin &rarr;</a></div><div class="pt-view"></div>';
       var V = root.querySelector(".pt-view");
       function mark(t) { cur = t; sessionStorage.setItem("stTab", t); root.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); }); }
-      function go(t) { mark(t); ({ overview: overview, people: people, programmes: progs, announce: announce, talk: talk, students: students, clients: clients, certs: certs, cases: cases })[t](); }
+      function go(t) { mark(t); ({ overview: overview, payments: payments, people: people, programmes: progs, announce: announce, talk: talk, students: students, clients: clients, certs: certs, cases: cases })[t](); }
       root.querySelector(".pt-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { if (b.dataset.tab !== "clients") state.client = null; state.from = b.dataset.tab; go(b.dataset.tab); } });
       function done(r, ok) { if (r.error) { say(r.error.message, true); return false; } if (ok) say(ok); return true; }
       function uploadTpl(file, name) {
@@ -246,6 +246,66 @@
             if (q) { if (q.dataset.q === "students") { mark("students"); enrolForm({ programme_id: state.prog }, P); } else if (q.dataset.q === "clients") { state.client = null; mark("clients"); clientForm({}); } else if (q.dataset.q === "announce") { mark("announce"); annForm({}, P); } else go("certs"); }
           };
         });
+      }
+
+      // Payments: every registration, what they paid, whether they got their email, and M-Pesa till payments waiting for a yes or no
+      function payApi(body) {
+        return sb.auth.getSession().then(function (r) { var t = r.data.session ? r.data.session.access_token : ""; return fetch(URL_ + "/functions/v1/studio-payments", { method: "POST", headers: { "content-type": "application/json", apikey: KEY, authorization: "Bearer " + t }, body: JSON.stringify(body) }); })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) throw new Error(b.error || "Something went wrong. Please try again."); return b; }); }, function () { throw new Error("We could not connect. Please check your internet and try again."); });
+      }
+      function waitingCount() {
+        sb.from("payment_entries").select("id", { count: "exact", head: true }).eq("method", "mpesa_manual").eq("status", "pending").then(function (r) { var b = root.querySelector('[data-tab="payments"]'); if (b && !r.error) b.textContent = "Payments" + (r.count ? " (" + r.count + ")" : ""); });
+      }
+      function payments() {
+        V.onclick = null; V.innerHTML = "<p>Loading…</p>"; waitingCount();
+        payApi({ action: "list" }).then(function (R) {
+          if (cur !== "payments") return;
+          var rows = [], sync = {};
+          (R.here || []).forEach(function (e) { if (e.source === "january-checkout") sync[e.source_ref] = e; });
+          (R.january || []).forEach(function (p) {
+            var e = sync[p.id] || {}, st = { verified: "paid", access_granted: "paid", partially_paid: "partial", rejected: "rejected" }[p.status] || "pending";
+            rows.push({ jan: p.id, student: e.student_id, test: e.is_test, name: p.full_name, email: p.email, phone: p.phone, title: e.programmes ? e.programmes.title : "From Expertise to Clients", status: st, paid: Number(p.amount_paid) || 0, total: Number(p.total_fee || p.amount), at: p.created_at, seen: e.students && e.students.last_seen_at, mailed: p.access_email_sent_at, mailErr: p.access_email_error,
+              pay: p.transactions.map(function (t) { return { id: t.id, kind: t.kind, method: t.method, code: t.transaction_code || t.reference, amount: Number(t.amount), status: t.status, at: t.created_at, note: t.notes && /^Paid by /.test(t.notes) ? t.notes : "" }; }) });
+          });
+          (R.here || []).forEach(function (e) {
+            if (e.source === "january-checkout" && R.january_ok) return;
+            rows.push({ student: e.student_id, test: e.is_test, name: e.full_name, email: e.email, phone: e.phone, title: e.programmes ? e.programmes.title : "", status: e.status, paid: e.amount_paid || 0, total: e.total_fee, at: e.created_at, seen: e.students && e.students.last_seen_at, mailed: e.students && e.students.invited_at,
+              pay: (e.payment_entries || []).map(function (t) { return { id: /^till:/.test(t.id) ? t.id : "", kind: t.kind, method: t.method, code: t.code, amount: t.amount, status: t.status, at: t.happened_at, note: t.payer ? "Paid by " + t.payer : "" }; }) });
+          });
+          rows.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+          var wait = []; rows.forEach(function (r) { r.pay.forEach(function (t) { if (t.status === "pending" && t.method === "mpesa_manual" && t.id) wait.push({ r: r, t: t }); }); r.quit = r.status === "pending" && !r.pay.some(function (t) { return t.status === "pending" && t.method === "mpesa_manual"; }); });
+          wait.sort(function (a, b) { return new Date(a.t.at) - new Date(b.t.at); });
+          var lab = function (r) { return r.quit ? "Started, did not pay" : r.status === "pending" ? "Waiting for you" : STATUS[r.status] || r.status; };
+          var groups = [["paid", "Paid"], ["partial", "Part paid"], ["wait", "Waiting for you"], ["quit", "Started, did not pay"], ["rejected", "Not confirmed"]], inG = function (r, g) { return g === "quit" ? r.quit : g === "wait" ? wait.some(function (w) { return w.r === r; }) : r.status === g; };
+          V.innerHTML = '<div class="pt-head"><h2>Payments</h2><button type="button" class="btn btn--ghost" data-again>Refresh</button></div>' +
+            (R.january_ok ? "" : '<div class="pt-card is-bad"><h3>The January checkout did not answer</h3><p>January payments below may be a few minutes old, and cannot be approved right now. Please tap Refresh in a minute.</p></div>') +
+            '<div class="pt-card"><h3>Waiting for your approval</h3>' + (wait.length ? '<p class="pt-note">Find each code in your M-Pesa messages first. When you approve, the student is emailed their dashboard link.</p><ul class="pt-paylist">' + wait.map(function (w) {
+              return "<li><div><b>" + esc(w.r.name || w.r.email) + "</b> · " + kes(w.t.amount) + '<br>M-Pesa code: <b class="pt-code">' + esc(w.t.code || "None") + '</b><br><small>' + esc(w.r.email) + (w.r.phone ? " · " + esc(w.r.phone) : "") + "<br>" + esc(w.r.title) + " · " + (w.t.kind === "balance" ? "balance" : w.r.total > w.t.amount ? "first instalment" : "full payment") + " · sent " + dayTime(w.t.at) + (w.t.note ? "<br>" + esc(w.t.note) : "") + '</small></div><div class="pt-row"><button type="button" class="btn" data-yes="' + esc(w.t.id) + '">Approve</button><button type="button" class="pt-link is-bad" data-no="' + esc(w.t.id) + '">Reject</button></div></li>';
+            }).join("") + "</ul>" : "<p>Nothing is waiting. You are up to date.</p>") + "</div>" +
+            '<div class="pt-filters"><select data-g aria-label="Show"><option value="">Everyone (' + rows.length + ")</option>" + groups.map(function (g) { var n = rows.filter(function (r) { return inG(r, g[0]); }).length; return n ? '<option value="' + g[0] + '">' + g[1] + " (" + n + ")</option>" : ""; }).join("") + '</select><input type="search" placeholder="Search name, email, phone or code" data-q></div><div class="pt-tablewrap"></div>';
+          var tw = V.querySelector(".pt-tablewrap"), gs = V.querySelector("[data-g]"), q = V.querySelector("[data-q]");
+          function draw() {
+            var t = q.value.trim().toLowerCase(), L = rows.filter(function (r) { return (!gs.value || inG(r, gs.value)) && (!t || [r.name, r.email, r.phone].concat(r.pay.map(function (x) { return x.code; })).join(" ").toLowerCase().indexOf(t) > -1); });
+            tw.innerHTML = L.length ? '<table class="pt-table is-people"><thead><tr><th>Student</th><th>Payment</th><th>Paid</th><th>Access email</th><th></th></tr></thead><tbody>' + L.map(function (r) {
+              var ok = r.status === "paid" || r.status === "partial";
+              return "<tr><td><b>" + esc(r.name || "No name given") + "</b><br><small>" + esc(r.email) + (r.phone ? "<br>" + esc(r.phone) : "") + '</small></td><td><span class="pt-pill is-' + (r.quit ? "quit" : r.status) + '">' + esc(lab(r)) + "</span><br><small>" + esc(String(r.title).split(":")[0]) + "<br>" + day(r.at) + (r.test ? "<br>Your test, not counted" : "") + "</small></td><td>" + kes(r.paid) + (r.total ? " / " + kes(r.total) : "") + (r.pay.length ? "<br><small>" + r.pay.map(function (x) { return (x.method === "paystack" ? "Paystack" : "M-Pesa") + (x.code && x.method !== "paystack" ? " " + esc(x.code) : "") + ": " + (x.status === "verified" ? "confirmed" : x.status === "pending" ? "waiting" : "not confirmed"); }).join("<br>") + "</small>" : "") + "</td><td>" +
+                (ok ? (r.mailed ? "Sent " + dayTime(r.mailed) : "<b>Not sent</b>") + (r.mailErr && !r.mailed ? "<br><small>Reason: " + esc(r.mailErr) + "</small>" : "") + "<br><small>" + (r.seen ? "Opened their dashboard" : "Has not opened their dashboard") + "</small>" : "<small>Sent once their payment is confirmed</small>") + "</td><td>" + (r.student ? '<button type="button" class="pt-link" data-open="' + r.student + '">Open</button>' : "") + (ok && (r.jan || r.student) ? '<br><button type="button" class="pt-link" data-mail="' + (r.jan ? "j:" + r.jan : "s:" + r.student) + '">' + (r.mailed ? "Send email again" : "Send email") + "</button>" : "") + "</td></tr>";
+            }).join("") + '</tbody></table><p class="pt-note">' + L.length + " shown</p>" : "<p>Nobody matches.</p>";
+          }
+          gs.onchange = draw; q.oninput = draw; draw();
+          V.onclick = function (e) {
+            var o = e.target.closest("[data-open]"), yes = e.target.closest("[data-yes]"), no = e.target.closest("[data-no]"), m = e.target.closest("[data-mail]"), b = yes || no || m;
+            if (e.target.closest("[data-again]")) { payments(); return; }
+            if (o) { state.from = "payments"; sb.from("programmes").select("id,title").order("starts_on", { ascending: false, nullsFirst: false }).then(function (r) { studentBook(o.dataset.open, r.data || []); }); return; }
+            if (!b) return;
+            if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = yes ? "Tap again to approve" : no ? "Tap again to reject" : "Tap again to send"; return; }
+            b.disabled = true; b.textContent = m ? "Sending…" : "Saving…";
+            if (m && m.dataset.mail[0] === "s") { invite([m.dataset.mail.slice(2)]).then(payments); return; }
+            (m ? payApi({ action: "email", id: m.dataset.mail.slice(2) }).then(function (r) { say(r.sent ? "Email sent." : "The email was not sent. Reason: " + (r.reason || "unknown"), !r.sent); })
+              : payApi({ action: "decide", id: b.dataset.yes || b.dataset.no, approve: !!yes }).then(function (r) { if (no) say("Rejected. No email was sent."); else if (r.email && r.email.sent) say("Approved. The student has been emailed their dashboard link."); else say("Approved" + (r.email && r.email.reason === "already sent or not paid" ? ". They already have their access email." : ", but the email was not sent. Use Send email in the list below."), !!(r.email && r.email.reason && r.email.reason !== "already sent or not paid")); }))
+              .catch(function (x) { say(x.message, true); }).then(payments);
+          };
+        }).catch(function (x) { if (cur === "payments") { V.innerHTML = '<div class="pt-card"><p>' + esc(x.message) + '</p><button type="button" class="btn" data-again>Try again</button></div>'; V.onclick = function (e) { if (e.target.closest("[data-again]")) payments(); }; } });
       }
 
       // Everyone: accounts of every kind, unfinished sign-ins, clients, and who can open this Studio
@@ -478,7 +538,7 @@
             '<div class="pt-card"><h2>Sign-in emails</h2><p class="pt-note">Any of these opens this account.</p><ul class="pt-feed">' + M.map(function (m) { return "<li><b>" + esc(m.email) + "</b><span class=\"pt-note\">" + (m.verified_at ? "Confirmed" : "Not used to sign in yet") + "</span>" + (M.length > 1 ? '<span><button type="button" class="pt-link is-bad" data-unlink="' + esc(m.email) + '">Separate this email</button></span>' : "") + "</li>"; }).join("") + '</ul><form class="pt-form" style="margin-top:16px"><label>Connect another email<input type="email" name="email" required></label><p class="pt-note">Only do this after you have matched the payment reference in Paystack or M-Pesa. A matching name or phone number is not enough. Purchases made with that email move to this student.</p><div class="pt-row"><button class="btn btn--ghost" type="submit">Connect this email</button></div></form></div>';
           V.onclick = function (e) {
             var ed = e.target.closest("[data-edit]"), un = e.target.closest("[data-unlink]"), iv = e.target.closest("[data-invite]");
-            if (e.target.closest("[data-back]")) (state.from === "people" ? people : students)();
+            if (e.target.closest("[data-back]")) (state.from === "people" ? people : state.from === "payments" ? payments : students)();
             if (ed) enrolForm(E.filter(function (x) { return x.id === ed.dataset.edit; })[0], P);
             if (un) { if (!un.dataset.sure) { un.dataset.sure = "1"; un.textContent = "Tap again to separate"; } else sb.rpc("studio_unlink_email", { p_email: un.dataset.unlink }).then(function (r) { if (done(r, "Separated into its own account.")) studentBook(id, P); }); }
             if (iv) { if (!iv.dataset.sure) { iv.dataset.sure = "1"; iv.textContent = "Tap again to send"; } else { iv.disabled = true; iv.textContent = "Sending…"; invite([id]).then(function () { studentBook(id, P); }); } }
@@ -713,7 +773,7 @@
           };
         });
       }
-      go(cur);
+      go(cur); if (cur !== "payments") waitingCount();
     });
   }
 })();

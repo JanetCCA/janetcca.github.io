@@ -101,3 +101,8 @@
 - **Delete** shows only for a sign-in that was never finished (`studio_remove_login()` refuses anything ever used).
 - **Permissions**: there is one level, Owner (`admins` table). Limited roles are NOT built. When they are, replace `is_admin()` in each rule with a check for that area, never only hide tabs.
 - **Two-step setup** is kept in the tab (`cca-2step`) and each setup has a time in its name, because a second start cancels the first one's codes.
+
+## Payments tab and till payments (24 December 2026)
+- Studio > Payments (`/studio/#payments`) lists every registration, payments, access-email status, and M-Pesa till payments waiting for approval. It calls the edge function `studio-payments`, which requires `is_admin()` in the caller's own session.
+- January payments are approved at the checkout (`/api/public/studio-balance`, actions `payments-list`, `payment-decide`, `payment-email`). Till payments for July and hand-added students are saved here by `record_till_claim()` (ids start with `till:`) and answered by `studio_decide_till()`, which adds the money once only.
+- The dashboard's till pop-up asks for name, email, phone and code for everyone, then shows "Thank you, we've received your details."

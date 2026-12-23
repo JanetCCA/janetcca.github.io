@@ -369,15 +369,28 @@
     d.showModal(); var box = d.querySelector(".sd-till__in");
     (tillInfo ? Promise.resolve(tillInfo) : payCall({ action: "till" })).then(function (t) {
       tillInfo = t; var row = function (k, v, c) { return "<div><dt>" + k + "</dt><dd>" + h(v) + (c ? ' <button class="sd-link" type="button" data-cp="' + h(c) + '">Copy</button>' : "") + "</dd></div>"; };
-      box.innerHTML = '<dl class="sd-till__dl">' + row("Till number", t.till, t.till) + row("Account name", t.account) + row("Amount to pay", kes(p.balance), String(p.balance)) + '</dl><p class="sd-mute sd-small">On your phone: M-Pesa, Lipa na M-Pesa, Buy Goods and Services.</p>' + (p.balance_url ? '<form class="sd-form"><label>Your M-Pesa code<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="For example SFE4TR9KLM" required></label><div data-n></div><button class="sd-btn" type="submit">I have paid</button></form>' : '<p class="sd-row"><a class="sd-btn" target="_blank" rel="noopener" href="' + wa("I have paid my balance of " + kes(p.balance) + " for " + names(p.title)[0] + " to the till. My M-Pesa code is: ") + '">I have paid: send my code on WhatsApp</a></p>');
-      var f = box.querySelector("form"); if (!f) return; var n = f.querySelector("[data-n]"), b = f.querySelector("button");
-      f.onsubmit = function (e) {
-        e.preventDefault(); var code = f.code.value.replace(/\s/g, "").toUpperCase();
-        if (!/^(?=.*[0-9])[A-Z0-9]{8,12}$/.test(code)) return note(n, "Please check the code. It is the mix of letters and numbers at the start of your M-Pesa message.", true);
-        if (D.preview) return note(n, "This is a preview, so nothing is sent.", true);
-        b.disabled = true; note(n, "Sending your code…");
-        payCall({ action: "till-code", programme_id: id, code: code }).then(function () { sent = true; box.innerHTML = '<p class="sd-msg" role="status">Thank you! We have your code and will confirm your payment. Your balance updates in your dashboard once we have checked it.</p><p class="sd-row"><button class="sd-btn" type="button" data-x>Done</button></p>'; }, function (x) { b.disabled = false; note(n, x.message, true); });
-      };
+      var me0 = ((D.emails || []).filter(function (x) { return x.current; })[0] || (D.emails || [])[0] || {}).email || "", S = D.student || {}, kept = { name: S.full_name || "", email: me0, phone: S.phone || "", code: "" };
+      function details() {
+        box.innerHTML = '<dl class="sd-till__dl">' + row("Till number", t.till, t.till) + row("Account name", t.account) + row("Amount to pay", kes(p.balance), String(p.balance)) + '</dl><p class="sd-mute sd-small">On your phone: M-Pesa, Lipa na M-Pesa, Buy Goods and Services.</p><button class="sd-btn" type="button" data-paid>I\'ve completed payment</button>';
+        box.querySelector("[data-paid]").onclick = form;
+      }
+      function form() {
+        box.innerHTML = '<form class="sd-form"><label>Full name<input name="name" autocomplete="name" maxlength="100" required value="' + h(kept.name) + '"></label><label>Email address<input name="email" type="email" autocomplete="email" maxlength="150" required value="' + h(kept.email) + '"></label><label>Phone number that paid<input name="phone" type="tel" autocomplete="tel" minlength="9" maxlength="30" required value="' + h(kept.phone) + '"></label><label>M-Pesa transaction code<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="For example SFE4TR9KLM" required value="' + h(kept.code) + '"></label><div data-n></div><button class="sd-btn" type="submit">Confirm my payment</button><button class="sd-link" type="button" data-back>Back to the till number</button></form>';
+        var f = box.querySelector("form"), n = f.querySelector("[data-n]"), b = f.querySelector("button"); (kept.name && kept.email && kept.phone ? f.code : f.name).focus();
+        var fields = f.elements;
+        f.querySelector("[data-back]").onclick = function () { ["name", "email", "phone", "code"].forEach(function (k) { kept[k] = fields[k].value; }); details(); };
+        f.onsubmit = function (e) {
+          e.preventDefault(); var code = fields.code.value.replace(/\s/g, "").toUpperCase();
+          if (!/^(?=.*[0-9])[A-Z0-9]{8,12}$/.test(code)) return note(n, "Please check the code. It is the mix of letters and numbers at the start of your M-Pesa message.", true);
+          if (D.preview) return note(n, "This is a preview, so nothing is sent.", true);
+          b.disabled = true; note(n, "Sending your details…");
+          payCall({ action: "till-code", programme_id: id, code: code, name: fields.name.value.trim(), email: fields.email.value.trim(), phone: fields.phone.value.trim() }).then(function () {
+            sent = true; d.setAttribute("aria-label", "We have received your details"); d.querySelector(".sd-till__top h2").textContent = "You're almost there"; d.querySelector(".sd-till__top p").innerHTML = "Here's what happens next.<br>" + h(names(p.title)[0]) + ": " + kes(p.balance);
+            box.innerHTML = '<div class="sd-thanks" role="status"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="m16 25 6 6 11-13"/></svg><h3>Thank you, we\'ve received your details.</h3><p>Your payment is being confirmed. We\'ll email you as soon as it is verified, and your balance updates here in your dashboard.</p><button class="sd-btn" type="button" data-x>Done</button></div>'; d.scrollTop = 0; box.querySelector("[data-x]").focus();
+          }, function (x) { b.disabled = false; note(n, x.message, true); });
+        };
+      }
+      details();
     }).catch(function () { box.innerHTML = '<p class="sd-msg is-bad" role="alert">We could not load the till number. Please try again, or use Top Up Balance.</p>'; });
   }
   function balance(p, named) {
