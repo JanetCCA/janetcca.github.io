@@ -19,7 +19,7 @@ related_posts:
   - keep-it-simple-stupid
   - content-strategy-that-attracts-clients
   - use-ai-to-turn-customer-questions-into-content
-featured: false
+featured: true
 show_toc: true
 seo:
   seo_title: "AI Content Sounds Generic? Start With Your Business Positioning"
