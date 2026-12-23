@@ -43,7 +43,9 @@ html[data-theme="dark"] .article .prose .clinic-letter__signature,html[data-them
   <h2 id="clinic-letter-title">“People visit my profile, but hardly anyone asks about my services. What am I missing?”</h2>
   <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
   <blockquote>
-    <p>I've noticed that people are visiting my profile and some are even following me, but very few ask about the services I offer. I've changed my bio a couple of times and added my qualifications, job title and services, but I'm still not sure it tells a new visitor why they should contact me.</p>\n    <p>I don't want my profile to sound like an advert or make big promises just to get attention. I also do a few related things, so I'm worried that if I simplify the message too much, I'll leave out something important.</p>\n    <p>When someone lands on my page, I want them to understand whether I can help with their problem and what to do next. Right now, I'm not sure if the issue is my wording, how I'm presenting my services or whether I haven't made the next step clear enough. What should I fix first?</p>
+    <p>I've noticed that people are visiting my profile and some are even following me, but very few ask about the services I offer. I've changed my bio a couple of times and added my qualifications, job title and services, but I'm still not sure it tells a new visitor why they should contact me.</p>
+    <p>I don't want my profile to sound like an advert or make big promises just to get attention. I also do a few related things, so I'm worried that if I simplify the message too much, I'll leave out something important.</p>
+    <p>When someone lands on my page, I want them to understand whether I can help with their problem and what to do next. Right now, I'm not sure if the issue is my wording, how I'm presenting my services or whether I haven't made the next step clear enough. What should I fix first?</p>
   </blockquote>
   <p class="clinic-letter__signature">— A business owner whose profile gets visits but not meaningful enquiries.</p>
 </aside>

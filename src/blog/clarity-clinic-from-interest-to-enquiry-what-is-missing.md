@@ -43,7 +43,9 @@ html[data-theme="dark"] .article .prose .clinic-letter__signature,html[data-them
   <h2 id="clinic-letter-title">“People keep complimenting my content, but why does it rarely lead to an enquiry?”</h2>
   <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
   <blockquote>
-    <p>I keep getting messages from people saying my posts are helpful, that they've learnt something from me or that they like the way I explain things. Sometimes someone asks a few questions about my work and I think it might turn into a conversation about working together, but then it just stops. They don't ask about my services, and I'm left wondering whether they were ever seriously interested.</p>\n    <p>I know my content is useful, but I can't work out what makes someone move from enjoying what I share to trusting me enough to pay for my help. I don't want to push a sales conversation every time someone compliments a post.</p>\n    <p>I also wonder whether my offer, my process or even my prices are putting people off, but I have no way of knowing. What should I look at when people seem interested in my work but rarely take the next step?</p>
+    <p>I keep getting messages from people saying my posts are helpful, that they've learnt something from me or that they like the way I explain things. Sometimes someone asks a few questions about my work and I think it might turn into a conversation about working together, but then it just stops. They don't ask about my services, and I'm left wondering whether they were ever seriously interested.</p>
+    <p>I know my content is useful, but I can't work out what makes someone move from enjoying what I share to trusting me enough to pay for my help. I don't want to push a sales conversation every time someone compliments a post.</p>
+    <p>I also wonder whether my offer, my process or even my prices are putting people off, but I have no way of knowing. What should I look at when people seem interested in my work but rarely take the next step?</p>
   </blockquote>
   <p class="clinic-letter__signature">— A consultant trying to understand why interest is not becoming paid work.</p>
 </aside>

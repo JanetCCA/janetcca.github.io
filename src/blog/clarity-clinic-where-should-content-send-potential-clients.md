@@ -43,7 +43,9 @@ html[data-theme="dark"] .article .prose .clinic-letter__signature,html[data-them
   <h2 id="clinic-letter-title">“Where should I send people when they show interest in my services?”</h2>
   <p class="clinic-letter__salutation">Hey, The Clarity Clinic,</p>
   <blockquote>
-    <p>When I post about my services, people sometimes reply asking for more information. I usually tell them to DM me, but that often turns into a long back-and-forth where I'm explaining the same things and trying to figure out whether they're actually interested in becoming a client.</p>\n    <p>I've thought about sending people to WhatsApp, my website or a booking link instead, but I'm not sure what makes the most sense. I don't want to make it difficult for someone who is genuinely interested, but I also can't keep spending hours chatting with people who are only looking for free advice.</p>\n    <p>My work sometimes needs a bit of explanation, so I'm worried that sending someone straight to a booking page might feel too abrupt. How do I decide what the next step should be after someone shows interest, without making the process complicated for either of us?</p>
+    <p>When I post about my services, people sometimes reply asking for more information. I usually tell them to DM me, but that often turns into a long back-and-forth where I'm explaining the same things and trying to figure out whether they're actually interested in becoming a client.</p>
+    <p>I've thought about sending people to WhatsApp, my website or a booking link instead, but I'm not sure what makes the most sense. I don't want to make it difficult for someone who is genuinely interested, but I also can't keep spending hours chatting with people who are only looking for free advice.</p>
+    <p>My work sometimes needs a bit of explanation, so I'm worried that sending someone straight to a booking page might feel too abrupt. How do I decide what the next step should be after someone shows interest, without making the process complicated for either of us?</p>
   </blockquote>
   <p class="clinic-letter__signature">— A service-based founder trying to make the enquiry process less exhausting.</p>
 </aside>
