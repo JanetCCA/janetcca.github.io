@@ -1,9 +1,14 @@
 // Confident Creator Academy: what we count, and nothing more.
 // Sends page names, button names and step names to Google Analytics. Never names, emails, phone numbers,
 // messages or form answers. The full list of events is in docs/search-and-measurement.md.
+// Nothing is counted until the visitor accepts cookies (consent.js then announces "cca:measuring").
 (function () {
   "use strict";
-  if (typeof window.gtag !== "function") return;
+  var begun = false;
+  if (typeof window.gtag === "function") begin(); else window.addEventListener("cca:measuring", begin);
+  function begin() {
+  if (begun) return;
+  begun = true;
   var B = document.body, path = location.pathname;
   function send(name, data) { var o = {}, k; for (k in data) if (data[k]) o[k] = String(data[k]).slice(0, 100); window.gtag("event", name, o); }
 
@@ -69,5 +74,6 @@
       sent = true; start();
       send(name === "waitlist" ? "waitlist_signup" : "generate_lead", { form_name: name, form_topic: topic });
     });
+  }
   }
 })();

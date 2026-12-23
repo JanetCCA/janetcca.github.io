@@ -86,11 +86,6 @@ html.calm .ld,.ld-skip .ld{display:none}
 {%- if trail %}
 <script type="application/ld+json">{{ trail | jsonld | safe }}</script>
 {%- endif %}
-  {%- if site.analytics_id %}
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.analytics_id }}');</script>
-  {%- endif %}
-<script src="https://t.contentsquare.net/uxa/852959493bb30.js" defer></script>
 </head>
 <body{% if og_type == "article" %} data-article="{{ page.fileSlug }}" data-kind="{{ kind or 'article' }}"{% if series %} data-series="{{ series }}"{% endif %}{% if pillar %} data-pillar="{{ pillar }}"{% endif %}{% if category %} data-category="{{ category }}"{% endif %}{% endif %}>
 {% if page.url != "/clarity-clinic/" %}<div class="ld" id="ld" aria-hidden="true"><div class="ld__in"><div class="ld__logo"></div><span class="ld__line"></span></div></div>
@@ -208,8 +203,8 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
 <script src="/assets/js/read.js?v=5" defer></script>
 <script defer src="/assets/js/alive.js?v=18"></script>
 <script defer src="/assets/js/loop-carousel.js?v=3"></script>
-<script defer src="/assets/js/consent.js?v=1"></script>
-<script defer src="/assets/js/track.js?v=1"></script>
+<script defer src="/assets/js/consent.js?v=2" data-ga="{{ site.analytics_id }}" data-cs="https://t.contentsquare.net/uxa/852959493bb30.js"></script>
+<script defer src="/assets/js/track.js?v=2"></script>
 <script defer src="/assets/js/gloss.js?v=2"></script>
   <script defer src="/assets/js/reveal.js"></script>
 <script defer src="/assets/js/bgvid.js?v=8"></script>
