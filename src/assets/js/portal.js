@@ -126,9 +126,9 @@
   function signInView(intro) {
     root.innerHTML = '<div class="pt-card pt-signin"><h2>Sign in</h2><p>' + intro + '</p>' +
       '<form class="pt-form"><label>Your email address<input type="email" name="email" required autocomplete="email" inputmode="email"></label>' +
-      '<button class="btn" type="submit">Email me a sign-in link</button></form>' +
+      '<button class="btn" type="submit">Email me a code</button></form>' +
       '<p class="pt-note">or</p><button class="btn btn--ghost" type="button" data-google>Continue with Google</button>' +
-      '<p class="pt-note">No password needed. We email you a link; open it on this device to sign in. New here? The same link creates your account.</p></div>';
+      '<p class="pt-note">No password needed. We email you a code to type here.</p></div>';
     var f = root.querySelector("form");
     root.querySelector("[data-google]").addEventListener("click", function () {
       sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }).then(function (r) {
@@ -139,11 +139,12 @@
       e.preventDefault();
       var email = f.email.value.trim().toLowerCase(), b = f.querySelector("button");
       b.disabled = true; b.textContent = "Sending…";
-      sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
-        b.disabled = false; b.textContent = "Email me a sign-in link";
-        if (r.error) { say("We could not send the link: " + r.error.message, true); return; }
-        root.querySelector(".pt-signin").innerHTML = "<h2>Check your inbox</h2><p>We sent a sign-in link to <b>" + esc(email) + "</b>. Open it on this device. It can take a minute; check spam if it does not arrive.</p>";
-      });
+      fetch(URL_ + "/functions/v1/student-auth", { method: "POST", headers: { "content-type": "application/json", apikey: KEY }, body: JSON.stringify({ action: "sign-in", email: email }) }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) throw new Error(r.error || "Please try again, or continue with Google.");
+        root.querySelector(".pt-signin").innerHTML = "<h2>Enter your code</h2><p>We sent it to <b>" + esc(email) + '</b>. Check spam if it does not arrive.</p><form class="pt-form"><label>Code from the email<input name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="btn" type="submit">Sign in</button></form>';
+        var c = root.querySelector("form"); c.code.focus();
+        c.onsubmit = function (ev) { ev.preventDefault(); sb.auth.verifyOtp({ email: email, token: c.code.value.replace(/\D/g, ""), type: "email" }).then(function (x) { if (x.error) say("That code did not work. Please check it and try again.", true); }); };
+      }).catch(function (er) { b.disabled = false; b.textContent = "Email me a code"; say("We could not send the code: " + er.message, true); });
     });
   }
   function bar(email, extra) {
