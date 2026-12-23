@@ -82,6 +82,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/video": "assets/video" });
   eleventyConfig.addPassthroughCopy({ "src/assets/brand": "assets/brand" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css/site.css": "assets/css/site.css" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/css/student.css": "assets/css/student.css" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
   eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
   eleventyConfig.addPassthroughCopy({ "src/admin/cms.js": "admin/cms.js" });

@@ -1,4 +1,4 @@
-// CCA portal: student/client accounts (/account/), Janet's studio (/studio/), certificate check (/verify/).
+// CCA portal: Janet's studio (/studio/), certificates (/certificate/) and certificate check (/verify/). The student dashboard is student.js.
 (function () {
   "use strict";
   var URL_ = "https://ooffjecrfouhrlttonft.supabase.co";
@@ -154,99 +154,26 @@
   function start() {
     sb.auth.getSession().then(function (r) {
       var s = r.data && r.data.session;
-      if (!s) { signInView(page === "studio" ? "Your private CCA studio. Only Janet's addresses can open it." : "See your programmes, certificates and, if we work together, your full project record."); return; }
+      if (!s) { signInView("Your private CCA studio. Only Janet's addresses can open it."); return; }
       var email = (s.user.email || "").toLowerCase();
-      if (page === "studio") studio(email); else if (page === "dashboard") dash(email); else account(email);
+      studio(email);
     });
   }
   sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && !root.dataset.ready) { root.dataset.ready = "1"; start(); } });
   start();
 
-  // ── student dashboard (/dashboard/) ──
-  function dash(email) {
-    root.dataset.ready = "1";
-    root.innerHTML = "<p>Loading your dashboard…</p>";
-    Promise.all([
-      sb.from("enrolments").select("id,status,total_fee,amount_paid,programmes(title)").eq("email", email).order("created_at", { ascending: false }),
-      sb.from("certificates").select("code,issued_on,programmes(title)").eq("email", email).order("issued_on", { ascending: false })
-    ]).then(function (res) {
-      var en = res[0].data || [], ce = res[1].data || [];
-      var h = '<div class="pt-bar"><span>Signed in as <b>' + esc(email) + '</b></span><button type="button" class="pt-link" data-out>Sign out</button></div>';
-      h += '<div style="display:flex;gap:12px;flex-wrap:wrap"><section class="pt-card" style="flex:1;min-width:140px"><b>' + en.length + '</b><p class="pt-note">Courses</p></section><section class="pt-card" style="flex:1;min-width:140px"><b>' + ce.length + '</b><p class="pt-note">Certificates</p></section></div>';
-      h += '<section class="pt-card"><p class="pt-kick">Home updates</p><h2>Latest from CCA</h2><p>Updates for you will appear here.</p></section>';
-      h += en.length ? en.map(function (e) {
-        var p = e.programmes || {}, paid = e.amount_paid || 0, tot = e.total_fee || 0, pct = tot ? Math.min(100, Math.round(paid / tot * 100)) : (e.status === "paid" ? 100 : 0);
-        return '<section class="pt-card"><p class="pt-kick">' + esc(STATUS[e.status] || e.status) + '</p><h2>' + esc(p.title || "Programme") + '</h2>' +
-          (tot ? '<div class="pt-meter" aria-label="Paid ' + pct + '%"><span style="width:' + pct + '%"></span></div><p class="pt-note">' + kes(paid) + " of " + kes(tot) + " paid</p>" : "") + "</section>";
-      }).join("") : '<section class="pt-card"><h2>My courses</h2><p>Courses you join with this email will appear here.</p><a class="btn" href="/learn/">See what you can join</a></section>';
-      h += ce.length ? '<section class="pt-card"><h2>My certificates</h2><ul class="pt-list">' + ce.map(function (c) {
-        return "<li><b>" + esc(c.programmes ? c.programmes.title : "Certificate") + "</b> · " + day(c.issued_on) + ' · <a href="/certificate/?code=' + encodeURIComponent(c.code) + '">View and download</a></li>';
-      }).join("") + "</ul></section>" : '<section class="pt-card"><h2>My certificates</h2><p>Your certificates appear here once you complete a programme.</p></section>';
-      root.innerHTML = h;
-    });
-  }
-
-  // ── student / client account ──
-  function account(email) {
-    root.dataset.ready = "1";
-    root.innerHTML = "<p>Loading your account…</p>";
-    Promise.all([
-      sb.from("enrolments").select("id,status,total_fee,amount_paid,created_at,programmes(title,starts_on,ends_on,status)").eq("email", email).order("created_at", { ascending: false }),
-      sb.from("certificates").select("code,full_name,issued_on,status,programmes(title)").eq("email", email).order("issued_on", { ascending: false }),
-      sb.from("clients").select("id,name,company,status,started_on").order("started_on"),
-      sb.from("touchpoints").select("id,client_id,happened_on,kind,title,details,link").order("happened_on"),
-      sb.rpc("is_admin")
-    ]).then(function (res) {
-      var en = res[0].data || [], ce = res[1].data || [], cl = res[2].data || [], tp = res[3].data || [], admin = res[4].data === true;
-      var hasS = en.length || ce.length, hasC = cl.length;
-      var views = [];
-      if (hasS || !hasC) views.push(["student", "Student"]);
-      if (hasC) views.push(["client", "Client"]);
-      var cur = sessionStorage.getItem("ptView");
-      if (!views.some(function (v) { return v[0] === cur; })) cur = views[0][0];
-      var sw = views.length > 1 ? '<div class="pt-switch" role="tablist">' + views.map(function (v) { return '<button type="button" role="tab" data-view="' + v[0] + '" aria-selected="' + (v[0] === cur) + '">' + v[1] + "</button>"; }).join("") + "</div>" : "";
-      root.innerHTML = bar(email, admin ? '<a class="pt-link" href="/studio/">Open my studio</a>' : "") + sw + '<div class="pt-view"></div>';
-      var T = document.querySelector("[data-portal-title]"), L = document.querySelector(".page-top .lead");
-      function retitle() { if (!T) return; T.textContent = cur === "client" ? "Client dashboard" : "Student dashboard"; if (L) L.textContent = cur === "client" ? "Your project record with CCA, all in one place." : "Your programmes, certificates and updates, all in one place."; }
-      function render() {
-        retitle();
-        var v = root.querySelector(".pt-view");
-        if (cur === "client") {
-          v.innerHTML = cl.map(function (c) {
-            var mine = tp.filter(function (t) { return t.client_id === c.id; });
-            return '<section class="pt-card"><p class="pt-kick">Your project record</p><h2>' + esc(c.company || c.name) + "</h2><p>Working together since " + day(c.started_on) + "</p>" +
-              (mine.length ? '<ol class="pt-time">' + mine.map(function (t) { return '<li><span class="pt-date">' + day(t.happened_on) + '</span><span class="pt-kind">' + esc(t.kind) + "</span><b>" + esc(t.title) + "</b>" + (t.details ? "<p>" + esc(t.details) + "</p>" : "") + (t.link ? '<a href="' + esc(t.link) + '" rel="noopener" target="_blank">Open</a>' : "") + "</li>"; }).join("") + "</ol>" : "<p>Your record will fill up here as we work together.</p>") + "</section>";
-          }).join("");
-        } else {
-          var h = "";
-          h += '<section class="pt-card"><p class="pt-kick">Home updates</p><h2>Latest from CCA</h2><p>Updates for you will appear here.</p></section>';
-          h += en.length ? en.map(function (e) {
-            var p = e.programmes || {}, paid = e.amount_paid || 0, tot = e.total_fee || 0, pct = tot ? Math.min(100, Math.round(paid / tot * 100)) : (e.status === "paid" ? 100 : 0);
-            return '<section class="pt-card"><p class="pt-kick">' + esc(STATUS[e.status] || e.status) + "</p><h2>" + esc(p.title || "Programme") + "</h2>" +
-              (p.starts_on ? "<p>" + day(p.starts_on) + (p.ends_on ? " to " + day(p.ends_on) : "") + "</p>" : "") +
-              (tot ? '<div class="pt-meter" aria-label="Paid ' + pct + '%"><span style="width:' + pct + '%"></span></div><p class="pt-note">' + kes(paid) + " of " + kes(tot) + " paid</p>" : "") + "</section>";
-          }).join("") : '<section class="pt-card"><h2>No programmes yet</h2><p>When you join a CCA masterclass or programme with this email address, it appears here.</p><a class="btn" href="/learn/">See what you can join</a></section>';
-          if (ce.length) h += '<section class="pt-card"><h2>Your certificates</h2><ul class="pt-list">' + ce.map(function (c) { return "<li><b>" + esc(c.programmes ? c.programmes.title : "Certificate") + "</b> · " + day(c.issued_on) + " · " + esc(c.code) + ' · <a href="/certificate/?code=' + encodeURIComponent(c.code) + '">View and download</a></li>'; }).join("") + "</ul></section>";
-          v.innerHTML = h;
-        }
-      }
-      render();
-      root.addEventListener("click", function (e) { var b = e.target.closest("[data-view]"); if (!b) return; cur = b.dataset.view; sessionStorage.setItem("ptView", cur); root.querySelectorAll("[data-view]").forEach(function (x) { x.setAttribute("aria-selected", x === b); }); render(); });
-    });
-  }
-
   // ── Janet's studio ──
   function studio(email) {
     root.dataset.ready = "1";
     sb.rpc("is_admin").then(function (r) {
-      if (r.data !== true) { root.innerHTML = bar(email) + '<div class="pt-card"><h2>This page is private</h2><p>It opens only for Janet. Looking for your own account? <a href="/account/">Go to your account</a>.</p></div>'; return; }
-      var tabs = [["overview", "Overview"], ["programmes", "Masterclasses"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"], ["cases", "Case studies"]];
+      if (r.data !== true) { root.innerHTML = bar(email) + '<div class="pt-card"><h2>This page is private</h2><p>It opens only for Janet. Looking for your own account? <a href="/dashboard/">Open your student dashboard</a>.</p></div>'; return; }
+      var tabs = [["overview", "Overview"], ["programmes", "Programmes"], ["announce", "Announcements"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"], ["cases", "Case studies"]];
       var cur = sessionStorage.getItem("stTab") || "overview", state = { prog: "", client: null };
-      root.innerHTML = bar(email, '<a class="pt-link" href="/account/">My account view</a>') +
+      root.innerHTML = bar(email, '<a class="pt-link" href="/dashboard/">My student view</a>') +
         '<div class="pt-switch pt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '<a class="pt-link" href="/admin/" style="margin-left:auto;align-self:center">Website admin &rarr;</a></div><div class="pt-view"></div>';
       var V = root.querySelector(".pt-view");
       function mark(t) { cur = t; sessionStorage.setItem("stTab", t); root.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); }); }
-      function go(t) { mark(t); ({ overview: overview, programmes: progs, students: students, clients: clients, certs: certs, cases: cases })[t](); }
+      function go(t) { mark(t); ({ overview: overview, programmes: progs, announce: announce, students: students, clients: clients, certs: certs, cases: cases })[t](); }
       root.querySelector(".pt-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { if (b.dataset.tab !== "clients") state.client = null; go(b.dataset.tab); } });
       function done(r, ok) { if (r.error) { say(r.error.message, true); return false; } if (ok) say(ok); return true; }
       function uploadTpl(file, name) {
@@ -260,12 +187,13 @@
         V.innerHTML = "<p>Loading…</p>";
         Promise.all([
           sb.from("programmes").select("*").order("starts_on", { ascending: true, nullsFirst: false }),
-          sb.from("enrolments").select("id,programme_id,full_name,email,phone,status,amount_paid,total_fee,notes,source,created_at,programmes(title)").order("created_at", { ascending: false }),
+          sb.from("enrolments").select("id,programme_id,full_name,email,phone,status,amount_paid,total_fee,notes,source,created_at,student_id,is_test,programmes(title)").order("created_at", { ascending: false }),
           sb.from("clients").select("id,name,company,email,phone,status"),
           sb.from("touchpoints").select("client_id,happened_on,kind,title").order("happened_on", { ascending: false }).limit(6),
-          sb.from("certificates").select("id")
+          sb.from("certificates").select("id"),
+          sb.from("sync_log").select("ok,source,detail,problems,happened_at").order("happened_at", { ascending: false }).limit(12)
         ]).then(function (res) {
-          var P = res[0].data || [], E = res[1].data || [], C = res[2].data || [], T = res[3].data || [], K = res[4].data || [];
+          var P = res[0].data || [], ALL = res[1].data || [], E = ALL.filter(function (e) { return !e.is_test; }), C = res[2].data || [], T = res[3].data || [], K = res[4].data || [];
           var paid = E.filter(function (e) { return e.status === "paid"; }), part = E.filter(function (e) { return e.status === "partial"; }), pend = E.filter(function (e) { return e.status === "pending"; });
           var money = E.reduce(function (a, e) { return a + (e.amount_paid || 0); }, 0);
           var owed = part.reduce(function (a, e) { return a + Math.max(0, (e.total_fee || 0) - (e.amount_paid || 0)); }, 0);
@@ -276,7 +204,7 @@
           var cname = {}; C.forEach(function (c) { cname[c.id] = c.company || c.name; });
           var hour = new Date().getHours(), hello = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
           V.innerHTML =
-            '<div class="pt-hello"><h2>' + hello + ', Janet.</h2><p>Here is CCA at a glance.</p></div>' +
+            '<div class="pt-hello"><h2>' + hello + ', Janet.</h2><p>Here is CCA at a glance.</p></div>' + connection(res[5].data || []) +
             '<div class="pt-search"><input type="search" placeholder="Search every student and client by name, email or phone" data-all><div class="pt-results"></div></div>' +
             '<div class="pt-kpis">' +
               '<div class="pt-kpi"><span>' + kes(money) + '</span><small>Collected</small></div>' +
@@ -290,7 +218,7 @@
               '<button type="button" class="pt-link" data-goprog="' + next.id + '">See its students</button></section>' : "") +
             '<div class="pt-two-col"><section class="pt-card"><h3>Latest registrations</h3>' + (E.length ? '<ul class="pt-feed">' + E.slice(0, 6).map(function (e) { return '<li><b>' + esc(e.full_name || e.email) + '</b><span>' + esc(e.programmes ? e.programmes.title : "") + '</span><span class="pt-pill is-' + e.status + '">' + esc(STATUS[e.status] || e.status) + '</span></li>'; }).join("") + "</ul>" : "<p>None yet.</p>") + '</section>' +
             '<section class="pt-card"><h3>Latest client touchpoints</h3>' + (T.length ? '<ul class="pt-feed">' + T.map(function (t) { return '<li><b>' + esc(cname[t.client_id] || "") + '</b><span>' + esc(t.title) + '</span><span class="pt-note">' + day(t.happened_on) + '</span></li>'; }).join("") + "</ul>" : "<p>None yet. Open Clients to add one.</p>") + '</section></div>' +
-            '<section class="pt-card pt-quick"><h3>Quick actions</h3><div class="pt-row"><button type="button" class="btn" data-q="students">Add a student</button><button type="button" class="btn" data-q="clients">Add a client</button><button type="button" class="btn" data-q="certs">Issue a certificate</button></div></section>';
+            '<section class="pt-card pt-quick"><h3>Quick actions</h3><div class="pt-row"><button type="button" class="btn" data-q="announce">Write an announcement</button><button type="button" class="btn" data-q="students">Add a student</button><button type="button" class="btn" data-q="clients">Add a client</button><button type="button" class="btn" data-q="certs">Issue a certificate</button></div></section>';
           var box = V.querySelector("[data-all]"), out = V.querySelector(".pt-results");
           box.oninput = function () {
             var q = box.value.trim().toLowerCase(); if (q.length < 2) { out.innerHTML = ""; return; }
@@ -300,10 +228,10 @@
           };
           V.onclick = function (e) {
             var g = e.target.closest("[data-goprog]"); if (g) { state.prog = g.dataset.goprog; go("students"); return; }
-            var hs = e.target.closest("[data-hit-s]"); if (hs) { mark("students"); enrolForm(E.filter(function (x) { return x.id === hs.dataset.hitS; })[0], P); return; }
+            var hs = e.target.closest("[data-hit-s]"); if (hs) { mark("students"); studentBook(E.filter(function (x) { return x.id === hs.dataset.hitS; })[0].student_id, P); return; }
             var hc = e.target.closest("[data-hit-c]"); if (hc) { state.client = hc.dataset.hitC; mark("clients"); clientBook(hc.dataset.hitC); return; }
             var q = e.target.closest("[data-q]");
-            if (q) { if (q.dataset.q === "students") { mark("students"); enrolForm({ programme_id: state.prog }, P); } else if (q.dataset.q === "clients") { state.client = null; mark("clients"); clientForm({}); } else go("certs"); }
+            if (q) { if (q.dataset.q === "students") { mark("students"); enrolForm({ programme_id: state.prog }, P); } else if (q.dataset.q === "clients") { state.client = null; mark("clients"); clientForm({}); } else if (q.dataset.q === "announce") { mark("announce"); annForm({}, P); } else go("certs"); }
           };
         });
       }
@@ -311,20 +239,21 @@
       // Masterclasses
       function progs() {
         V.innerHTML = "<p>Loading…</p>";
-        Promise.all([sb.from("programmes").select("*").order("starts_on", { ascending: false, nullsFirst: false }), sb.from("enrolments").select("programme_id,status,amount_paid")]).then(function (res) {
+        Promise.all([sb.from("programmes").select("*").order("starts_on", { ascending: false, nullsFirst: false }), sb.from("enrolments").select("programme_id,status,amount_paid").eq("is_test", false)]).then(function (res) {
           var P = res[0].data || [], E = res[1].data || [];
-          V.innerHTML = '<div class="pt-head"><h2>Masterclasses and programmes</h2><button class="btn" type="button" data-new>Add a masterclass</button></div>' +
+          V.innerHTML = '<div class="pt-head"><h2>Programmes</h2><button class="btn" type="button" data-new>Add a programme</button></div>' +
             '<div class="pt-grid">' + P.map(function (p) {
               var mine = E.filter(function (e) { return e.programme_id === p.id; }), paid = mine.filter(function (e) { return e.status === "paid" || e.status === "partial"; });
               var money = mine.reduce(function (a, e) { return a + (e.amount_paid || 0); }, 0);
               return '<article class="pt-card pt-prog"><p class="pt-kick">' + esc(p.status) + "</p><h3>" + esc(p.title) + "</h3><p>" + (p.starts_on ? day(p.starts_on) : "Dates not set") + (p.ends_on ? " to " + day(p.ends_on) : "") + "</p>" +
                 '<dl class="pt-stats"><div><dt>Registered</dt><dd>' + mine.length + "</dd></div><div><dt>Paid</dt><dd>" + paid.length + "</dd></div><div><dt>Collected</dt><dd>" + kes(money) + "</dd></div></dl>" +
-                '<div class="pt-row"><button type="button" class="pt-link" data-open="' + p.id + '">See students</button><button type="button" class="pt-link" data-edit="' + p.id + '">Edit</button></div></article>';
+                '<div class="pt-row"><button type="button" class="pt-link" data-open="' + p.id + '">See students</button><button type="button" class="pt-link" data-edit="' + p.id + '">Edit details</button></div><div class="pt-row"><button type="button" class="btn" data-inside="' + p.id + '">Sessions and resources</button></div></article>';
             }).join("") + "</div>";
           V.onclick = function (e) {
             var o = e.target.closest("[data-open]"), ed = e.target.closest("[data-edit]");
             if (o) { state.prog = o.dataset.open; go("students"); }
             if (ed) progForm(P.filter(function (p) { return p.id === ed.dataset.edit; })[0]);
+            var ins = e.target.closest("[data-inside]"); if (ins) inside(P.filter(function (p) { return p.id === ins.dataset.inside; })[0]);
             if (e.target.closest("[data-new]")) progForm(null);
           };
         });
@@ -332,12 +261,14 @@
       function progForm(p) {
         p = p || {};
         V.onclick = null;
-        V.innerHTML = '<div class="pt-card"><h2>' + (p.id ? "Edit masterclass" : "Add a masterclass") + '</h2><form class="pt-form">' +
+        V.innerHTML = '<div class="pt-card"><h2>' + (p.id ? "Edit programme" : "Add a programme") + '</h2><form class="pt-form">' +
           '<label>Title<input name="title" required value="' + esc(p.title) + '"></label>' +
+          '<label>Short description (students see this)<textarea name="summary" rows="2" maxlength="300">' + esc(p.summary) + "</textarea></label>" +
           '<label>Type<select name="kind">' + ["masterclass", "course", "programme", "workshop"].map(function (k) { return "<option" + (p.kind === k ? " selected" : "") + ">" + k + "</option>"; }).join("") + "</select></label>" +
           '<div class="pt-two"><label>Starts<input type="date" name="starts_on" value="' + esc(p.starts_on) + '"></label><label>Ends<input type="date" name="ends_on" value="' + esc(p.ends_on) + '"></label></div>' +
           '<div class="pt-two"><label>Price (KES)<input type="number" min="0" name="price_kes" value="' + esc(p.price_kes) + '"></label><label>Status<select name="status">' + ["upcoming", "live", "completed", "recordings"].map(function (k) { return "<option" + (p.status === k ? " selected" : "") + ">" + k + "</option>"; }).join("") + "</select></label></div>" +
-          '<label>Notes<textarea name="notes" rows="3">' + esc(p.notes) + "</textarea></label>" +
+          '<label>Instalment balance due (East Africa Time, optional)<input type="datetime-local" name="balance_due_at" value="' + eat(p.balance_due_at) + '"></label>' +
+          '<label>Private notes (only you see these)<textarea name="notes" rows="3">' + esc(p.notes) + "</textarea></label>" +
           '<label>Certificate design for this masterclass (optional)<input type="file" name="tpl" accept="image/png,image/jpeg"></label><p class="pt-note">' + TPL_HELP + ' Leave it empty to use your main certificate design.</p>' +
           (p.cert_template_url ? '<p class="pt-note"><img class="pt-tpl" alt="" src="' + esc(p.cert_template_url) + '"><br><label class="pt-check"><input type="checkbox" name="tpl_remove"> Remove this design</label></p>' : "") +
           (p.id ? '<p><a class="pt-link" target="_blank" href="/certificate/?sample=1&programme=' + p.id + '">Preview a sample certificate</a></p>' : "") +
@@ -345,7 +276,7 @@
         V.querySelector("[data-back]").onclick = progs;
         V.querySelector("form").onsubmit = function (e) {
           e.preventDefault(); var d = formData(e.target);
-          var row = { title: d.title, kind: d.kind, starts_on: nz(d.starts_on), ends_on: nz(d.ends_on), price_kes: num(d.price_kes), status: d.status, notes: nz(d.notes) };
+          var row = { title: d.title, summary: nz(d.summary), balance_due_at: toUtc(d.balance_due_at), kind: d.kind, starts_on: nz(d.starts_on), ends_on: nz(d.ends_on), price_kes: num(d.price_kes), status: d.status, notes: nz(d.notes) };
           var f = e.target.tpl.files && e.target.tpl.files[0], btn = e.target.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "Saving…";
           var pre = f ? uploadTpl(f, slugify(d.title) || "programme").then(function (u) { row.cert_template_url = u; }) : Promise.resolve();
           if (!f && e.target.tpl_remove && e.target.tpl_remove.checked) row.cert_template_url = null;
@@ -354,6 +285,126 @@
             return q.then(function (r) { if (done(r, "Saved.")) progs(); });
           }).catch(function (err) { say("Upload failed: " + (err.message || err), true); }).then(function () { btn.disabled = false; btn.textContent = "Save"; });
         };
+      }
+
+      // ── shared by the screens below ──
+      function eat(d) { return d ? new Date(new Date(d).getTime() + 3 * 36e5).toISOString().slice(0, 16) : ""; }
+      function toUtc(v) { return v ? v + ":00+03:00" : null; }
+      function dayTime(d) { return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Nairobi", weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(d)); }
+      function seenText(s) { return !s ? "" : s.last_seen_at ? "Signed in " + day(s.last_seen_at) : s.invited_at ? "Invited " + day(s.invited_at) : "Not yet"; }
+      function options(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === (cur || "") ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join(""); }
+      function service(body) {
+        return sb.auth.getSession().then(function (r) { return fetch(URL_ + "/functions/v1/student-auth", { method: "POST", headers: { "content-type": "application/json", apikey: KEY, authorization: "Bearer " + r.data.session.access_token }, body: JSON.stringify(body) }); })
+          .then(function (r) { return r.json().then(function (b) { if (!r.ok) throw new Error(b.error || "Please try again."); return b; }); });
+      }
+      function invite(ids) { return service({ action: "invite", students: ids }).then(function (r) { say(r.sent.length + " sent." + (r.failed.length ? " " + r.failed.length + " could not be sent." : ""), !!r.failed.length); }).catch(function (e) { say(e.message, true); }); }
+      function connection(L) {
+        var pull = L.filter(function (l) { return l.source === "pull"; }), ok = L.filter(function (l) { return l.ok; })[0], bad = pull.length >= 3 && pull.slice(0, 3).every(function (l) { return !l.ok; }), lost = [];
+        if (L[0] && L[0].problems) lost = L[0].problems;
+        if (lost.length) return '<section class="pt-card is-bad"><h3>' + lost.length + (lost.length === 1 ? " payment needs" : " payments need") + ' your attention</h3><p>These came from the checkout but could not be added to a programme:</p><ul class="pt-list">' + lost.map(function (x) { return "<li>" + esc(x.ref || "No reference") + ": " + esc(x.why) + "</li>"; }).join("") + "</ul></section>";
+        if (bad) return '<section class="pt-card is-bad"><h3>The checkout connection needs attention</h3><p>New payments may not reach the student dashboard. Last worked: ' + (ok ? dayTime(ok.happened_at) : "not yet") + '. Buyers can still use the backup link in their email. Reason: ' + esc(pull[0].detail || "unknown") + "</p></section>";
+        return ok ? '<p class="pt-note">Checkout connection working. Last checked ' + dayTime(ok.happened_at) + ".</p>" : "";
+      }
+
+      // ── one programme: its sessions and resources ──
+      var RK = [["replay", "Recording or replay"], ["workbook", "Workbook"], ["template", "Template"], ["bonus", "Bonus"], ["community", "WhatsApp or community"], ["link", "Other link"]];
+      function inside(p) {
+        V.onclick = null; V.innerHTML = "<p>Loading…</p>";
+        Promise.all([sb.from("programme_sessions").select("*").eq("programme_id", p.id).order("starts_at"), sb.from("programme_resources").select("*").eq("programme_id", p.id).order("position")]).then(function (res) {
+          var S = res[0].data || [], R = res[1].data || [];
+          V.innerHTML = '<button type="button" class="pt-link" data-back>← All programmes</button><div class="pt-head"><h2>' + esc(p.title) + '</h2></div>' +
+            '<section class="pt-card"><div class="pt-head"><h3>Live sessions</h3><button type="button" class="btn" data-news>Add a session</button></div>' +
+            (S.length ? '<form class="pt-form" data-meet><label>Use one Google Meet link for every session<input type="url" name="u" placeholder="https://meet.google.com/..." pattern="https://.*"></label><div class="pt-row"><button class="btn btn--ghost" type="submit">Add this link to all ' + S.length + " sessions</button></div></form>" +
+              '<ul class="pt-feed" style="margin-top:20px">' + S.map(function (s) { return "<li><b>" + esc(s.title) + "</b><span>" + dayTime(s.starts_at) + " EAT</span><span class=\"pt-note\">" + (s.status === "cancelled" ? "Cancelled · " : "") + (s.published ? "" : "Hidden · ") + (s.meet_url ? "Meet link added" : "No Meet link yet") + " · " + (s.replay_url ? "Replay added" : "No replay yet") + '</span><span><button type="button" class="pt-link" data-s="' + s.id + '">Edit</button></span></li>'; }).join("") + "</ul>" : "<p>No sessions yet. Recorded programmes don't need any.</p>") + "</section>" +
+            '<section class="pt-card"><div class="pt-head"><h3>Resources</h3><button type="button" class="btn" data-newr>Add a resource</button></div>' +
+            (R.length ? '<ul class="pt-feed">' + R.map(function (r) { return "<li><b>" + esc(r.title) + "</b><span>" + esc(RK.filter(function (k) { return k[0] === r.kind; })[0][1]) + (r.published ? "" : " · Hidden") + '</span><span class="pt-note" style="overflow-wrap:anywhere">' + (r.file_path ? "Uploaded file" : esc(r.url)) + '</span><span><button type="button" class="pt-link" data-r="' + r.id + '">Edit</button></span></li>'; }).join("") + "</ul>" : "<p>Nothing here yet. Add recordings, workbooks, bonuses or your WhatsApp group link.</p>") + "</section>";
+          V.onclick = function (e) {
+            var s = e.target.closest("[data-s]"), r = e.target.closest("[data-r]");
+            if (e.target.closest("[data-back]")) progs();
+            if (e.target.closest("[data-news]")) sessionForm({}, p); if (e.target.closest("[data-newr]")) resourceForm({ position: R.length + 1 }, p);
+            if (s) sessionForm(S.filter(function (x) { return x.id === s.dataset.s; })[0], p);
+            if (r) resourceForm(R.filter(function (x) { return x.id === r.dataset.r; })[0], p);
+          };
+          var m = V.querySelector("[data-meet]"); if (m) m.onsubmit = function (e) { e.preventDefault(); var u = m.u.value.trim(); if (!u) return; sb.from("programme_sessions").update({ meet_url: u }).eq("programme_id", p.id).then(function (r) { if (done(r, "Meet link added to every session.")) inside(p); }); };
+        });
+      }
+      function wire(table, x, p, build) {
+        V.onclick = null; V.querySelector("[data-back]").onclick = function () { inside(p); };
+        var del = V.querySelector("[data-del]"); if (del) del.onclick = function () { if (confirmTwice(del)) sb.from(table).delete().eq("id", x.id).then(function (r) { if (done(r, "Deleted.")) inside(p); }); };
+        V.querySelector("form").onsubmit = function (e) {
+          e.preventDefault(); var f = e.target, b = f.querySelector('[type="submit"]'); b.disabled = true; b.textContent = "Saving…";
+          Promise.resolve().then(function () { return build(f, formData(f)); }).then(function (row) { return x.id ? sb.from(table).update(row).eq("id", x.id) : sb.from(table).insert(Object.assign({ programme_id: p.id }, row)); })
+            .then(function (r) { b.disabled = false; b.textContent = "Save"; if (done(r, "Saved. Students can see it now.")) inside(p); }).catch(function (er) { b.disabled = false; b.textContent = "Save"; say(er.message || String(er), true); });
+        };
+      }
+      function foot(x) { return '<label class="pt-check"><input type="checkbox" name="published"' + (x.id && !x.published ? "" : " checked") + '> Students can see this</label><div class="pt-row"><button class="btn" type="submit">Save</button><button type="button" class="pt-link" data-back>Cancel</button>' + (x.id ? '<button type="button" class="pt-link is-bad" data-del>Delete</button>' : "") + "</div></form></div>"; }
+      function sessionForm(s, p) {
+        V.innerHTML = '<div class="pt-card"><h2>' + (s.id ? "Edit session" : "Add a session") + '</h2><p class="pt-note">' + esc(p.title) + '</p><form class="pt-form"><label>Title<input name="title" required maxlength="200" value="' + esc(s.title) + '"></label><label>What it covers<textarea name="description" rows="3">' + esc(s.description) + "</textarea></label>" +
+          '<div class="pt-two"><label>Starts (East Africa Time)<input type="datetime-local" name="starts_at" required value="' + eat(s.starts_at) + '"></label><label>Ends<input type="datetime-local" name="ends_at" required value="' + eat(s.ends_at) + '"></label></div>' +
+          '<label>Google Meet link<input type="url" name="meet_url" pattern="https://.*" placeholder="https://meet.google.com/..." value="' + esc(s.meet_url) + '"></label><label>Replay link (YouTube, after the session)<input type="url" name="replay_url" pattern="https://.*" placeholder="https://youtu.be/..." value="' + esc(s.replay_url) + '"></label>' +
+          '<label>Status<select name="status">' + options([["scheduled", "Going ahead"], ["cancelled", "Cancelled"]], s.status) + "</select></label>" + foot(s);
+        var f = V.querySelector("form"); f.starts_at.onchange = function () { if (f.starts_at.value && (!f.ends_at.value || f.ends_at.value <= f.starts_at.value)) f.ends_at.value = eat(new Date(new Date(toUtc(f.starts_at.value)).getTime() + 54e5)); };
+        wire("programme_sessions", s, p, function (f, d) { if (d.ends_at <= d.starts_at) throw new Error("The end time must be after the start time."); return { title: d.title, description: nz(d.description), starts_at: toUtc(d.starts_at), ends_at: toUtc(d.ends_at), meet_url: nz(d.meet_url), replay_url: nz(d.replay_url), status: d.status, published: f.published.checked }; });
+      }
+      function resourceForm(r, p) {
+        V.innerHTML = '<div class="pt-card"><h2>' + (r.id ? "Edit resource" : "Add a resource") + '</h2><p class="pt-note">' + esc(p.title) + '</p><form class="pt-form"><label>Type<select name="kind">' + options(RK, r.kind || "workbook") + '</select></label><label>Title<input name="title" required maxlength="200" value="' + esc(r.title) + '"></label><label>Short note for students<textarea name="description" rows="2">' + esc(r.description) + "</textarea></label>" +
+          '<label>Link (YouTube, Google Drive or WhatsApp)<input type="url" name="url" pattern="https://.*" placeholder="https://" value="' + esc(r.url) + '"></label><label>Or upload a file, up to 50 MB<input type="file" name="file"></label><p class="pt-note">' + (r.file_path ? "A file is already uploaded. Choose another to replace it. " : "") + "Uploaded files open only for students who paid. A Drive or YouTube link can be passed on by anyone who has it.</p>" +
+          '<label>Order on the page<input type="number" name="position" min="0" value="' + esc(r.position == null ? 1 : r.position) + '"></label>' + foot(r);
+        wire("programme_resources", r, p, function (f, d) {
+          var file = f.file.files[0], row = { kind: d.kind, title: d.title, description: nz(d.description), url: nz(d.url), position: num(d.position) || 0, published: f.published.checked };
+          if (!file) { if (!row.url && !r.file_path) throw new Error("Add a link or choose a file."); if (row.url) row.file_path = null; return row; }
+          if (file.size > 52428800) throw new Error("That file is over 50 MB. Put it in Google Drive and add the link instead.");
+          var ext = (/\.([a-z0-9]{1,6})$/i.exec(file.name) || [0, "bin"])[1].toLowerCase(), path = p.id + "/" + (slugify(file.name.replace(/\.[^.]+$/, "")) || "file") + "-" + Date.now().toString(36) + "." + ext;
+          return sb.storage.from("student-files").upload(path, file, { contentType: file.type || undefined }).then(function (u) { if (u.error) throw u.error; row.file_path = path; row.url = null; return row; });
+        });
+      }
+
+      // ── announcements ──
+      function announce() {
+        V.onclick = null; V.innerHTML = "<p>Loading…</p>";
+        Promise.all([sb.from("programmes").select("id,title").order("starts_on", { ascending: false, nullsFirst: false }), sb.from("announcements").select("*,programmes(title)").order("published_at", { ascending: false })]).then(function (res) {
+          var P = res[0].data || [], A = res[1].data || [];
+          V.innerHTML = '<div class="pt-head"><h2>Announcements</h2><button class="btn" type="button" data-new>Write an announcement</button></div><p class="pt-note">Students see these when they sign in. They are not emailed.</p>' + (A.length ? A.map(function (a) {
+            var on = !a.published ? "Hidden" : new Date(a.published_at) > new Date() ? "Appears " + dayTime(a.published_at) : a.expires_at && new Date(a.expires_at) < new Date() ? "Ended " + day(a.expires_at) : "Live since " + day(a.published_at);
+            return '<article class="pt-card"><p class="pt-kick">' + esc(a.programmes ? a.programmes.title : "All students") + (a.audience === "balance" ? " · only those with a balance" : "") + "</p><h3>" + esc(a.title) + '</h3><p style="white-space:pre-line">' + esc(a.body) + '</p><p class="pt-note">' + on + (a.pinned ? " · Marked important" : "") + '</p><button type="button" class="pt-link" data-a="' + a.id + '">Edit</button></article>';
+          }).join("") : '<div class="pt-card"><p>No announcements yet. Your first one could welcome students to their new dashboard.</p></div>');
+          V.onclick = function (e) { var a = e.target.closest("[data-a]"); if (a) annForm(A.filter(function (x) { return x.id === a.dataset.a; })[0], P); if (e.target.closest("[data-new]")) annForm({}, P); };
+        });
+      }
+      function annForm(a, P) {
+        V.onclick = null;
+        V.innerHTML = '<div class="pt-card"><h2>' + (a.id ? "Edit announcement" : "Write an announcement") + '</h2><form class="pt-form"><label>Who is it for?<select name="programme_id">' + options([["", "All students"]].concat(P.map(function (p) { return [p.id, p.title]; })), a.programme_id) + '</select></label><label>Show it to<select name="audience">' + options([["all", "Everyone in that group"], ["balance", "Only those with a balance to pay"]], a.audience) + '</select></label><label>Title<input name="title" required maxlength="200" value="' + esc(a.title) + '"></label><label>Message<textarea name="body" rows="5" required>' + esc(a.body) + "</textarea></label>" +
+          '<div class="pt-two"><label>Button link (optional)<input name="link" pattern="(https://|/).*" title="Start with https:// or /" placeholder="https://" value="' + esc(a.link) + '"></label><label>Button words<input name="link_label" maxlength="40" value="' + esc(a.link_label) + '"></label></div>' +
+          '<div class="pt-two"><label>Appears from (East Africa Time)<input type="datetime-local" name="published_at" value="' + eat(a.published_at) + '"></label><label>Disappears (optional)<input type="datetime-local" name="expires_at" value="' + eat(a.expires_at) + '"></label></div><p class="pt-note">Leave "Appears from" empty to show it straight away.</p>' +
+          '<label class="pt-check"><input type="checkbox" name="pinned"' + (a.pinned ? " checked" : "") + "> Mark as important and keep it at the top</label>" + foot(a).replace(">Save<", ">Publish<");
+        V.querySelector("[data-back]").onclick = announce;
+        var del = V.querySelector("[data-del]"); if (del) del.onclick = function () { if (confirmTwice(del)) sb.from("announcements").delete().eq("id", a.id).then(function (r) { if (done(r, "Deleted.")) announce(); }); };
+        V.querySelector("form").onsubmit = function (e) {
+          e.preventDefault(); var f = e.target, d = formData(f);
+          var row = { programme_id: nz(d.programme_id), audience: d.audience, title: d.title, body: d.body, link: nz(d.link), link_label: nz(d.link_label), pinned: f.pinned.checked, published: f.published.checked, published_at: toUtc(d.published_at) || new Date().toISOString(), expires_at: toUtc(d.expires_at) };
+          (a.id ? sb.from("announcements").update(row).eq("id", a.id) : sb.from("announcements").insert(row)).then(function (r) { if (done(r, "Saved.")) announce(); });
+        };
+      }
+
+      // ── one student: purchases, original payment details, emails ──
+      function studentBook(id, P) {
+        V.onclick = null; V.innerHTML = "<p>Loading…</p>";
+        Promise.all([sb.from("students").select("*,student_emails(email,added_via,verified_at)").eq("id", id).single(), sb.from("enrolments").select("*,programmes(title),payment_records(checkout_name,checkout_email,checkout_phone,reference,method,amount_paid,status,paid_on)").eq("student_id", id).order("created_at", { ascending: false })]).then(function (res) {
+          var s = res[0].data, E = res[1].data || []; if (!s) { students(); return; }
+          var M = s.student_emails || [], paid = E.some(function (e) { return e.status === "paid" || e.status === "partial"; });
+          V.innerHTML = '<button type="button" class="pt-link" data-back>← All students</button><div class="pt-card"><h2>' + esc(s.full_name || "Student") + "</h2><p>" + esc(s.phone || "No phone number") + '</p><p class="pt-note">Dashboard: ' + seenText(s) + '</p><div class="pt-row"><a class="btn" href="/dashboard/?as=' + encodeURIComponent(s.id) + '">See what they see</a>' + (paid ? '<button type="button" class="btn btn--ghost" data-invite>' + (s.invited_at ? "Send the invitation again" : "Send dashboard invitation") + "</button>" : "") + "</div></div>" +
+            '<div class="pt-card"><h2>Purchases</h2>' + E.map(function (e) { var r = (e.payment_records || [])[0]; return '<div style="border-top:1px solid var(--line);padding:14px 0"><h3>' + esc(e.programmes ? e.programmes.title : "") + '</h3><p><span class="pt-pill is-' + e.status + '">' + esc(STATUS[e.status] || e.status) + "</span> " + kes(e.amount_paid) + (e.total_fee ? " of " + kes(e.total_fee) : "") + (e.is_test ? " · your test, not counted" : "") + "</p>" +
+              '<p class="pt-note"><b>Original payment details</b><br>' + (r ? "Name: " + esc(r.checkout_name || "Not given") + "<br>Email: " + esc(r.checkout_email) + "<br>Phone: " + esc(r.checkout_phone || "Not given") + "<br>Reference: " + esc(r.reference || "None") + (r.method ? " (" + (r.method === "paystack" ? "Paystack" : "M-Pesa") + ")" : "") + "<br>Date: " + day(r.paid_on || e.created_at) : "Added by hand. Name: " + esc(e.full_name || "Not given") + ", email: " + esc(e.email) + ", phone: " + esc(e.phone || "Not given")) + '</p><button type="button" class="pt-link" data-edit="' + e.id + '">Edit this enrolment</button></div>'; }).join("") + "</div>" +
+            '<div class="pt-card"><h2>Sign-in emails</h2><p class="pt-note">Any of these opens this account.</p><ul class="pt-feed">' + M.map(function (m) { return "<li><b>" + esc(m.email) + "</b><span class=\"pt-note\">" + (m.verified_at ? "Confirmed" : "Not used to sign in yet") + "</span>" + (M.length > 1 ? '<span><button type="button" class="pt-link is-bad" data-unlink="' + esc(m.email) + '">Separate this email</button></span>' : "") + "</li>"; }).join("") + '</ul><form class="pt-form" style="margin-top:16px"><label>Connect another email<input type="email" name="email" required></label><p class="pt-note">Only do this after you have matched the payment reference in Paystack or M-Pesa. A matching name or phone number is not enough. Purchases made with that email move to this student.</p><div class="pt-row"><button class="btn btn--ghost" type="submit">Connect this email</button></div></form></div>';
+          V.onclick = function (e) {
+            var ed = e.target.closest("[data-edit]"), un = e.target.closest("[data-unlink]"), iv = e.target.closest("[data-invite]");
+            if (e.target.closest("[data-back]")) students();
+            if (ed) enrolForm(E.filter(function (x) { return x.id === ed.dataset.edit; })[0], P);
+            if (un) { if (!un.dataset.sure) { un.dataset.sure = "1"; un.textContent = "Tap again to separate"; } else sb.rpc("studio_unlink_email", { p_email: un.dataset.unlink }).then(function (r) { if (done(r, "Separated into its own account.")) studentBook(id, P); }); }
+            if (iv) { if (!iv.dataset.sure) { iv.dataset.sure = "1"; iv.textContent = "Tap again to send"; } else { iv.disabled = true; iv.textContent = "Sending…"; invite([id]).then(function () { studentBook(id, P); }); } }
+          };
+          V.querySelector("form").onsubmit = function (e) { e.preventDefault(); var b = e.target.querySelector("button"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to connect"; return; } sb.rpc("studio_link_email", { p_student: id, p_email: e.target.email.value.trim() }).then(function (r) { if (done(r, "Connected.")) studentBook(id, P); }); };
+        });
       }
 
       // Case studies: one page per project, numbers kept up to date
@@ -394,22 +445,24 @@
       // Students
       function students() {
         V.innerHTML = "<p>Loading…</p>";
-        Promise.all([sb.from("programmes").select("id,title").order("starts_on", { ascending: false, nullsFirst: false }), sb.from("enrolments").select("*,programmes(title)").order("created_at", { ascending: false })]).then(function (res) {
-          var P = res[0].data || [], E = res[1].data || [];
+        Promise.all([sb.from("programmes").select("id,title").order("starts_on", { ascending: false, nullsFirst: false }), sb.from("enrolments").select("*,programmes(title)").order("created_at", { ascending: false }), sb.from("students").select("id,invited_at,last_seen_at")]).then(function (res) {
+          var P = res[0].data || [], E = res[1].data || [], SM = {}; (res[2].data || []).forEach(function (s) { SM[s.id] = s; });
+          var due = []; E.forEach(function (e) { var s = SM[e.student_id]; if (s && !e.is_test && (e.status === "paid" || e.status === "partial") && !s.invited_at && !s.last_seen_at && due.indexOf(s.id) < 0) due.push(s.id); });
           V.innerHTML = '<div class="pt-head"><h2>Students</h2><button class="btn" type="button" data-new>Add a student</button></div>' +
-            '<div class="pt-filters"><select data-prog><option value="">All masterclasses</option>' + P.map(function (p) { return '<option value="' + p.id + '"' + (state.prog === p.id ? " selected" : "") + ">" + esc(p.title) + "</option>"; }).join("") + '</select><input type="search" placeholder="Search name, email or phone" data-q></div><div class="pt-tablewrap"></div>';
+            '<div class="pt-filters"><select data-prog><option value="">All programmes</option>' + P.map(function (p) { return '<option value="' + p.id + '"' + (state.prog === p.id ? " selected" : "") + ">" + esc(p.title) + "</option>"; }).join("") + '</select><input type="search" placeholder="Search name, email or phone" data-q></div><div class="pt-tablewrap"></div>' + (due.length ? '<div class="pt-card"><h3>Invite students to their dashboard</h3><p>' + due.length + (due.length === 1 ? " paid student has" : " paid students have") + ' not been invited or signed in yet. Each gets one email with a link and how to sign in.</p><div class="pt-row"><button type="button" class="btn" data-invite-all>Send ' + due.length + (due.length === 1 ? " invitation" : " invitations") + "</button></div></div>" : "");
           var tw = V.querySelector(".pt-tablewrap"), qs = V.querySelector("[data-q]"), ps = V.querySelector("[data-prog]");
           function draw() {
             var q = qs.value.toLowerCase(), rows = E.filter(function (e) { return (!ps.value || e.programme_id === ps.value) && (!q || [e.full_name, e.email, e.phone].join(" ").toLowerCase().indexOf(q) > -1); });
-            tw.innerHTML = rows.length ? '<table class="pt-table"><thead><tr><th>Name</th><th>Masterclass</th><th>Status</th><th>Paid</th><th></th></tr></thead><tbody>' + rows.map(function (e) {
-              return "<tr><td><b>" + esc(e.full_name || "—") + "</b><br><small>" + esc(e.email) + (e.phone ? " · " + esc(e.phone) : "") + "</small></td><td>" + esc(e.programmes ? e.programmes.title : "") + '</td><td><span class="pt-pill is-' + e.status + '">' + esc(STATUS[e.status] || e.status) + "</span></td><td>" + kes(e.amount_paid) + (e.total_fee ? " / " + kes(e.total_fee) : "") + '</td><td><button type="button" class="pt-link" data-edit="' + e.id + '">Edit</button></td></tr>';
+            tw.innerHTML = rows.length ? '<table class="pt-table"><thead><tr><th>Name</th><th>Masterclass</th><th>Status</th><th>Paid</th><th>Dashboard</th><th></th></tr></thead><tbody>' + rows.map(function (e) {
+              return "<tr><td><b>" + esc(e.full_name || "—") + "</b><br><small>" + esc(e.email) + (e.phone ? " · " + esc(e.phone) : "") + "</small></td><td>" + esc(e.programmes ? e.programmes.title : "") + '</td><td><span class="pt-pill is-' + e.status + '">' + esc(STATUS[e.status] || e.status) + "</span></td><td>" + kes(e.amount_paid) + (e.total_fee ? " / " + kes(e.total_fee) : "") + (e.is_test ? "<br><small>Your test, not counted</small>" : "") + "</td><td>" + seenText(SM[e.student_id]) + '</td><td><button type="button" class="pt-link" data-open="' + e.student_id + '">Open</button></td></tr>';
             }).join("") + "</tbody></table><p class=\"pt-note\">" + rows.length + " shown</p>" : "<p>No students match.</p>";
           }
           ps.onchange = function () { state.prog = ps.value; draw(); }; qs.oninput = draw; draw();
           V.onclick = function (e) {
-            var ed = e.target.closest("[data-edit]");
-            if (ed) enrolForm(E.filter(function (x) { return x.id === ed.dataset.edit; })[0], P);
+            var op = e.target.closest("[data-open]"), all = e.target.closest("[data-invite-all]");
+            if (op) studentBook(op.dataset.open, P);
             if (e.target.closest("[data-new]")) enrolForm({ programme_id: state.prog }, P);
+            if (all) { if (!all.dataset.sure) { all.dataset.sure = "1"; all.textContent = "Tap again to email " + due.length + (due.length === 1 ? " student" : " students"); return; } all.disabled = true; all.textContent = "Sending…"; invite(due).then(students); }
           };
         });
       }
@@ -421,14 +474,15 @@
           '<div class="pt-two"><label>Phone<input name="phone" value="' + esc(x.phone) + '"></label><label>Status<select name="status">' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (x.status === k ? " selected" : "") + ">" + STATUS[k] + "</option>"; }).join("") + "</select></label></div>" +
           '<div class="pt-two"><label>Total fee (KES)<input type="number" min="0" name="total_fee" value="' + esc(x.total_fee) + '"></label><label>Amount paid (KES)<input type="number" min="0" name="amount_paid" value="' + esc(x.amount_paid) + '"></label></div>' +
           '<label>Notes<textarea name="notes" rows="3">' + esc(x.notes) + "</textarea></label>" +
-          (x.source && x.source !== "manual" ? '<p class="pt-note">Came from: ' + esc(x.source) + "</p>" : "") +
+          (x.source === "january-checkout" ? '<p class="pt-note">Payment status and amounts for this one follow your checkout, so change them in the checkout dashboard. Changes made here are replaced. "Refunded" is the exception: set it here and it stays.</p>' : "") +
           '<div class="pt-row"><button class="btn" type="submit">Save</button><button type="button" class="pt-link" data-back>Cancel</button>' + (x.id ? '<button type="button" class="pt-link is-bad" data-del>Delete</button>' : "") + "</div></form></div>";
-        V.querySelector("[data-back]").onclick = students;
+        var backTo = x.student_id ? function () { studentBook(x.student_id, P); } : students;
+        V.querySelector("[data-back]").onclick = backTo;
         var del = V.querySelector("[data-del]"); if (del) del.onclick = function () { if (confirmTwice(del)) sb.from("enrolments").delete().eq("id", x.id).then(function (r) { if (done(r, "Deleted.")) students(); }); };
         V.querySelector("form").onsubmit = function (e) {
           e.preventDefault(); var d = formData(e.target);
           var row = { programme_id: d.programme_id, full_name: nz(d.full_name), email: d.email.toLowerCase(), phone: nz(d.phone), status: d.status, total_fee: num(d.total_fee), amount_paid: num(d.amount_paid) || 0, notes: nz(d.notes), updated_at: new Date().toISOString() };
-          (x.id ? sb.from("enrolments").update(row).eq("id", x.id) : sb.from("enrolments").insert(row)).then(function (r) { if (done(r, "Saved.")) students(); });
+          (x.id ? sb.from("enrolments").update(row).eq("id", x.id) : sb.from("enrolments").insert(row)).then(function (r) { if (done(r, "Saved.")) backTo(); });
         };
       }
       function confirmTwice(btn) { if (btn.dataset.sure) return true; btn.dataset.sure = "1"; btn.textContent = "Tap again to delete"; setTimeout(function () { delete btn.dataset.sure; btn.textContent = "Delete"; }, 4000); return false; }
