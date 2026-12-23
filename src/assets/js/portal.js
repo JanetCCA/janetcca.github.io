@@ -160,7 +160,7 @@
       studio(email);
     });
   }
-  sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && !root.dataset.ready) { root.dataset.ready = "1"; start(); } });
+  sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && !root.dataset.ready) { root.dataset.ready = "1"; setTimeout(start, 0); } });
   start();
 
   // ── Janet's studio ──
