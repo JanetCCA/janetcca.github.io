@@ -282,9 +282,7 @@ export default function (eleventyConfig) {
   );
   // Menu and homepage links to Resources stay hidden until the library has something in it.
   eleventyConfig.addFilter("isHere", (item, here) => [item, ...(item.children || [])].some((i) => i.url && (i.url === "/" ? here === "/" : String(here || "").startsWith(i.url))));
-  eleventyConfig.addFilter("flatMenu", (items) => (items || []).flatMap((i) => [i, ...(i.children || [])]).filter((i) => i.url));
-  eleventyConfig.addFilter("isHere", (item, here) => [item, ...(item.children || [])].some((i) => i.url && (i.url === "/" ? here === "/" : String(here || "").startsWith(i.url))));
-  eleventyConfig.addFilter("flatMenu", (items) => (items || []).flatMap((i) => [i, ...(i.children || [])]).filter((i) => i.url));
+  eleventyConfig.addFilter("flatMenu", (items) => (items || []).flatMap((i) => [i, ...(i.children || [])]).filter((i, n, all) => i.url && all.findIndex((x) => x.url === i.url) === n));
   const hideEmpty = (url, nPosts, nRes) => url === "/resources/" && !nRes;
   eleventyConfig.addFilter("liveLinks", (items, nPosts, nRes, key = "label") =>
     (items || []).filter((i) => i && String(i[key] || "").trim() && !hideEmpty(i.url, nPosts, nRes)));

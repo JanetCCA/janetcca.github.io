@@ -6,8 +6,21 @@ eleventyComputed:
   seo_description: "Have a question about visibility, content, clients, positioning or business growth? Submit it for anonymous publication and receive practical advice from Janet Gathuru."
 ---
 <section class="page-top page-top--film clinic-hero" data-clinic-motion>
-  <div class="clinic-focus-loop" aria-hidden="true"><span></span></div>
+  {#- A tangled question goes into the lens and comes out as one clear line. Drawn by the small script at the end of the page. -#}
+  <svg class="clinic-thread" data-thread viewBox="0 0 640 480" aria-hidden="true">
+    <defs>
+      <radialGradient id="ct-lens"><stop offset="0" stop-color="#FCCDAC" stop-opacity=".17"/><stop offset=".7" stop-color="#FCCDAC" stop-opacity=".06"/><stop offset="1" stop-color="#FCCDAC" stop-opacity="0"/></radialGradient>
+      <filter id="ct-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <circle cx="330" cy="240" r="190" fill="url(#ct-lens)"/>
+    <circle class="ct-ring" cx="330" cy="240" r="188"/><circle class="ct-ring ct-ring--in" cx="330" cy="240" r="176"/>
+    <g class="ct-turn"><path d="M330 52a188 188 0 0 1 133 55" /></g>
+    <g class="ct-ask"><text x="196" y="168">?</text><text x="446" y="196">?</text><text x="286" y="392">?</text></g>
+    <g data-thread-line><path class="ct-glow"/><path class="ct-line"/><path class="ct-light"/></g>
+    <g class="ct-end"><circle r="20"/><circle r="6.500"/></g>
+  </svg>
   <div class="wrap">
+    <p class="clinic-back"><a href="/blog/">&larr; All blog articles</a></p>
     <p class="meta">CONFIDENT CREATOR ACADEMY PRESENTS</p>
     <h1>The Clarity Clinic.</h1>
     <p class="lead">Bring the question you've been sitting with. Leave with a clearer way forward.</p>
@@ -63,7 +76,7 @@ eleventyComputed:
 <section class="wrap section clinic-latest" aria-labelledby="clinic-latest-title">
   <div class="clinic-latest__heading">
     <div><p class="eyebrow">FROM THE CLINIC</p><h2 id="clinic-latest-title">Recent questions. Clearer next steps.</h2><p>Explore practical answers to the questions professionals and creators are asking.</p></div>
-    <a class="btn btn--ghost" href="/blog/series/clarity-clinic/">View all editions &rarr;</a>
+    <div class="clinic-latest__go"><a class="btn btn--ghost" href="/blog/series/clarity-clinic/">View all editions &rarr;</a><a class="btn btn--ghost" href="/blog/">All blog articles &rarr;</a></div>
   </div>
   {%- for seriesItem in collections.seriesList %}{% if seriesItem.slug == "clarity-clinic" and seriesItem.posts.length %}
   <div class="clinic-carousel cca-loop-carousel" data-cca-carousel aria-label="Recent Clarity Clinic editions">
@@ -84,12 +97,16 @@ eleventyComputed:
 <style>
 .clinic-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(42px,8vh,80px)}
 .clinic-hero>.wrap{position:relative;z-index:2}
-.clinic-focus-loop{position:absolute;z-index:1;right:clamp(-4rem,5vw,5rem);top:50%;width:clamp(250px,34vw,500px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.54}
-.clinic-focus-loop::before,.clinic-focus-loop::after{content:"";position:absolute;inset:7%;border:1px solid rgba(244,200,165,.22);border-radius:50%;box-shadow:0 0 34px rgba(244,200,165,.06),inset 0 0 38px rgba(244,200,165,.035)}
-.clinic-focus-loop::after{inset:22%;border-color:rgba(244,200,165,.28);box-shadow:0 0 28px rgba(244,200,165,.08),inset 0 0 25px rgba(244,200,165,.05)}
-.clinic-focus-loop span{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 292deg,rgba(244,200,165,0) 310deg,rgba(244,200,165,.32) 330deg,transparent 348deg,transparent 360deg);mask:radial-gradient(circle,transparent 48%,#000 49%,#000 50%,transparent 51%);-webkit-mask:radial-gradient(circle,transparent 48%,#000 49%,#000 50%,transparent 51%);animation:clinic-lens-turn 34s linear infinite}
-.clinic-focus-loop span::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:#f4c8a5;box-shadow:0 0 16px 5px rgba(244,200,165,.24)}
-@keyframes clinic-lens-turn{to{transform:rotate(360deg)}}
+.clinic-thread{position:absolute;z-index:1;right:clamp(0px,2vw,60px);top:50%;width:clamp(420px,49vw,780px);height:auto;transform:translateY(-50%);pointer-events:none;overflow:visible}
+.ct-ring{fill:none;stroke:#FCCDAC;stroke-opacity:.42;stroke-width:1.4}.ct-ring--in{stroke-opacity:.18;stroke-width:1}
+.ct-turn{transform-origin:330px 240px;animation:ct-turn 26s linear infinite}.ct-turn path{fill:none;stroke:#fff1e6;stroke-width:3;stroke-linecap:round;stroke-opacity:.75}
+@keyframes ct-turn{to{transform:rotate(360deg)}}
+.ct-ask text{fill:#FCCDAC;font:italic 600 46px var(--f-heading);text-anchor:middle;animation:ct-float 7s ease-in-out infinite alternate}.ct-ask text:nth-child(2){font-size:58px;animation-delay:-2.500s}.ct-ask text:nth-child(3){font-size:38px;animation-delay:-4.500s}
+@keyframes ct-float{to{transform:translateY(-12px)}}
+.ct-glow,.ct-line,.ct-light{fill:none;stroke-linecap:round;stroke-linejoin:round}.ct-glow{stroke:#f0a876;stroke-width:9;filter:url(#ct-soft)}.ct-line{stroke:#FCCDAC;stroke-width:3}.ct-light{stroke:#fff;stroke-width:3.600}
+.ct-end circle{fill:#FCCDAC;fill-opacity:.24}.ct-end circle+circle{fill:#fff6ee;fill-opacity:1}
+.clinic-back{margin:0 0 14px}.clinic-back a{color:#fff0e3!important;font-weight:600;text-decoration:underline;text-decoration-color:#AE7F62;text-underline-offset:5px}.clinic-back a:hover{text-decoration-color:#FCCDAC}
+.clinic-hero .clinic-anonymous-note{color:#fff0e3;font-style:italic;font-size:1.22rem}
 .clinic-hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:1rem;margin-top:1.5rem}
 .clinic-hero-actions .btn{margin:0}
 .clinic-about{padding-top:clamp(2rem,5vw,4.5rem);padding-bottom:clamp(3rem,6vw,5rem)}
@@ -145,11 +162,52 @@ eleventyComputed:
 .clinic-edition-card__link{margin-top:auto;padding-top:1rem;color:#f4c8a5;font-weight:600}
 @media(max-width:900px){.clinic-overview{grid-template-columns:1fr;gap:1.4rem}.clinic-overview__copy{padding:1.2rem 0 0;border-left:0;border-top:1px solid var(--line-strong)}}
 @media(max-width:820px){.clinic-steps{grid-template-columns:1fr;gap:.7rem}.clinic-steps li{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:.9rem;min-height:0;padding:1rem 1.1rem}.clinic-steps li:not(:last-child)::after{content:"↓";right:auto;left:1.95rem;top:auto;bottom:-.88rem;width:1rem;height:1rem;font-size:.9rem}.clinic-steps h3{margin:.15rem 0 .4rem}.clinic-steps p{font-size:.98rem}}
-@media(max-width:700px){.clinic-focus-loop{right:-7rem;top:46%;width:260px;opacity:.34}.clinic-about{padding-top:1.5rem;padding-bottom:3rem}.clinic-overview{padding:1.35rem;gap:1rem}.clinic-overview__statement h2{font-size:clamp(1.9rem,8vw,2.55rem)}.clinic-overview__copy>p{font-size:1.04rem}.clinic-overview__signature{font-size:.56rem}.clinic-topics,.clinic-process{margin-top:3.25rem}.clinic-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.clinic-topic-card,.clinic-topic-card:nth-child(4){grid-column:auto;min-height:205px;padding:1rem}.clinic-topic-card:last-child{grid-column:1/-1;min-height:165px}.clinic-topic-card h3{font-size:1.12rem;margin-top:1rem}.clinic-topic-card p{font-size:.94rem}.clinic-steps{grid-template-columns:1fr;gap:.7rem}.clinic-steps li{grid-template-columns:36px minmax(0,1fr);gap:.85rem;min-height:0;padding:1rem}.clinic-steps::before{left:calc(1rem + 18px)}.clinic-step-number{width:36px;height:36px}.clinic-steps h3{font-size:1.05rem;margin:.15rem 0 .45rem}.clinic-steps p{font-size:.93rem}.clinic-privacy{grid-template-columns:1fr;gap:.8rem;margin-top:2.8rem;padding:1.25rem}.clinic-privacy__mark{width:40px;height:40px}.clinic-ask{display:block;margin-top:1rem;padding:1.4rem}.clinic-ask .btn{display:inline-flex;margin-top:.5rem;max-width:100%;white-space:normal}.clinic-latest{padding-top:1.5rem;padding-bottom:2rem}.clinic-latest__heading{display:block;margin-bottom:1rem}.clinic-latest__heading .btn{margin-top:1rem}.clinic-edition-card{flex-basis:84vw;min-height:450px}.clinic-edition-card__image{aspect-ratio:16/9}}
-@media(prefers-reduced-motion:reduce){.clinic-focus-loop span{animation:none}.clinic-topic-card{transition:none}}
+@media(max-width:700px){.clinic-hero{display:flex;flex-direction:column}.clinic-thread{position:relative;order:2;top:auto;right:auto;transform:none;align-self:center;width:min(92%,400px);margin:4px 0 -14px}.clinic-about{padding-top:1.5rem;padding-bottom:3rem}.clinic-overview{padding:1.35rem;gap:1rem}.clinic-overview__statement h2{font-size:clamp(1.9rem,8vw,2.55rem)}.clinic-overview__copy>p{font-size:1.04rem}.clinic-overview__signature{font-size:.56rem}.clinic-topics,.clinic-process{margin-top:3.25rem}.clinic-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.clinic-topic-card,.clinic-topic-card:nth-child(4){grid-column:auto;min-height:205px;padding:1rem}.clinic-topic-card:last-child{grid-column:1/-1;min-height:165px}.clinic-topic-card h3{font-size:1.12rem;margin-top:1rem}.clinic-topic-card p{font-size:.94rem}.clinic-steps{grid-template-columns:1fr;gap:.7rem}.clinic-steps li{grid-template-columns:36px minmax(0,1fr);gap:.85rem;min-height:0;padding:1rem}.clinic-steps::before{left:calc(1rem + 18px)}.clinic-step-number{width:36px;height:36px}.clinic-steps h3{font-size:1.05rem;margin:.15rem 0 .45rem}.clinic-steps p{font-size:.93rem}.clinic-privacy{grid-template-columns:1fr;gap:.8rem;margin-top:2.8rem;padding:1.25rem}.clinic-privacy__mark{width:40px;height:40px}.clinic-ask{display:block;margin-top:1rem;padding:1.4rem}.clinic-ask .btn{display:inline-flex;margin-top:.5rem;max-width:100%;white-space:normal}.clinic-latest{padding-top:1.5rem;padding-bottom:2rem}.clinic-latest__heading{display:block;margin-bottom:1rem}.clinic-latest__heading .btn{margin-top:1rem}.clinic-edition-card{flex-basis:84vw;min-height:450px}.clinic-edition-card__image{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.ct-turn,.ct-ask text{animation:none}.clinic-topic-card{transition:none}}
 /* Dark theme contrast: keep numbered markers and the privacy mark legible. */
 [data-theme="dark"] .clinic-card-number,
 [data-theme="dark"] .clinic-step-number{color:var(--c-peach);border-color:rgba(244,200,165,.72);background:color-mix(in srgb,var(--c-espresso) 88%,var(--c-brown))}
 [data-theme="dark"] .clinic-privacy__mark{color:var(--c-peach);border-color:rgba(244,200,165,.72)}
 [data-theme="dark"] .clinic-steps li:not(:last-child)::after{color:var(--c-peach);background:var(--c-espresso)}
+@media(min-width:701px) and (max-width:1040px){.clinic-thread{opacity:.4;right:-60px}}
+.calm .ct-turn,.calm .ct-ask text{animation:none}
+.clinic-latest__go{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 </style>
+<script>
+(function () {
+  var svg = document.querySelector("[data-thread]"); if (!svg) return;
+  var N = 230, root = document.documentElement, TAU = Math.PI * 2, still = matchMedia("(prefers-reduced-motion: reduce)");
+  var glow = svg.querySelector(".ct-glow"), line = svg.querySelector(".ct-line"), light = svg.querySelector(".ct-light"), ask = svg.querySelector(".ct-ask"), end = svg.querySelector(".ct-end"), all = svg.querySelector("[data-thread-line]");
+  // One slow story, in seconds: tangled, unravelling, clear, then it fades and a new question begins.
+  var HOLD = 3, WORK = 7, CLEAR = 6.5, FADE = 1.4, LOOP = HOLD + WORK + CLEAR + FADE;
+  function ease(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * x * (x * (x * 6 - 15) + 10); }
+  function draw(s) {
+    var p = (s - HOLD) / WORK, pts = [], d = "", i, drift = s * .12;
+    for (i = 0; i <= N; i++) {
+      var t = i / N, k = ease(p * 1.75 - t * .75);
+      var a = TAU * t, w = .72 + .28 * Math.sin(a * 2.3 + drift); // loose loops, like a ball of yarn
+      var tx = 330 + 122 * w * Math.sin(a * 5 + .5 + drift) + 20 * Math.sin(a * 2 - drift), ty = 240 + 112 * w * Math.sin(a * 6.4 + 1.9 - drift) + 18 * Math.cos(a * 3 + drift);
+      var cx = 92 + 490 * t, cy = 318 - 172 * ease(t) + 15 * Math.sin(TAU * t + s * .5) * (1 - t);
+      pts.push([tx + (cx - tx) * k, ty + (cy - ty) * k]);
+    }
+    d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (i = 1; i < N; i++) d += "Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + ((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1) + " " + ((pts[i][1] + pts[i + 1][1]) / 2).toFixed(1);
+    var c = ease(p), out = Math.min(1, s / 1.2) * Math.min(1, Math.max(0, (LOOP - s) / FADE)), sh = s - HOLD - WORK;
+    line.setAttribute("d", d); glow.setAttribute("d", d); all.style.opacity = out;
+    line.style.strokeOpacity = .62 + .38 * c; line.style.strokeWidth = 2.2 + 1.8 * c; glow.style.strokeOpacity = .12 + .6 * c;
+    ask.style.opacity = out * .85 * (1 - ease(p * 1.5));
+    end.setAttribute("transform", "translate(" + pts[N][0].toFixed(1) + " " + pts[N][1].toFixed(1) + ") scale(" + (.2 + .8 * ease((p - .75) * 4) + .07 * Math.sin(s * 2.2)).toFixed(3) + ")"); end.style.opacity = out * ease((p - .72) * 4);
+    if (sh > 0) { light.setAttribute("d", d); var L = line.getTotalLength(), at = (sh / 3.1 % 1) * (L + 120) - 90; light.style.strokeDasharray = "80 " + (L + 400); light.style.strokeDashoffset = -at; light.style.opacity = ease(sh); } else light.style.opacity = 0;
+  }
+  var on = false, raf = 0, prev = 0, clock = 1.3;
+  function step(now) { raf = 0; if (!on) return; if (now - prev > 30) { clock += Math.min(.1, (now - prev) / 1000); prev = now; draw(clock % LOOP); } raf = requestAnimationFrame(step); }
+  function sync(seen) {
+    if (still.matches || root.classList.contains("calm")) { on = false; draw(HOLD + WORK * .5); return; }
+    on = seen && !document.hidden; if (on && !raf) { prev = performance.now(); raf = requestAnimationFrame(step); }
+  }
+  var seen = true; draw(clock); sync(true);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(seen); }).observe(svg);
+  document.addEventListener("visibilitychange", function () { sync(seen); });
+  new MutationObserver(function () { sync(seen); }).observe(root, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>

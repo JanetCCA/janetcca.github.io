@@ -52,10 +52,16 @@
       "url": "/blog/",
       "children": [
         {
+          "label": "All blog articles",
+          "url": "/blog/",
+          "text": "Every CCA article on marketing, visibility and content."
+        },
+        {
           "label": "The Clarity Clinic",
           "url": "/clarity-clinic/",
           "text": "Real marketing questions from professionals and business owners, answered clearly.",
-          "tag": "Editorial series"
+          "tag": "Editorial series",
+          "featured": true
         }
       ]
     },

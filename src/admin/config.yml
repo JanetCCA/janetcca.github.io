@@ -69,6 +69,7 @@ singletons:
               - { name: url, label: Link, widget: string }
               - { name: text, label: Short description, widget: string, required: false }
               - { name: tag, label: Small label above, widget: string, required: false }
+              - { name: featured, label: Show the Featured badge, widget: boolean, required: false, default: false }
       - name: channels
         label: Social channels
         widget: list

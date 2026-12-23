@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="{{ site.brand | fontsHref }}">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261216b">
 <link rel="stylesheet" href="/assets/css/footer.css?v=2">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261223e">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261223f">
 {%- if page.url == "/" or page.url == "/about/" %}
 {%- set chans = [] %}{% for c in site.channels %}{% if c.url %}{% set chans = (chans.push(c.url), chans) %}{% endif %}{% endfor %}
 <script type="application/ld+json">{{ {
@@ -121,7 +121,7 @@ addEventListener("pageshow",function(e){if(e.persisted){l.classList.add("ld--gon
         {%- endif %}
         <div class="nav__sub" id="sub-{{ loop.index }}"><div>
           {%- for c in item.children %}
-          <a href="{{ c.url }}"{% if page.url and page.url.startsWith(c.url) %} aria-current="page"{% endif %}>{% if c.tag %}<em>{{ c.tag }}</em>{% endif %}<b>{{ c.label }}</b>{% if c.text %}<small>{{ c.text }}</small>{% endif %}</a>
+          <a href="{{ c.url }}"{% if c.featured %} class="is-featured"{% endif %}{% if page.url and page.url.startsWith(c.url) %} aria-current="page"{% endif %}>{% if c.tag or c.featured %}<span class="nav__tags">{% if c.featured %}<i><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 .6 7.500 4.500 11.400 6 7.500 7.500 6 11.400 4.500 7.500.6 6 4.500 4.500z" fill="currentColor"/></svg>Featured</i>{% endif %}{% if c.tag %}<em>{{ c.tag }}</em>{% endif %}</span>{% endif %}<b>{{ c.label }}{% if c.url == item.url %} <span aria-hidden="true">&rarr;</span>{% endif %}</b>{% if c.text %}<small>{{ c.text }}</small>{% endif %}</a>
           {%- endfor %}
         </div></div>
       </div>
