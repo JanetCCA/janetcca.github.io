@@ -157,8 +157,19 @@
       var s = r.data && r.data.session;
       if (!s) { signInView("Your private CCA studio. Only Janet's addresses can open it."); return; }
       var email = (s.user.email || "").toLowerCase();
-      studio(email);
+      sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (l) { if (l.data && l.data.nextLevel === "aal2" && l.data.currentLevel !== "aal2") appCode(email); else { studio(email); sb.rpc("note_device").then(function () {}); } });
     });
+  }
+  // Two-step verification is on for this address: ask for the phone app's code before the Studio opens.
+  function appCode(email) {
+    root.dataset.ready = "1";
+    root.innerHTML = bar(email) + '<div class="pt-card pt-signin"><h2>One more step</h2><p>Open the authenticator app on your phone and type the 6-number code for <b>CCA</b>.</p><form class="pt-form"><label>Code from your app<input name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label><button class="btn" type="submit">Open the Studio</button></form></div>';
+    var f = root.querySelector("form"), b = f.querySelector("button"); f.code.focus();
+    f.onsubmit = function (e) {
+      e.preventDefault(); b.disabled = true;
+      sb.auth.mfa.listFactors().then(function (r) { var t = ((r.data && r.data.all) || []).filter(function (x) { return x.factor_type === "totp" && x.status === "verified"; })[0]; if (!t) return sb.auth.signOut({ scope: "local" }).then(function () { location.reload(); });
+        return sb.auth.mfa.challengeAndVerify({ factorId: t.id, code: f.code.value.replace(/\D/g, "") }).then(function (x) { b.disabled = false; if (x.error) { say("That code did not work. Codes change every 30 seconds, so type the newest one.", true); f.code.select(); } else start(); }); });
+    };
   }
   sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN" && !root.dataset.ready) { root.dataset.ready = "1"; setTimeout(start, 0); } });
   start();
@@ -170,7 +181,7 @@
       if (r.data !== true) { root.innerHTML = bar(email) + '<div class="pt-card"><h2>This page is private</h2><p>It opens only for Janet. Looking for your own account? <a href="/dashboard/">Open your student dashboard</a>.</p></div>'; return; }
       var tabs = [["overview", "Overview"], ["programmes", "Programmes"], ["announce", "Announcements"], ["talk", "Discussions"], ["students", "Students"], ["clients", "Clients"], ["certs", "Certificates"], ["cases", "Case studies"]];
       var cur = sessionStorage.getItem("stTab") || "overview", state = { prog: "", client: null };
-      root.innerHTML = bar(email, '<a class="pt-link" href="/dashboard/">My student view</a>') +
+      root.innerHTML = bar(email, '<a class="pt-link" href="/dashboard/">My student view</a><a class="pt-link" href="/dashboard/#/settings/security">Sign-in security</a>') +
         '<div class="pt-switch pt-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '<a class="pt-link" href="/admin/" style="margin-left:auto;align-self:center">Website admin &rarr;</a></div><div class="pt-view"></div>';
       var V = root.querySelector(".pt-view");
       function mark(t) { cur = t; sessionStorage.setItem("stTab", t); root.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); }); }
@@ -432,6 +443,12 @@
             if (un) { if (!un.dataset.sure) { un.dataset.sure = "1"; un.textContent = "Tap again to separate"; } else sb.rpc("studio_unlink_email", { p_email: un.dataset.unlink }).then(function (r) { if (done(r, "Separated into its own account.")) studentBook(id, P); }); }
             if (iv) { if (!iv.dataset.sure) { iv.dataset.sure = "1"; iv.textContent = "Tap again to send"; } else { iv.disabled = true; iv.textContent = "Sending…"; invite([id]).then(function () { studentBook(id, P); }); } }
           };
+          // Only shown when this student has two-step verification on.
+          sb.rpc("studio_two_step", { p_student: id }).then(function (r) {
+            var fm = V.querySelector("form"); if (r.data !== true || !fm || !V.querySelector("[data-back]")) return;
+            var x = el('<div style="margin-top:14px"><p><b>Two-step verification is on.</b></p><p class="pt-note">If they lost their phone, check it is really them first: call the number you already have. Then turn it off here, and they can sign in with their email and set it up again.</p><button type="button" class="pt-link is-bad">Turn off for this student</button></div>'), b = x.querySelector("button"); fm.before(x);
+            b.onclick = function () { if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to turn it off"; return; } sb.rpc("studio_two_step", { p_student: id, p_off: true }).then(function (q) { if (done(q, "Two-step verification is off for this student.")) x.remove(); }); };
+          });
           V.querySelector("form").onsubmit = function (e) { e.preventDefault(); var b = e.target.querySelector("button"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to connect"; return; } sb.rpc("studio_link_email", { p_student: id, p_email: e.target.email.value.trim() }).then(function (r) { if (done(r, "Connected.")) studentBook(id, P); }); };
         });
       }

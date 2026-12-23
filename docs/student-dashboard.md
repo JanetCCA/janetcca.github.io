@@ -84,3 +84,12 @@
 - **Till**: "Pay to our M-Pesa till instead" opens a pop-up in the dashboard (`tillPay()`), never the landing page. It shows the till, account name and exact balance, and takes the M-Pesa code. The code waits for approval in the checkout admin (`till-code`), and the pay buttons stay hidden meanwhile. People not registered at the checkout send the code on WhatsApp.
 - **RULE for every session list** (Janet, 23 December): always show the title, the supporting line under it, and the full date with start and end time, for example "Tuesday 12 January 2027, 7:00 PM to 8:30 PM EAT". Never a title alone, never only the start time. In the code, use `slot(s)`.
 - **About this programme** (Studio > Programmes > Edit details): an empty line starts a new block and its first line is the heading. "Part 1: ..." makes a part card (second line is the dates), and lines starting with "- " become choices ("- Name | small note").
+
+## Two-step verification and signed-in devices, 23 December 2026
+
+- **Where**: dashboard > Settings > Sign-in security (`security()` in student.js), for students, clients and Janet. The Studio bar links to it.
+- **The lock is in the database**, not the page: `my_email()` is empty unless the session still exists and, when two-step is on, the app code was given (`session_ok()`). `is_admin()`, `my_student_id()` and `student_portal()` all depend on it. New functions must use `my_email()` or `my_student_id()`, never `auth.jwt()` directly. `student-auth` checks `session_ok()` too. `balance-payment` does not: with only the email sign-in it can still show and start a balance payment, nothing else.
+- Two-step belongs to one sign-in email, not the whole student account.
+- **Devices** come from `auth.sessions`; `sign_out_device()` takes effect at once. The country is Cloudflare's `cf-ipcountry` header, kept in `device_places` and deleted with the session. No outside location service is used.
+- **Lost phone**: Studio > Students > Open > Turn off for this student. For Janet herself, sign in with the other admin email and do the same.
+- SQL: migration `two_step_and_devices`.

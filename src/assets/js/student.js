@@ -96,6 +96,67 @@
     b.querySelector("[data-back]").onclick = function () { stepEmail(f.email.value); };
   }
 
+  // ── sign-in security: two-step verification and signed-in devices ──
+  function device(a) {
+    a = a || "";
+    var k = /iPhone/.test(a) ? "iPhone" : /iPad/.test(a) ? "iPad" : /Android/.test(a) ? (/Mobile/.test(a) ? "Android phone" : "Android tablet") : /Windows/.test(a) ? "Windows computer" : /Macintosh/.test(a) ? "Mac" : /CrOS/.test(a) ? "Chromebook" : /Linux/.test(a) ? "Linux computer" : "Unknown device";
+    var b = /Edg/.test(a) ? "Edge" : /OPR|Opera/.test(a) ? "Opera" : /SamsungBrowser/.test(a) ? "Samsung Internet" : /Firefox|FxiOS/.test(a) ? "Firefox" : /Chrome|CriOS/.test(a) ? "Chrome" : /Safari/.test(a) ? "Safari" : "";
+    return k + (b ? ", " + b : "");
+  }
+  function country(c) { if (!c) return ""; try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c); } catch (e) { return c; } }
+  function appOn(r) { return ((r.data && r.data.all) || []).filter(function (f) { return f.factor_type === "totp" && f.status === "verified"; })[0]; }
+  function codeForm(label, btn) { return '<form class="sd-form"><div data-note></div><label>' + label + '<input class="is-code" name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" title="The 6 numbers in your app" maxlength="7"></label><button class="sd-btn" type="submit">' + btn + "</button></form>"; }
+  // Checks the app's code. "ok" runs only when it is right.
+  function onCode(f, id, ok) {
+    f.onsubmit = function (e) {
+      e.preventDefault(); var b = f.querySelector("button"), n = f.querySelector("[data-note]"); busy(b, "Checking…"); note(n, "");
+      sb.auth.mfa.challengeAndVerify({ factorId: id, code: f.code.value.replace(/\D/g, "") }).then(function (r) { if (r.error) { busy(b); f.code.select(); return note(n, "That code did not work. Codes change every 30 seconds, so type the newest one.", true); } ok(); });
+    };
+  }
+  function security(jump, said) {
+    if (D.preview) return;
+    Promise.all([sb.auth.mfa.listFactors(), sb.rpc("my_devices")]).then(function (x) {
+      var box = app.querySelector("[data-security]"); if (!box) return;
+      if (x[0].error || x[1].error) { box.innerHTML = '<h2>Sign-in security</h2><p class="sd-mute">We could not load this just now. Please refresh the page.</p>'; return; }
+      var on = appOn(x[0]), L = x[1].data;
+      box.innerHTML = '<h2>Sign-in security</h2><div data-secnote></div><h3 style="margin-top:14px">Two-step verification ' + (on ? '<span class="sd-tag is-good">On</span>' : '<span class="sd-tag">Off</span>') + '</h3><div data-two><p class="sd-mute">' +
+        (on ? "After you sign in with <b>" + h(me) + "</b>, we also ask for a code from the app on your phone." : "A second lock for your account. After you sign in with <b>" + h(me) + "</b>, we also ask for a 6-number code from an app on your phone. So someone who gets into your email still cannot get in here.") + "</p>" +
+        (D.emails.length > 1 ? '<p class="sd-mute sd-small">You have more than one sign-in email. Each one has its own switch, so sign in with the others and turn it on there too.</p>' : "") +
+        '<p class="sd-row"><button class="sd-btn' + (on ? " sd-btn--line" : "") + '" type="button" data-turn>' + (on ? "Turn off" : "Turn on") + '</button></p></div><h3 style="margin-top:26px">Where you are signed in</h3><ul class="sd-list">' +
+        L.map(function (d) { return "<li><span><b>" + h(device(d.agent)) + '</b><br><span class="sd-mute sd-small">' + h([country(d.country), d.ip ? "IP address " + d.ip : ""].filter(Boolean).join(" · ")) + "<br>Signed in " + dayOf(d.signed_in) + (d.current ? "" : " · Last active " + dayOf(d.last) + ", " + time(d.last) + " EAT") + '</span></span><span class="sd-listgo">' + (d.current ? '<span class="sd-tag is-good">This device</span>' : '<button class="sd-link is-bad" type="button" data-kick="' + h(d.id) + '">Sign out</button>') + "</span></li>"; }).join("") + "</ul>" +
+        (L.length > 1 ? '<p class="sd-row"><button class="sd-btn sd-btn--line" type="button" data-kick="">Sign out everywhere else</button></p>' : "") +
+        '<p class="sd-mute sd-small">An IP address is the number of the internet connection used. The country is a best guess from it, and appears once that device has opened the dashboard. If you do not recognise a device, sign it out and turn on two-step verification.</p>';
+      if (said) note(box.querySelector("[data-secnote]"), said); if (jump || said) box.scrollIntoView({ block: "start", behavior: quiet ? "auto" : "smooth" });
+      box.querySelectorAll("[data-kick]").forEach(function (b) { b.onclick = function () {
+        var one = b.dataset.kick; ask(one ? "Sign out this device?" : "Sign out everywhere else?", "Whoever is using it will need to sign in again. This device stays signed in.", "Yes, sign out", "Cancel").then(function (y) { if (!y) return; busy(b, "One moment…"); sb.rpc("sign_out_device", one ? { p_id: one } : {}).then(function (r) { if (r.error) { busy(b); return note(box.querySelector("[data-secnote]"), "That did not work. Please try again.", true); } security(false, one ? "That device is signed out." : "Every other device is signed out."); }); });
+      }; });
+      box.querySelector("[data-turn]").onclick = function () {
+        var b = this;
+        if (!on) { busy(b, "One moment…"); return setUp(box, x[0].data.all); }
+        ask("Turn off two-step verification?", "Your account will open with only your email code, password or Google.", "Yes, turn it off", "Keep it on").then(function (y) { if (!y) return; busy(b, "One moment…"); sb.auth.mfa.unenroll({ factorId: on.id }).then(function (r) { if (r.error) { busy(b); return note(box.querySelector("[data-secnote]"), "That did not work. Please try again.", true); } sb.auth.refreshSession().then(function () { security(false, "Two-step verification is off."); }); }); });
+      };
+    });
+  }
+  function setUp(box, old) {
+    // Half-finished attempts are cleared first.
+    Promise.all(old.filter(function (f) { return f.status !== "verified"; }).map(function (f) { return sb.auth.mfa.unenroll({ factorId: f.id }); })).then(function () {
+      return sb.auth.mfa.enroll({ factorType: "totp", issuer: "CCA", friendlyName: "Phone app" });
+    }).then(function (r) {
+      var two = box.querySelector("[data-two]"); if (r.error) { note(box.querySelector("[data-secnote]"), "We could not start that just now. Please try again.", true); return busy(box.querySelector("[data-turn]")); }
+      var t = r.data.totp, svg = t.qr_code.replace(/^data:image\/svg\+xml;utf-8,/, "");
+      two.innerHTML = '<ol class="sd-steps"><li><h3>Open an authenticator app</h3><p class="sd-mute">On iPhone, use the Passwords app you already have. On Android, get Google Authenticator from the Play Store. Both are free.</p></li><li><h3>Add CCA to it</h3><p class="sd-mute">Using this on your phone?</p><p class="sd-row"><a class="sd-btn" href="' + h(t.uri) + '">Add to my app</a></p><p class="sd-mute" style="margin-top:12px">On a computer? Scan this with the app.</p><img class="sd-qr" alt="Square code to scan with your authenticator app" width="190" height="190" src="data:image/svg+xml;utf-8,' + encodeURIComponent(svg) + '"><p class="sd-mute sd-small">If neither works, choose "enter a setup key" in the app and type this. Never share it.<br><b style="overflow-wrap:anywhere">' + h(t.secret) + '</b> <button class="sd-link" type="button" data-copy="' + h(t.secret) + '">Copy</button></p></li><li><h3>Type the code it shows</h3>' + codeForm("6-number code", "Turn it on") + '</li></ol><p class="sd-row"><button class="sd-link" type="button" data-stop>Cancel</button></p>';
+      onCode(two.querySelector("form"), r.data.id, function () { security(false, "Two-step verification is on. Your other devices will need to sign in again, with the new code."); });
+      two.querySelector("[data-stop]").onclick = function () { sb.auth.mfa.unenroll({ factorId: r.data.id }).then(function () { security(); }); };
+    });
+  }
+  // Signed in with an email code, password or Google, but two-step is on: ask for the app's code before opening anything.
+  function stepApp(session) {
+    door(); var b = app.querySelector("[data-box]");
+    b.innerHTML = '<h2>One more step</h2><p>Open the authenticator app on your phone and type the 6-number code for <b>CCA</b>.</p>' + codeForm("Code from your app", "Open my dashboard") + '<p class="sd-row"><button class="sd-link" type="button" data-leave>Use another email</button></p><p class="sd-mute sd-small">Lost your phone? <a target="_blank" rel="noopener" href="' + WA + "?text=" + encodeURIComponent("Hi Janet, I lost the phone with my CCA sign-in codes. My account email is " + me + ".") + '">WhatsApp us</a>. We check it is you, then let you back in.</p>';
+    b.querySelector("[data-leave]").onclick = function () { sb.auth.signOut({ scope: "local" }); };
+    sb.auth.mfa.listFactors().then(function (r) { var f = appOn(r); if (!f) { sb.auth.signOut({ scope: "local" }); return; } onCode(b.querySelector("form"), f.id, function () { started = ""; sb.auth.getSession().then(function (x) { begin(x.data.session); }); }); b.querySelector("input").focus(); });
+  }
+
   // ── what the pages need to know ──
   function now() { return Date.now(); }
   function sessions() {
@@ -511,6 +572,7 @@
         '<section class="sd-card"><h2>What shows on your Home page</h2>' + prefs() + "</section>" +
         '<section class="sd-card"><h2>Your purchases</h2>' + (D.purchases.length ? D.purchases.map(function (x) { return '<div style="padding:14px 0;border-top:1px solid var(--line);margin-top:14px"><h3>' + h(names(x.programme)[0]) + '</h3><dl class="sd-dl"><dt>Status</dt><dd>' + ({ paid: "Paid in full", partial: "Part paid", pending: "Payment not confirmed yet", refunded: "Refunded" }[x.status] || h(x.status)) + "</dd><dt>Amount paid</dt><dd>" + kes(x.amount_paid) + (x.total_fee ? " of " + kes(x.total_fee) : "") + "</dd><dt>Date</dt><dd>" + dayOf(x.date) + "</dd>" + (x.reference ? "<dt>Reference</dt><dd>" + h(x.reference) + "</dd>" : "") + "<dt>Name at checkout</dt><dd>" + h(x.name || "Not given") + "</dd><dt>Email at checkout</dt><dd>" + h(x.email) + "</dd><dt>Phone at checkout</dt><dd>" + h(x.phone || "Not given") + "</dd></dl></div>"; }).join("") : '<p class="sd-mute" style="margin-top:8px">No purchases on this account yet. Paid with a different email? Add it above.</p>') + "</section>" +
         (D.preview ? "" : '<section class="sd-card"><h2>Password (optional)</h2><p class="sd-mute">An email code always works. Set a password only if you prefer one.</p><form class="sd-form" data-form="password" style="margin-top:14px"><div data-note></div><input type="email" autocomplete="username" value="' + h(me) + '" hidden><label>New password<input type="password" name="pw" required minlength="10" autocomplete="new-password"><small>At least 10 characters.</small></label><div><button class="sd-btn sd-btn--line" type="submit">Save password</button></div></form></section>') +
+        (D.preview ? "" : '<section class="sd-card" data-security><h2>Sign-in security</h2><p class="sd-mute">Loading…</p></section>') +
         '<section class="sd-card"><h2>Your information</h2><p>To get a copy of your information, or to close your account, email <a href="mailto:' + MAIL + '?subject=My%20CCA%20account">' + MAIL + '</a>. You can also read our <a href="/privacy/">privacy policy</a>.</p><p class="sd-row"><button class="sd-btn sd-btn--line" type="button" data-out>Sign out</button></p></section></div>';
     },
     help: function () {
@@ -558,6 +620,7 @@
     top.hidden = !T; root.classList.toggle("in-room", !T); if (T) { top.querySelector("[data-h1]").innerHTML = T.t; top.querySelector("[data-lead]").innerHTML = T.p; top.querySelector("[data-facts]").innerHTML = T.f || ""; } top.classList.toggle("has-facts", !!(T && T.f)); top.classList.toggle("is-inner", r[0] !== "");
     if (enter && T) setTimeout(function () { window.dispatchEvent(new Event("cca:drop")); }, 30);
     if (room) { panel(); openUnit(); } else U = null;
+    if (r[0] === "settings") security(r[1] === "security" && enter);
     if (window.ccaCarousel) window.ccaCarousel();
     clocks();
     marks(); alive(v, enter, focus);
@@ -710,8 +773,11 @@
     me = (session.user.email || "").toLowerCase(); if (started === me) return; started = me; last = now();
     if (/access_token|error=/.test(location.hash) || location.pathname.indexOf("/account") === 0) history.replaceState(null, "", "/dashboard/" + location.search + (/^#\//.test(location.hash) ? location.hash : ""));
     app.innerHTML = '<p class="sd-wait" role="status">Opening your CCA dashboard…</p>'; shell = false;
-    Promise.all([load(), feed(), org()]).then(function () { show(); resumePay(); }).catch(function (e) {
-      started = ""; if (/JWT|expired/i.test(e.message || "")) { sb.auth.signOut({ scope: "local" }); return; }
+    sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (l) { if (l.data && l.data.nextLevel === "aal2" && l.data.currentLevel !== "aal2") stepApp(session); else open(); });
+  }
+  function open() {
+    Promise.all([load(), feed(), org()]).then(function () { show(); resumePay(); if (!viewAs) sb.rpc("note_device").then(function () {}); }).catch(function (e) {
+      started = ""; if (/JWT|expired|Please sign in/i.test(e.message || "")) { sb.auth.signOut({ scope: "local" }); return; }
       lift(); app.innerHTML = '<p class="sd-wait">We could not open your dashboard just now.<br><button class="sd-link" type="button" onclick="location.reload()">Try again</button> or <a href="' + WA + '">WhatsApp us</a>.</p>';
     });
   }
