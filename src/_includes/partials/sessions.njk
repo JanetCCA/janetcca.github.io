@@ -7,6 +7,7 @@
       <p class="session__part">{% if s.part == "organic_content" %}Part 1{% elif s.part == "meta_ads" %}Part 2{% endif %}{% if s.part_letter %}{{ s.part_letter }}{% endif %}</p>
       <h4>Session {{ n }}{% if s.title %}: {{ s.title }}{% endif %}</h4>
       <p class="session__when"><time datetime="{{ s.starts }}">{{ s.starts | sessionDate }}</time>, {{ s | sessionTime }}{% if s.status | sessionStatus %} <span class="badge">{{ s.status | sessionStatus }}</span>{% endif %}</p>
+      {%- if s.description %}<p class="session__what">{{ s.description }}</p>{% endif %}
     </div>
     {%- else %}
     <span class="session__no">Session {{ n }}</span>

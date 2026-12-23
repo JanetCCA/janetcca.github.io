@@ -1861,3 +1861,5 @@ html.calm .panel, html.calm .svc__card, html.calm .series-card, html.calm .proof
 /* Nairobi training page: plain list inside a panel */
 .tn-list { margin: 0; padding-left: 1.1em; }
 .tn-list li + li { margin-top: 8px; }
+.reach__foot { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(252,205,172,.28); max-width: 72ch; color: #e9c9b2; font-style: italic; font-variant-numeric: lining-nums; }
+.sessions--compact .session__what { margin: 4px 0 0; font-size: 1.04rem; line-height: 1.4; }

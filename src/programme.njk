@@ -66,6 +66,7 @@ eleventyComputed:
     <p class="reach__eg">For example, one idea can travel like this:</p>
     <ol>{% for r in p.reach.steps %}<li><b>{{ r.platform }}</b><span>{{ r.text }}</span></li>{% endfor %}</ol>
     {%- if p.reach.note %}<p class="reach__note">{{ p.reach.note }}</p>{% endif %}
+    {%- if p.reach.footnote %}<p class="reach__foot">* {{ p.reach.footnote }}</p>{% endif %}
   </section>
   {%- endif %}
 

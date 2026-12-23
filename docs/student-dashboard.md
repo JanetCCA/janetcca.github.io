@@ -82,3 +82,5 @@
 - One open checkout per balance, offered again for an hour. A payment that arrives when nothing is owed is not added; it shows as a problem on the Studio overview so it can be refunded.
 - Dates come from the programme (`balance_due_at`, `grace_ends_at`) and `enrolments.extended_until`, set in the Studio. A seat past its grace period cannot be topped up unless more time is approved.
 - The till route is still there ("Pay to our M-Pesa till instead") with approval in the checkout admin.
+- **RULE for every session list** (Janet, 23 December): always show the title, the supporting line under it, and the full date with start and end time, for example "Tuesday 12 January 2027, 7:00 PM to 8:30 PM EAT". Never a title alone, never only the start time. In the code, use `slot(s)`.
+- **About this programme** (Studio > Programmes > Edit details): an empty line starts a new block and its first line is the heading. "Part 1: ..." makes a part card (second line is the dates), and lines starting with "- " become choices ("- Name | small note").

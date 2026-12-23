@@ -147,7 +147,7 @@
   "checkout_url": "https://expertise.confidentcreatoracademy.com/?checkout=1",
   "reach": {
     "heading": "Create it once. Use it where your clients are.",
-    "text": "You don't have to be a LinkedIn person. You start there because it helps you explain your expertise clearly. Then you learn how to reshape the same idea for Instagram, Facebook or wherever your clients spend time, without starting again from zero.",
+    "text": "You don't have to be a LinkedIn person. You start there* because it helps you explain your expertise clearly. Then you learn how to reshape the same idea for Instagram, Facebook or wherever your clients spend time, without starting again from zero.",
     "steps": [
       {
         "platform": "LinkedIn",
@@ -166,7 +166,8 @@
         "text": "Pull out the strongest point and say it in a line or two."
       }
     ],
-    "note": "Your 30-day plan covers LinkedIn plus up to two additional platforms where your buyers are. It is one simple way of working, not a different strategy for every app."
+    "note": "Your 30-day plan covers LinkedIn plus up to two additional platforms where your buyers are. It is one simple way of working, not a different strategy for every app.",
+    "footnote": "In Session 1 you get to know your ideal client. If we find that they are not on LinkedIn, your content will start where they are instead."
   },
   "image_art": "/assets/img/programmes/from-expertise-to-clients-art.svg?v=2",
   "image_line_1": "Your expertise is one of a kind.",

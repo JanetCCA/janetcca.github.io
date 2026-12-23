@@ -207,9 +207,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("sessionStatus", (s) => SESSION_STATUS[s] || "");
   eleventyConfig.addFilter("canRegister", (p) => !!(p && p.register_url && ["upcoming", "registration_open"].includes(p.status)));
   eleventyConfig.addFilter("sessionDate", (d) =>
-    new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" }));
+    new Date(d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Nairobi" }));
   eleventyConfig.addFilter("sessionTime", (s) => {
-    const f = (x) => new Date(x).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Africa/Nairobi" });
+    const f = (x) => new Date(x).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Africa/Nairobi" }).replace(/\s?([ap])m/i, (m, a) => ` ${a.toUpperCase()}M`);
     return `${f(s.starts)} to ${f(sessionEnd(s))} EAT`;
   });
   eleventyConfig.addFilter("yearOf", (d) => new Date(d).toLocaleDateString("en-GB", { year: "numeric", timeZone: "Africa/Nairobi" }));
