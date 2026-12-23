@@ -23,6 +23,19 @@ seo:
   seo_description: "If people praise your content but do not enquire, examine the gap between interest, understanding, trust, offer clarity and the next step."
 ---
 
+<style>
+.article .prose .clinic-letter{background:#fbf4ed;color:#2b211b;border:1px solid rgba(155,112,82,.38);border-left:5px solid #a77b5d;border-radius:12px;padding:clamp(1.25rem,4vw,2.1rem);box-shadow:0 8px 24px rgba(73,48,31,.045);}
+.article .prose .clinic-letter__eyebrow{color:#8b684f;font:700 .68rem/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;}
+.article .prose .clinic-letter h2{color:#2b211b;}
+.article .prose .clinic-letter__salutation,.article .prose .clinic-letter blockquote p{color:#49382d;font-style:italic;line-height:1.8;}
+.article .prose .clinic-letter blockquote{margin:1rem 0 1.2rem;padding:0;border:0;}
+.article .prose .clinic-letter__signature{color:#80634f;font-style:italic;text-align:right;margin-top:1.4rem;}
+.article .prose .clinic-anonymous-note{margin:0 0 1rem;color:#876b58;font:600 .68rem/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;}
+html[data-theme="dark"] .article .prose .clinic-letter{background:#2b211b;color:#f7eee6;border-color:rgba(205,165,130,.4);}
+html[data-theme="dark"] .article .prose .clinic-letter h2,html[data-theme="dark"] .article .prose .clinic-letter__salutation,html[data-theme="dark"] .article .prose .clinic-letter blockquote p{color:#f7eee6;}
+html[data-theme="dark"] .article .prose .clinic-letter__signature,html[data-theme="dark"] .article .prose .clinic-letter__eyebrow,html[data-theme="dark"] .article .prose .clinic-anonymous-note{color:#d6b292;}
+</style>
+
 <p class="clinic-anonymous-note">All submissions to The Clarity Clinic are anonymous.</p>
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
