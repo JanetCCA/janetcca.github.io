@@ -24,8 +24,16 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
-  <h2 id="clinic-letter-title">“What is the difference between content that gets engagement and content that actually brings clients?”</h2>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: My posts get reactions, but I cannot tell if they are helping my business</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>I get a decent amount of engagement on my posts. People comment, share their opinions, save some of the tips and often tell me that they enjoy what I put out. But when I look at the actual business side, I am not seeing the same level of interest in my services.</p>
+<p>I am starting to wonder whether I have built an audience that likes my content but does not really see me as someone they would pay to work with. I do not want to turn every post into a sales pitch or make my page feel like I am constantly asking people to buy something.</p>
+<p>But I also cannot keep spending time creating content without knowing whether it is moving anything forward. I have considered changing my content completely, although I am worried I might lose the people who currently engage with it.</p>
+<p>How do I balance content people enjoy interacting with and content that helps the right potential clients understand my work and consider hiring me?</p>
+<p>Best,<br>[Name]</p>
+  </div>
 </aside>
 
 ## Janet says
