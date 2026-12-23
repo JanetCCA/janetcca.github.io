@@ -24,8 +24,16 @@ seo:
 ---
 
 <aside class="clinic-letter" aria-labelledby="clinic-letter-title">
-  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · A READER SUBMISSION</p>
-  <h2 id="clinic-letter-title">“People tell me my content is good, but what is stopping them from moving from ‘this is useful’ to ‘I want to work with you’?”</h2>
+  <p class="clinic-letter__eyebrow">THE CLARITY CLINIC · AN ILLUSTRATIVE READER QUESTION</p>
+  <h2 id="clinic-letter-title">Subject: People compliment my content, but the conversations rarely become enquiries</h2>
+  <div class="clinic-letter__body">
+    <p>Hey Clarity Clinic,</p>
+<p>I keep getting messages from people saying my posts are helpful, that they have learnt something from me, or that they really like the way I explain things. Sometimes they ask a few questions about what I do, and I think the conversation might lead somewhere, but then it just stops. They do not ask about working with me, and I am usually left wondering whether they were ever seriously interested.</p>
+<p>I know my content is useful, but I am struggling to understand what makes someone go from enjoying what I share to actually trusting me enough to pay for my service. I do not want to start pushing people into a sales conversation every time they compliment a post.</p>
+<p>I also worry that my offer, my process or even my prices might be putting people off, but I cannot tell which one it is. I have thought about getting more visible, but I do not want to attract even more people who only want free advice.</p>
+<p>What should I be looking at if people seem interested in my work but rarely take the next step?</p>
+<p>Thank you,<br>[Name]</p>
+  </div>
 </aside>
 
 ## Janet says
