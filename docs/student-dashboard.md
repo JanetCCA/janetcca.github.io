@@ -10,3 +10,14 @@
 - Certificates still use `certificates`, `/certificate/` and `/verify/`.
 - Bump the `?v=` numbers in the layout and `studio.njk` when `student.js`, `student.css` or `portal.js` change.
 - Overdue instalments show a balance only. Nothing is locked automatically until the terms are approved.
+
+
+## Added 23 December 2026 (second round)
+
+- **Recorded lessons**: `programme_lessons` (short name, title, YouTube link, notes). Each gets its own tab (Introduction, Day 1, Day 2). Managed in Studio → Programmes → Open lessons and resources. A resource can belong to a lesson, a live session, or the whole programme.
+- **Free programmes**: tick "Free for everyone with a CCA account" on a programme. Anyone signed in can open it.
+- **Announcement kinds**: update (always shows), masterclass, offer, event, resource, news. Students choose which kinds show on Home (`students.hidden_updates`).
+- **Website feed**: `/dashboard-feed.json` (from `src/dashboard-feed.11ty.js`) gives Home the open programmes and three newest articles. No author names.
+- **Profile**: WhatsApp number, second phone, private photo (`student-photos` bucket, own folder only), remove a sign-in email (never the one in use). Phones are format-checked, not verified by SMS.
+- **Progress**: `student_progress`, set by "Mark as done".
+- **Movement** follows calm mode, reduced motion and data saver.
