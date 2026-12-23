@@ -226,11 +226,13 @@
   function teachBand() { var t = F.teacher || {}; return '<section class="sd-teacher"><div><img src="/assets/img/janet-portrait.webp" alt="Janet Gathuru" width="640" height="800" loading="lazy"><div><p class="sd-open is-plain">Your teacher</p><h2>' + h(t.name || "Janet Gathuru") + "</h2><p><b>Founder and CEO of Confident Creator Academy (CCA)</b></p><p>" + h(t.about || t.bio || "") + "</p>" + ((t.topics || []).length ? "<ul>" + t.topics.map(function (x) { return "<li>" + h(x) + "</li>"; }).join("") + "</ul>" : "") + '<p class="sd-row"><a class="sd-btn sd-btn--line" href="/about/" target="_blank">More about Janet</a></p></div></div></section>'; }
   function clocks() {
     app.querySelectorAll("[data-until]").forEach(function (b) {
-      var left = Math.floor((Date.parse(b.dataset.until) - now()) / 6e4), o = b.closest("[data-offer]"); if (!(left > 0)) { if (o) o.remove(); return; }
-      b.innerHTML = [[Math.floor(left / 1440), "days"], [Math.floor(left / 60) % 24, "hours"], [left % 60, "min"]].map(function (x) { return "<span><b>" + x[0] + "</b>" + x[1] + "</span>"; }).join("");
+      var left = Math.floor((Date.parse(b.dataset.until) - now()) / 1e3), o = b.closest("[data-offer]"); if (!(left > 0)) { if (o) o.remove(); return; }
+      var parts = [[Math.floor(left / 86400), "days"], [Math.floor(left / 3600) % 24, "hours"], [Math.floor(left / 60) % 60, "min"], [left % 60, "sec"]];
+      if (!b.children.length) b.innerHTML = parts.map(function (x) { return "<span><b><i></i></b>" + x[1] + "</span>"; }).join("");
+      b.querySelectorAll("b").forEach(function (x, i) { var v = ("0" + parts[i][0]).slice(-2); if (x.textContent !== v) x.innerHTML = "<i>" + v + "</i>"; });
     });
   }
-  setInterval(clocks, 20000);
+  setInterval(clocks, 1000);
   function owned(t) { t = t.toLowerCase(); return D.programmes.some(function (p) { return p.title.toLowerCase().indexOf(t) === 0 && p.status !== "recordings"; }); }
   function explore() { return F.programmes.filter(function (p) { return !owned(p.title) && p.starts && +new Date(p.starts) > now(); }); }
 

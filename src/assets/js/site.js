@@ -119,10 +119,13 @@
   document.querySelectorAll("[data-until]").forEach(function (box) {
     var end = Date.parse(box.getAttribute("data-until")), t = 0;
     function draw() {
-      var left = Math.floor((end - Date.now()) / 60000), offer = box.closest("[data-offer]");
+      var left = Math.floor((end - Date.now()) / 1000), offer = box.closest("[data-offer]");
       if (!(left > 0)) { clearInterval(t); if (offer) offer.hidden = true; else box.hidden = true; return; }
-      box.querySelector("[data-clock]").innerHTML = [[Math.floor(left / 1440), "days"], [Math.floor(left / 60) % 24, "hours"], [left % 60, "min"]].map(function (x) { return "<span><b>" + x[0] + "</b>" + x[1] + "</span>"; }).join("");
+      var clock = box.querySelector("[data-clock]"), parts = [[Math.floor(left / 86400), "days"], [Math.floor(left / 3600) % 24, "hours"], [Math.floor(left / 60) % 60, "min"], [left % 60, "sec"]];
+      if (!clock.children.length) clock.innerHTML = parts.map(function (x) { return "<span><b><i></i></b>" + x[1] + "</span>"; }).join("");
+      // Only a number that changed is replaced, so only that one flips.
+      clock.querySelectorAll("b").forEach(function (b, i) { var v = ("0" + parts[i][0]).slice(-2); if (b.textContent !== v) b.innerHTML = "<i>" + v + "</i>"; });
     }
-    draw(); t = setInterval(draw, 20000);
+    draw(); t = setInterval(draw, 1000);
   });
 })();
