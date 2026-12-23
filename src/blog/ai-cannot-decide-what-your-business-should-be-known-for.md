@@ -12,11 +12,19 @@ post_tags:
   - "content strategy"
   - "business positioning"
   - "authority content"
+featured_image: /assets/img/blog/ai-known-for-cover.webp
+featured_alt: "Rows of identical cream content cards. One dark brown card stands above them and asks: What should you be known for?"
+featured_caption: "AI can fill the calendar. This decision is still yours."
+related_posts:
+  - keep-it-simple-stupid
+  - content-strategy-that-attracts-clients
+  - use-ai-to-turn-customer-questions-into-content
 featured: false
 show_toc: true
 seo:
   seo_title: "AI Content Sounds Generic? Start With Your Business Positioning"
   seo_description: "Learn why AI-generated content often sounds generic and how to give AI the business context it needs: your offer, audience, point of view and customer evidence."
+  share_image: /assets/img/blog/ai-known-for-share.jpg
 ---
 You ask AI for a month of content. It gives you thirty ideas, polished captions and a tidy calendar.
 
@@ -37,6 +45,8 @@ It needs to understand four things:
 - **The point of view:** What do you believe about the problem, and how does that shape your approach?
 - **The evidence:** What questions, objections and patterns have you genuinely observed in conversations with clients and prospects?
 
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/ai-four-inputs.webp&quot;, &quot;alt&quot;: &quot;Four inputs AI needs: your offer, your audience, your point of view and your evidence. Together they lead to content that sounds like you.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1400, &quot;caption&quot;: &quot;Decide these four things first. Then ask for content.&quot;}"></div>
+
 Without these inputs, AI fills the gaps with familiar marketing language. The result may sound professional while saying very little that is distinctively yours.
 
 ## A better way to use AI: give it a thinking job first
@@ -48,6 +58,8 @@ For example, a business consultant might have heard prospects ask whether their 
 Those questions are more useful than a generic list of trending topics. They reveal what a buyer needs to understand before making a decision.
 
 The practical shift is this: use AI to organise real customer insight before asking it to create content.
+
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/ai-questions-to-content.svg&quot;, &quot;alt&quot;: &quot;A flow from four real questions a business consultant might hear, to AI organising them, to you deciding which concern matters, to one genuinely useful article.&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1540, &quot;caption&quot;: &quot;AI organises the questions. You make the decisions.&quot;}"></div>
 
 ## Try this: the CCA positioning-to-content prompt
 
@@ -91,6 +103,8 @@ The prompt is deliberately designed to make the AI pause and clarify before gene
 ## Your one action today
 
 Before your next content-planning session, collect five questions real prospects or clients have asked you. Put them into the prompt above before requesting a single content idea.
+
+<div class="cca-block" data-type="shot" data-json="{&quot;image&quot;: &quot;/assets/img/blog/ai-five-questions.webp&quot;, &quot;alt&quot;: &quot;Five standing cards in a row, each marked with a question mark. The middle card is dark brown and the others are cream.&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 750, &quot;caption&quot;: &quot;Five real questions are enough to begin.&quot;}"></div>
 
 That small exercise gives your content a stronger starting point: the actual decisions your audience is trying to make.
 
