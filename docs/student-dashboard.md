@@ -67,3 +67,5 @@
 - **Reminders**: function `instalment-reminders`, daily at 9 AM EAT; sends one email on 11 January and one on 12 January. Log: `instalment_reminders`.
 - **Payments page**: `#/payments`, from the balance button in the top bar. Lines come from `payment_entries`, filled by the checkout connection.
 - **Calendar**: function `calendar`, one private address per enrolment (`enrolments.calendar_key`). Meet links appear only when paid in full. Sessions, times and links come from `programme_sessions`, so change them in the Studio. The matching Google Calendar "From Expertise to Clients | CCA Masterclass" is in Janet's account and must be changed by hand if a date moves.
+- **Session reminder emails**: function `session-reminders`, every 10 minutes; 9 PM the evening before and one hour before, to people with full access, once each. Log: `session_reminders`.
+- **Sample students** (`source_ref` `sample-paid` and `sample-half`, example.com addresses, `is_test`): for previewing the January dashboard. Not counted, never emailed.
